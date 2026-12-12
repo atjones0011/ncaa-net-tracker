@@ -13,8 +13,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/collect.py men
-      - run: python scripts/build.py men
+      - run: python scripts/collect.py men women
+      - run: python scripts/build.py men women
       - name: Commit changes
         run: |
           git config user.name "github-actions[bot]"

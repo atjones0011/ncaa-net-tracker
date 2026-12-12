@@ -1,6 +1,6 @@
 # ncaa-net-tracker
 
-Daily snapshots of the NCAA men's basketball NET rankings, with a chart of each team's rank over time.
+Daily snapshots of the NCAA men's and women's basketball NET rankings, with a chart of each team's rank over time.
 
 - `scripts/collect.py` fetches the current rankings from [ncaa-api](https://github.com/henrygd/ncaa-api) and saves `data/<sport>/<date>.csv`. The date comes from the page's "Through Games" stamp, and repeat days are skipped. Pass `women` to collect the women's rankings.
 - `scripts/build.py` merges the snapshots into `docs/data/<sport>.json`.
