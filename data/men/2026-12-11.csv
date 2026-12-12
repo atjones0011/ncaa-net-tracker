@@ -1,0 +1,366 @@
+rank,team,record,conf
+1,Illinois,9-1,Big Ten
+2,Houston,11-0,Big 12
+3,Vanderbilt,10-0,SEC
+4,Kansas,9-1,Big 12
+5,Texas,10-0,SEC
+6,Utah St.,9-1,Pac-12
+7,Indiana,11-0,Big Ten
+8,West Virginia,8-2,Big 12
+9,St. John's (NY),10-1,Big East
+10,Arizona,8-2,Big 12
+11,Florida,8-2,SEC
+12,UCLA,9-1,Big Ten
+13,Texas Tech,8-1,Big 12
+14,Duke,8-2,ACC
+15,Southern California,10-1,Big Ten
+16,Miami (FL),9-2,ACC
+17,Oklahoma St.,8-2,Big 12
+18,Virginia,10-1,ACC
+19,Ole Miss,8-1,SEC
+20,LSU,10-0,SEC
+21,Texas A&M,9-1,SEC
+22,Nebraska,9-1,Big Ten
+23,Marquette,7-4,Big East
+24,UConn,6-3,Big East
+25,Auburn,6-3,SEC
+26,Cincinnati,9-1,Big 12
+27,TCU,8-2,Big 12
+28,Gonzaga,6-3,Pac-12
+29,Michigan St.,9-1,Big Ten
+30,Iowa St.,7-3,Big 12
+31,San Diego St.,8-2,Pac-12
+32,Minnesota,7-3,Big Ten
+33,BYU,8-2,Big 12
+34,Louisville,7-3,ACC
+35,Pittsburgh,10-1,ACC
+36,Iowa,6-4,Big Ten
+37,Baylor,7-3,Big 12
+38,Notre Dame,9-3,ACC
+39,Wichita St.,8-2,American
+40,Oregon St.,11-0,Pac-12
+41,Saint Mary's (CA),8-3,WCC
+42,Texas St.,11-1,Pac-12
+43,NC State,9-2,ACC
+44,Rutgers,6-3,Big Ten
+45,South Carolina,8-1,SEC
+46,Mississippi St.,7-3,SEC
+47,SMU,9-2,ACC
+48,Kentucky,7-3,SEC
+49,Seton Hall,9-1,Big East
+50,Missouri,7-3,SEC
+51,DePaul,8-2,Big East
+52,High Point,10-0,Big South
+53,Creighton,7-3,Big East
+54,Tennessee,8-3,SEC
+55,Syracuse,7-2,ACC
+56,Grand Canyon,10-1,Mountain West
+57,Virginia Tech,8-3,ACC
+58,Xavier,8-3,Big East
+59,Alabama,6-4,SEC
+60,Florida St.,8-2,ACC
+61,Arkansas,7-3,SEC
+62,New Mexico,6-2,Mountain West
+63,Wake Forest,8-3,ACC
+64,Murray St.,10-1,MVC
+65,Ohio St.,6-4,Big Ten
+66,Nevada,7-2,Mountain West
+67,UC Santa Barbara,6-1,Big West
+68,California,7-3,ACC
+69,Oregon,4-5,Big Ten
+70,Memphis,7-4,American
+71,Saint Louis,6-4,Atlantic 10
+72,Michigan,6-5,Big Ten
+73,Wyoming,7-3,Mountain West
+74,Georgia,7-3,SEC
+75,George Washington,8-2,Atlantic 10
+76,Tennessee Tech,7-2,SoCon
+77,VCU,7-2,Atlantic 10
+78,Arizona St.,8-2,Big 12
+79,Providence,7-4,Big East
+80,Colorado,5-4,Big 12
+81,Wright St.,6-3,Horizon
+82,Davidson,9-2,Atlantic 10
+83,Boston College,9-2,ACC
+84,North Carolina,6-3,ACC
+85,Villanova,7-3,Big East
+86,Purdue,6-6,Big Ten
+87,Butler,6-4,Big East
+88,UCF,7-3,Big 12
+89,Santa Clara,8-3,WCC
+90,South Fla.,7-3,American
+91,Miami (OH),6-1,MAC
+92,St. Bonaventure,8-2,Atlantic 10
+93,Tulsa,5-3,American
+94,Georgetown,8-2,Big East
+95,San Diego,8-3,WCC
+96,George Mason,8-2,Atlantic 10
+97,Western Ky.,4-4,CUSA
+98,Rhode Island,8-1,Atlantic 10
+99,Charlotte,8-2,American
+100,Seattle U,7-3,WCC
+101,NIU,7-3,Horizon
+102,UNLV,6-4,Mountain West
+103,Old Dominion,7-2,Sun Belt
+104,Maryland,5-6,Big Ten
+105,Wisconsin,6-4,Big Ten
+106,Stanford,7-4,ACC
+107,Penn St.,7-3,Big Ten
+108,Boise St.,6-3,Pac-12
+109,Oklahoma,6-4,SEC
+110,Loyola Chicago,5-4,Atlantic 10
+111,Cal St. Fullerton,5-3,Big West
+112,Sam Houston,3-5,CUSA
+113,Illinois St.,4-5,MVC
+114,James Madison,6-4,Sun Belt
+115,Saint Joseph's,7-2,Atlantic 10
+116,UT Martin,5-4,OVC
+117,Colorado St.,8-4,Pac-12
+118,SFA,6-2,Southland
+119,UNCW,8-1,CAA
+120,Central Ark.,3-4,UAC
+121,Rice,7-3,American
+122,Richmond,6-4,Atlantic 10
+123,UC Irvine,5-3,Big West
+124,Dayton,5-5,Atlantic 10
+125,Delaware,5-4,CUSA
+126,Washington,6-4,Big Ten
+127,McNeese,5-2,Southland
+128,App State,5-4,Sun Belt
+129,Akron,4-3,MAC
+130,Fordham,9-2,Atlantic 10
+131,Furman,7-2,SoCon
+132,Montana St.,3-6,Big Sky
+133,Siena,8-3,Metro
+134,Kent St.,5-3,MAC
+135,Portland St.,5-4,Big Sky
+136,Liberty,4-4,CUSA
+137,Clemson,5-5,ACC
+138,Marshall,5-5,Sun Belt
+139,Fla. Atlantic,5-3,American
+140,Utah Valley,5-3,Big West
+141,Western Mich.,5-3,MAC
+142,Tennessee St.,3-4,OVC
+143,North Texas,6-3,American
+144,Penn,6-4,Ivy League
+145,Arkansas St.,8-2,Sun Belt
+146,Colgate,4-5,Patriot
+147,Princeton,6-4,Ivy League
+148,Samford,4-3,SoCon
+149,Kansas St.,5-6,Big 12
+150,San Jose St.,6-4,Mountain West
+151,Bowling Green,5-4,MAC
+152,Ohio,5-3,MAC
+153,Oral Roberts,3-4,Summit League
+154,Elon,4-5,CAA
+155,Fresno St.,7-3,Pac-12
+156,William & Mary,4-5,CAA
+157,A&M-Corpus Christi,3-5,Southland
+158,Evansville,5-4,MVC
+159,Towson,5-4,CAA
+160,Southern Ill.,4-5,MVC
+161,Duquesne,6-3,Atlantic 10
+162,Belmont,5-4,MVC
+163,Lamar University,4-5,Southland
+164,Kennesaw St.,6-3,CUSA
+165,Cornell,5-4,Ivy League
+166,Pepperdine,5-4,WCC
+167,Columbia,7-4,Ivy League
+168,Northwestern,5-5,Big Ten
+169,UIC,5-3,MVC
+170,Louisiana Tech,5-4,Sun Belt
+171,Stony Brook,5-2,CAA
+172,UMass Lowell,6-5,America East
+173,Pacific,5-4,WCC
+174,Hawaii,4-3,Mountain West
+175,CSUN,3-5,Big West
+176,South Dakota St.,5-4,Summit League
+177,San Francisco,6-4,WCC
+178,UTEP,6-3,Mountain West
+179,Valparaiso,4-4,MVC
+180,Massachusetts,5-4,MAC
+181,LMU (CA),5-6,WCC
+182,UTRGV,4-4,Southland
+183,St. Thomas (MN),5-7,Summit League
+184,Washington St.,3-8,Pac-12
+185,Chattanooga,4-4,SoCon
+186,Col. of Charleston,4-4,CAA
+187,CSU Bakersfield,4-4,Big West
+188,ETSU,5-4,SoCon
+189,Radford,3-6,Big South
+190,Boston U.,6-4,Patriot
+191,Toledo,5-5,MAC
+192,UT Arlington,4-4,UAC
+193,Yale,5-5,Ivy League
+194,Denver,3-8,WCC
+195,Middle Tenn.,5-4,CUSA
+196,Western Caro.,2-5,SoCon
+197,Longwood,5-4,Big South
+198,Campbell,4-6,CAA
+199,American,5-6,Patriot
+200,N.C. A&T,4-3,CAA
+201,Houston Christian,5-3,Southland
+202,Northern Ariz.,2-6,Big Sky
+203,Georgia Tech,7-4,ACC
+204,Cal Poly,2-5,Big West
+205,Queens (NC),5-7,ASUN
+206,Portland,4-5,WCC
+207,Howard,5-5,MEAC
+208,Drexel,4-5,CAA
+209,Mercer,4-6,SoCon
+210,Eastern Mich.,5-4,MAC
+211,Bellarmine,5-6,ASUN
+212,UAB,5-5,American
+213,Buffalo,2-5,MAC
+214,Youngstown St.,5-4,Horizon
+215,Tarleton St.,3-4,UAC
+216,Green Bay,4-6,Horizon
+217,Temple,3-6,American
+218,Drake,5-5,MVC
+219,Grambling,3-5,SWAC
+220,Northeastern,4-7,CAA
+221,Utah,4-5,Big 12
+222,FGCU,2-7,ASUN
+223,North Ala.,2-5,UAC
+224,Long Beach St.,4-7,Big West
+225,FIU,5-3,CUSA
+226,Central Mich.,3-6,MAC
+227,La Salle,6-4,Atlantic 10
+228,UC Riverside,2-5,Big West
+229,Georgia St.,3-7,Sun Belt
+230,Bethune-Cookman,0-9,SWAC
+231,Hofstra,3-7,CAA
+232,South Alabama,6-5,Sun Belt
+233,Idaho,2-6,Big Sky
+234,Merrimack,4-7,Metro
+235,New Mexico St.,1-8,CUSA
+236,East Carolina,4-6,American
+237,Kansas City,5-6,Summit League
+238,Lafayette,3-7,Patriot
+239,Charleston So.,4-6,Big South
+240,FDU,5-4,NEC
+241,Northwestern St.,2-6,Southland
+242,East Texas A&M,3-6,Southland
+243,Milwaukee,1-9,Horizon
+244,Southern Miss.,4-7,Sun Belt
+245,Ga. Southern,4-7,Sun Belt
+246,Utah Tech,2-6,Big Sky
+247,UNC Asheville,3-7,Big South
+248,Alabama A&M,3-4,SWAC
+249,Monmouth,1-9,CAA
+250,Southeastern La.,5-6,Southland
+251,Tulane,4-6,American
+252,Troy,4-6,Sun Belt
+253,UC San Diego,3-5,Big West
+254,Eastern Ky.,1-6,UAC
+255,South Dakota,4-7,Summit League
+256,IU Indy,5-5,Horizon
+257,North Dakota,5-5,Summit League
+258,Montana,2-6,Big Sky
+259,Idaho St.,2-7,Big Sky
+260,UC Davis,5-4,Mountain West
+261,Abilene Christian,3-4,UAC
+262,Austin Peay,1-6,UAC
+263,Eastern Wash.,1-8,Big Sky
+264,Lipscomb,3-7,ASUN
+265,VMI,4-5,SoCon
+266,SIUE,3-6,OVC
+267,Jacksonville St.,4-6,CUSA
+268,Vermont,3-9,America East
+269,The Citadel,3-6,SoCon
+270,Wofford,3-7,SoCon
+271,UNI,3-7,MVC
+272,New Hampshire,5-6,America East
+273,North Florida,3-5,ASUN
+274,Fairfield,6-4,Metro
+275,Omaha,3-6,Summit League
+276,Air Force,5-5,Mountain West
+277,Harvard,1-8,Ivy League
+278,Cleveland St.,3-5,Horizon
+279,Indiana St.,3-5,MVC
+280,Little Rock,2-6,UAC
+281,Presbyterian,2-7,Big South
+282,California Baptist,5-5,Big West
+283,Lehigh,4-5,Patriot
+284,Coastal Carolina,4-6,Sun Belt
+285,Weber St.,3-7,Big Sky
+286,Binghamton,5-5,America East
+287,Northern Ky.,5-5,Horizon
+288,Ball St.,2-6,MAC
+289,Iona,5-6,Metro
+290,UNC Greensboro,2-7,SoCon
+291,Chicago St.,4-8,NEC
+292,Bryant,3-8,America East
+293,Jacksonville,1-8,ASUN
+294,West Florida,1-7,ASUN
+295,Jackson St.,2-7,SWAC
+296,North Dakota St.,2-10,Summit League
+297,Dartmouth,2-5,Ivy League
+298,Bucknell,3-9,Patriot
+299,Maine,4-8,America East
+300,UTSA,4-7,American
+301,Lindenwood,1-7,OVC
+302,Northern Colo.,3-5,Big Sky
+303,Purdue Fort Wayne,4-5,Horizon
+304,Sacramento St.,0-6,Big West
+305,Sacred Heart,3-6,Metro
+306,Prairie View,0-8,SWAC
+307,Wagner,0-8,NEC
+308,South Carolina St.,3-7,MEAC
+309,Mercyhurst,4-6,NEC
+310,Central Conn. St.,4-4,NEC
+311,Morehead St.,2-7,OVC
+312,Brown,3-8,Ivy League
+313,Marist,3-6,Metro
+314,Louisiana,1-6,Sun Belt
+315,Stetson,0-7,ASUN
+316,Bradley,2-7,MVC
+317,Southern Ind.,1-8,OVC
+318,Oakland,1-11,Horizon
+319,Le Moyne,2-8,NEC
+320,Winthrop,1-8,Big South
+321,Missouri St.,2-4,CUSA
+322,Alabama St.,1-6,SWAC
+323,Delaware St.,2-7,MEAC
+324,LIU,1-10,NEC
+325,Quinnipiac,2-7,Metro
+326,New Haven,3-6,NEC
+327,Manhattan,4-7,Metro
+328,Niagara,4-6,Metro
+329,UMBC,4-7,America East
+330,Stonehill,2-6,NEC
+331,Mississippi Val.,0-9,SWAC
+332,West Ga.,1-6,UAC
+333,Army West Point,4-7,Patriot
+334,Southeast Mo. St.,1-8,OVC
+335,Saint Peter's,2-7,Metro
+336,Nicholls,1-9,Southland
+337,Southern U.,0-8,SWAC
+338,UIW,0-10,Southland
+339,LSU New Orleans,1-7,Southland
+340,Robert Morris,1-9,Horizon
+341,ULM,0-10,Sun Belt
+342,Gardner-Webb,1-7,Big South
+343,USC Upstate,3-7,Big South
+344,N.C. Central,0-9,MEAC
+345,Western Ill.,1-10,OVC
+346,Southern Utah,0-9,Big Sky
+347,Coppin St.,1-9,MEAC
+348,Navy,4-6,Patriot
+349,Hampton,0-9,CAA
+350,UAlbany,3-8,America East
+351,NJIT,3-10,America East
+352,Mount St. Mary's,3-7,Metro
+353,Texas Southern,0-8,SWAC
+354,Norfolk St.,1-9,MEAC
+355,Eastern Ill.,0-10,OVC
+356,Detroit Mercy,1-8,Horizon
+357,UMES,0-11,MEAC
+358,Rider,2-10,Metro
+359,Morgan St.,2-7,MEAC
+360,Holy Cross,1-9,Patriot
+361,Canisius,3-7,Metro
+362,Loyola Maryland,1-7,Patriot
+363,Alcorn,0-10,SWAC
+364,Florida A&M,0-9,SWAC
+365,Ark.-Pine Bluff,0-11,SWAC

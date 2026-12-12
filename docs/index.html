@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NCAA NET Rankings Tracker</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
+  h1{font-size:1.4rem;margin:0}
+  .sub{color:#666;margin:.25rem 0 1rem;font-size:.9rem}
+  input{padding:.5rem;font-size:1rem;width:16rem;max-width:100%}
+  #chips{margin:.75rem 0;display:flex;flex-wrap:wrap;gap:.4rem}
+  .chip{padding:.2rem .6rem;border-radius:999px;color:#fff;font-size:.85rem;cursor:pointer}
+  .chip:after{content:" ×"}
+  .box{position:relative;height:460px}
+</style>
+</head>
+<body>
+<h1>NCAA Men's NET Rankings</h1>
+<p class="sub" id="meta">Loading…</p>
+<input id="q" list="teams" placeholder="Add a team…" autocomplete="off">
+<datalist id="teams"></datalist>
+<div id="chips"></div>
+<div class="box"><canvas id="c"></canvas></div>
+<script>
+const COLORS=["#2563eb","#dc2626","#16a34a","#d97706","#7c3aed","#0891b2","#db2777","#4b5563"];
+let data, chart, picked=(location.hash.slice(1)?decodeURIComponent(location.hash.slice(1)).split("|"):[]);
+fetch("data/men.json").then(r=>r.json()).then(d=>{
+  data=d;
+  document.getElementById("teams").innerHTML=Object.keys(d.teams).map(t=>`<option value="${t}">`).join("");
+  document.getElementById("meta").textContent=`${d.dates.length} snapshots, ${d.dates[0]} to ${d.dates.at(-1)}. Lower is better.`;
+  picked=picked.filter(t=>d.teams[t]);
+  if(!picked.length) picked=Object.entries(d.teams).filter(([,t])=>t.ranks.at(-1)).sort((a,b)=>a[1].ranks.at(-1)-b[1].ranks.at(-1)).slice(0,5).map(e=>e[0]);
+  chart=new Chart(document.getElementById("c"),{type:"line",data:{labels:d.dates,datasets:[]},
+    options:{maintainAspectRatio:false,spanGaps:true,interaction:{mode:"nearest",intersect:false},
+      scales:{y:{reverse:true,min:1,title:{display:true,text:"NET rank"}}}}});
+  render();
+});
+function render(){
+  chart.data.datasets=picked.map((t,i)=>({label:t,data:data.teams[t].ranks,borderColor:COLORS[i%8],backgroundColor:COLORS[i%8],tension:.2,pointRadius:3}));
+  chart.update();
+  const el=document.getElementById("chips");
+  el.innerHTML=picked.map((t,i)=>`<span class="chip" style="background:${COLORS[i%8]}" data-t="${t}">${t}</span>`).join("");
+  el.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{picked=picked.filter(t=>t!==c.dataset.t);render()});
+  location.hash=encodeURIComponent(picked.join("|"));
+}
+document.getElementById("q").addEventListener("input",e=>{
+  const t=e.target.value;
+  if(data&&data.teams[t]&&!picked.includes(t)){picked.push(t);e.target.value="";render()}
+});
+</script>
+</body>
+</html>
