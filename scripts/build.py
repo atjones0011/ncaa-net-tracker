@@ -15,13 +15,20 @@ def main(sports):
             dates.append(f.stem)
             with f.open() as fh:
                 for row in csv.DictReader(fh):
-                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}})
+                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}, "quads": {}})
                     t["conf"] = row["conf"]
                     t["ranks"][i] = int(row["rank"])
+                    if row.get("q1") is not None:  # absent in pre-Quad snapshots
+                        t["quads"][i] = [row["q1"], row["q2"], row["q3"], row["q4"]]
         out = {
             "dates": dates,
             "teams": {
-                name: {"conf": t["conf"], "ranks": [t["ranks"].get(i) for i in range(len(dates))]}
+                name: {
+                    "conf": t["conf"],
+                    "ranks": [t["ranks"].get(i) for i in range(len(dates))],
+                    # [Q1, Q2, Q3, Q4] "W-L" strings per date; null before Quad collection began
+                    "quads": [t["quads"].get(i) for i in range(len(dates))],
+                }
                 for name, t in sorted(teams.items())
             },
         }

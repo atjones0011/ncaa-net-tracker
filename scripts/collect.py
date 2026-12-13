@@ -9,6 +9,13 @@ SPORTS = {
 }
 API = "https://ncaa-api.henrygd.me/rankings/"
 ROOT = Path(__file__).resolve().parent.parent
+# CSV columns -> API fields. New columns are only ever appended, so older
+# snapshots (which stop after "conf") stay readable.
+COLUMNS = [
+    ("rank", "Rank"), ("team", "School"), ("record", "Record"), ("conf", "Conf"),
+    ("road", "Road"), ("neutral", "Neutral"), ("home", "Home"), ("non_d1", "Non-Div I"),
+    ("prev", "Prev"), ("q1", "Quad 1"), ("q2", "Quad 2"), ("q3", "Quad 3"), ("q4", "Quad 4"),
+]
 
 
 def fetch(path):
@@ -39,9 +46,9 @@ def main(sports):
         out.parent.mkdir(parents=True, exist_ok=True)
         with out.open("w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["rank", "team", "record", "conf"])
+            w.writerow([c for c, _ in COLUMNS])
             for r in rows:
-                w.writerow([r["Rank"], r["School"], r["Record"], r["Conf"]])
+                w.writerow([r.get(k, "") for _, k in COLUMNS])
         print(f"{sport}: saved {len(rows)} teams for {date}")
 
 
