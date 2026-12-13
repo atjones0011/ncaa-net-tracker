@@ -16,12 +16,13 @@ def main(sports):
             dates.append(f.stem)
             with f.open() as fh:
                 for row in csv.DictReader(fh):
-                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}, "records": {}, "quads": {}})
+                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}, "records": {}, "quads": {}, "venues": {}})
                     t["conf"] = row["conf"]
                     t["ranks"][i] = int(row["rank"])
                     t["records"][i] = row["record"]
                     if row.get("q1") is not None:  # absent in pre-Quad snapshots
                         t["quads"][i] = [row["q1"], row["q2"], row["q3"], row["q4"]]
+                        t["venues"][i] = [row["road"], row["neutral"], row["home"], row["non_d1"]]
         out = {
             "dates": dates,
             "teams": {
@@ -31,6 +32,8 @@ def main(sports):
                     "records": [t["records"].get(i) for i in range(len(dates))],
                     # [Q1, Q2, Q3, Q4] "W-L" strings per date; null before Quad collection began
                     "quads": [t["quads"].get(i) for i in range(len(dates))],
+                    # [Road, Neutral, Home, Non-D1] "W-L" strings per date; null before collection began
+                    "venues": [t["venues"].get(i) for i in range(len(dates))],
                 }
                 for name, t in sorted(teams.items())
             },

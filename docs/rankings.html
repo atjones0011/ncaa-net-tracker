@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rankings · NET Pulse</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page">
+  <div class="controls">
+    <div class="seg" id="sport"><button data-s="men">Men's</button><button data-s="women">Women's</button></div>
+    <input class="search" id="q" placeholder="Filter teams…" autocomplete="off">
+    <select id="conf"></select>
+    <span id="live"></span>
+  </div>
+  <section class="card">
+    <h2>NET Rankings</h2>
+    <p class="sub" id="sub"></p>
+    <div id="tbl"></div>
+  </section>
+</main>
+<script>
+renderShell("rankings");
+let sport=getSport(), d, conf="", q="";
+const win=s=>s?wl(s)[0]:null;
+async function load(){
+  d=await loadSport(sport);
+  document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
+  $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
+  const confs=[...new Set(current(d).map(r=>r.conf))].sort();
+  $("conf").innerHTML=`<option value="">All conferences</option>`+confs.map(c=>`<option>${esc(c)}</option>`).join("");
+  $("conf").value=conf; draw();
+}
+function draw(){
+  const L=d.dates.length-1,b=baseIndex(d,7);
+  const rows=current(d).filter(r=>(!conf||r.conf===conf)&&(!q||r.name.toLowerCase().includes(q)))
+    .map(r=>({...r,c:chg(r.t,b,L),rec:r.t.records[L],qd:r.t.quads[L],vn:r.t.venues[L]}));
+  const span=days(d.dates[b],d.dates[L]);
+  $("sub").textContent=`${rows.length} teams · change is since ${fmtDate(d.dates[b])} (${span} day${span===1?"":"s"}). Click a column to sort; click a team for its résumé.`;
+  const cols=[
+    {h:"NET",v:r=>r.rank,n:1},
+    {h:"Team",v:r=>r.name,f:r=>`<div class="tm">${mono(r.name,"s")}${teamLink(sport,r.name)}</div>`},
+    {h:"Conf",v:r=>r.conf},
+    {h:"Record",v:r=>win(r.rec),f:r=>esc(r.rec||""),n:1},
+    {h:"Change",v:r=>r.c,f:r=>delta(r.c),n:1},
+    ...[0,1,2,3].map(i=>({h:"Q"+(i+1),v:r=>r.qd&&win(r.qd[i]),f:r=>r.qd?esc(r.qd[i]):'<span class="muted">–</span>',n:1})),
+    {h:"Home",v:r=>r.vn&&win(r.vn[2]),f:r=>r.vn?esc(r.vn[2]):"",n:1},
+    {h:"Road",v:r=>r.vn&&win(r.vn[0]),f:r=>r.vn?esc(r.vn[0]):"",n:1},
+    {h:"Neutral",v:r=>r.vn&&win(r.vn[1]),f:r=>r.vn?esc(r.vn[1]):"",n:1},
+  ];
+  $("tbl").innerHTML=table(cols,rows,0,true);
+}
+$("sport").onclick=e=>{const s=e.target.dataset.s;if(s&&s!==sport){sport=s;saveSport(s);conf="";load()}};
+$("conf").onchange=e=>{conf=e.target.value;draw()};
+$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+load();
+</script>
+</body>
+</html>

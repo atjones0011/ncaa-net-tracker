@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams · NET Pulse</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .conf{margin-bottom:1.25rem}
+  .conf h3{display:flex;justify-content:space-between;align-items:baseline}
+  .conf h3 span{font-weight:400;font-size:.85rem;color:var(--muted)}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
+  .tchip{display:flex;align-items:center;gap:.6rem;padding:.45rem .6rem;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:#fff}
+  .tchip:hover{border-color:#b9c7ea}
+  .tchip small{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+</style>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page">
+  <div class="controls">
+    <div class="seg" id="sport"><button data-s="men">Men's</button><button data-s="women">Women's</button></div>
+    <input class="search" id="q" placeholder="Search teams…" autocomplete="off">
+    <span id="live"></span>
+  </div>
+  <div id="list"></div>
+</main>
+<script>
+renderShell("teams");
+let sport=getSport(), d, q="";
+async function load(){
+  d=await loadSport(sport);
+  document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
+  $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
+  draw();
+}
+function draw(){
+  const by={};
+  current(d).filter(r=>!q||r.name.toLowerCase().includes(q)).forEach(r=>(by[r.conf]??=[]).push(r));
+  const confs=Object.keys(by).sort();
+  $("list").innerHTML=confs.map(c=>`<section class="card conf"><h3>${esc(c)}<span>${by[c].length} teams</span></h3><div class="tgrid">${
+    by[c].sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<a class="tchip" href="${teamHref(sport,r.name)}">${mono(r.name,"s")}${esc(r.name)}<small>#${r.rank}</small></a>`).join("")}</div></section>`).join("")
+    ||'<p class="note">No teams match.</p>';
+}
+$("sport").onclick=e=>{const s=e.target.dataset.s;if(s&&s!==sport){sport=s;saveSport(s);load()}};
+$("q").oninput=e=>{q=e.target.value.trim().toLowerCase();draw()};
+load();
+</script>
+</body>
+</html>

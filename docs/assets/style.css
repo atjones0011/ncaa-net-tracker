@@ -84,3 +84,4 @@ th.sortable{cursor:pointer;user-select:none}
 .bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.25rem 0 .75rem}
 select{padding:.45rem .6rem;font:inherit;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
 h3{margin:.25rem 0 .4rem;font-size:1.05rem;color:var(--navy)}
+button.link{width:100%;font:inherit;text-align:left;cursor:pointer}

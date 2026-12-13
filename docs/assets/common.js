@@ -14,10 +14,10 @@ function saveSport(s){try{localStorage.setItem("np.sport",s)}catch(e){}}
 async function loadSport(s){return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
 
 /* ---- header ---- */
-const NAV=[["index.html","Dashboard","dashboard"],["reports.html","Reports","reports"]];
+const NAV=[["index.html","Dashboard","dashboard"],["rankings.html","Rankings","rankings"],["reports.html","Reports","reports"],["teams.html","Teams","teams"],["reports.html#SPORT|conf","Conferences","conf"]];
 function renderShell(active){
   $("topbar").innerHTML=`<div class="topbar-in"><div class="brand"><b>NET Pulse</b><small>College Basketball Résumé Tracker</small></div>
-    <nav class="nav">${NAV.map(([h,l,k])=>`<a href="${h}" class="${k===active?"on":""}">${l}</a>`).join("")}</nav></div>`;
+    <nav class="nav">${NAV.map(([h,l,k])=>`<a href="${h.replace("SPORT",getSport())}" class="${k===active?"on":""}">${l}</a>`).join("")}</nav></div>`;
 }
 function livePill(d){
   const t=d.generated_at?new Date(d.generated_at).toLocaleString("en-US",{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"";
@@ -93,3 +93,47 @@ function glance(d,picked,n=7){
   }
   return out;
 }
+
+const teamHref=(sport,name)=>`team.html#${sport}|${encodeURIComponent(name)}`;
+const teamLink=(sport,name)=>`<a href="${teamHref(sport,name)}" style="color:inherit;font-weight:600">${esc(name)}</a>`;
+const isoDay=v=>new Date(v*864e5).toISOString().slice(0,10);
+
+/* ---- chart.js plugin: colored "Team: rank" pills at the end of each line ---- */
+const endLabels={id:"endLabels",afterDatasetsDraw(ch){
+  const {ctx}=ch, items=[];
+  ch.data.datasets.forEach((ds,i)=>{
+    if(ds.noLabel)return;
+    const pts=ch.getDatasetMeta(i).data; if(!pts.length)return;
+    const p=pts[pts.length-1], raw=ds.data[ds.data.length-1];
+    items.push({y:p.y,x:p.x,text:`${ds.label}: ${raw.y}`,color:ds.borderColor});
+  });
+  items.sort((a,b)=>a.y-b.y);
+  for(let i=1;i<items.length;i++) if(items[i].y-items[i-1].y<22) items[i].y=items[i-1].y+22;
+  ctx.save(); ctx.font="600 12px -apple-system,Segoe UI,sans-serif"; ctx.textBaseline="middle";
+  items.forEach(it=>{
+    const w=ctx.measureText(it.text).width+16, x=Math.min(it.x+8,ch.width-w-2);
+    ctx.fillStyle=it.color; ctx.beginPath(); ctx.roundRect(x,it.y-10,w,20,6); ctx.fill();
+    ctx.fillStyle="#fff"; ctx.fillText(it.text,x+8,it.y+.5);
+  });
+  ctx.restore();
+}};
+
+// Sortable table: cols = [{h, v(row)->sort value, f(row)->html, n:numeric}]
+function table(cols,rows,sortCol=0,asc=true){
+  const id="t"+Math.random().toString(36).slice(2);
+  const draw=()=>{
+    const c=cols[sortCol];
+    const sorted=[...rows].sort((a,b)=>{
+      const x=c.v(a),y=c.v(b);
+      if(x==null)return 1; if(y==null)return -1;
+      return (x<y?-1:x>y?1:0)*(asc?1:-1);
+    });
+    const el=$(id); if(!el)return;
+    el.innerHTML=`<table><thead><tr>${cols.map((c,i)=>`<th class="${c.n?"n":""}" data-i="${i}">${c.h}${i===sortCol?(asc?" ▲":" ▼"):""}</th>`).join("")}</tr></thead>
+      <tbody>${sorted.map(r=>`<tr>${cols.map(c=>`<td class="${c.n?"n":""}">${c.f?c.f(r):esc(c.v(r)??"")}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    el.querySelectorAll("th").forEach(th=>th.onclick=()=>{const i=+th.dataset.i;asc=i===sortCol?!asc:true;sortCol=i;draw()});
+  };
+  setTimeout(draw);
+  return `<div class="wrap" id="${id}"></div>`;
+}
+

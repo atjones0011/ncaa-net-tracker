@@ -56,25 +56,6 @@ let sport=getSport(), d, picked=[], range="all", chart;
 }
 renderShell("dashboard");
 
-const endLabels={id:"endLabels",afterDatasetsDraw(ch){
-  const {ctx}=ch, items=[];
-  ch.data.datasets.forEach((ds,i)=>{
-    const pts=ch.getDatasetMeta(i).data; if(!pts.length)return;
-    const p=pts[pts.length-1], raw=ds.data[ds.data.length-1];
-    items.push({y:p.y,x:p.x,text:`${ds.label}: ${raw.y}`,color:ds.borderColor});
-  });
-  items.sort((a,b)=>a.y-b.y);
-  for(let i=1;i<items.length;i++) if(items[i].y-items[i-1].y<22) items[i].y=items[i-1].y+22;
-  ctx.save(); ctx.font="600 12px -apple-system,Segoe UI,sans-serif"; ctx.textBaseline="middle";
-  items.forEach(it=>{
-    const w=ctx.measureText(it.text).width+16, x=Math.min(it.x+8,ch.width-w-2);
-    ctx.fillStyle=it.color; ctx.beginPath(); ctx.roundRect(x,it.y-10,w,20,6); ctx.fill();
-    ctx.fillStyle="#fff"; ctx.fillText(it.text,x+8,it.y+.5);
-  });
-  ctx.restore();
-}};
-
-const isoDay=v=>new Date(v*864e5).toISOString().slice(0,10);
 function startIdx(){
   if(range==="all")return 0;
   const L=d.dates.length-1;
@@ -109,7 +90,7 @@ function render(){
   const L=d.dates.length-1, b=baseIndex(d,7), cols=colors(), s0=startIdx();
 
   // cards
-  $("cards").innerHTML=picked.map((t,i)=>`<div class="tcard">${mono(t,"l",cols[i])}<div><b>${esc(t)}</b><small>${esc(d.teams[t].conf)}</small></div><button class="x" data-t="${esc(t)}" title="Remove">×</button></div>`).join("")
+  $("cards").innerHTML=picked.map((t,i)=>`<div class="tcard">${mono(t,"l",cols[i])}<div><b><a href="${teamHref(sport,t)}" style="color:inherit">${esc(t)}</a></b><small>${esc(d.teams[t].conf)}</small></div><button class="x" data-t="${esc(t)}" title="Remove">×</button></div>`).join("")
     ||`<div class="tcard empty">Search above to add a team</div>`;
   $("cards").querySelectorAll(".x").forEach(x=>x.onclick=()=>{picked=picked.filter(t=>t!==x.dataset.t);render()});
 
@@ -128,14 +109,14 @@ function render(){
   const note=span<7?` Only ${span} day${span===1?"":"s"} of history so far.`:"";
   $("sumsub").textContent=`Current NET and change since ${fmtDate(d.dates[b])}.${note}`;
   $("summary").innerHTML=`<table><thead><tr><th>Team</th><th class="n">NET</th><th class="n">${span>=7?"7-Day":span+"-Day"} Change</th></tr></thead><tbody>${
-    picked.map((t,i)=>`<tr><td><div class="tm">${mono(t,"s",cols[i])}${esc(t)}</div></td><td class="n">${d.teams[t].ranks[L]}</td><td class="n">${delta(chg(d.teams[t],b,L))}</td></tr>`).join("")}</tbody></table>`;
+    picked.map((t,i)=>`<tr><td><div class="tm">${mono(t,"s",cols[i])}${teamLink(sport,t)}</div></td><td class="n">${d.teams[t].ranks[L]}</td><td class="n">${delta(chg(d.teams[t],b,L))}</td></tr>`).join("")}</tbody></table>`;
 
   // movers
   $("movsub").textContent=`NET movement since ${fmtDate(d.dates[b])}.`;
   const rows=current(d).map(r=>({...r,c:chg(r.t,b,L)})).filter(r=>r.c!=null);
   const up=[...rows].sort((x,y)=>y.c-x.c).slice(0,4).filter(r=>r.c>0), dn=[...rows].sort((x,y)=>x.c-y.c).slice(0,4).filter(r=>r.c<0);
   $("movers").innerHTML=`<table><thead><tr><th>#</th><th>Team</th><th class="n">NET</th><th class="n">Δ</th><th>Trend</th></tr></thead><tbody>${
-    [...up,...dn].map((r,i)=>`<tr><td>${i+1}</td><td><div class="tm">${mono(r.name,"s")}${esc(r.name)}</div></td><td class="n">${r.rank}</td><td class="n">${delta(r.c)}</td><td>${spark(r.t.ranks,r.c>0?"#15803d":"#dc2626")}</td></tr>`).join("")}</tbody></table>`;
+    [...up,...dn].map((r,i)=>`<tr><td>${i+1}</td><td><div class="tm">${mono(r.name,"s")}${teamLink(sport,r.name)}</div></td><td class="n">${r.rank}</td><td class="n">${delta(r.c)}</td><td>${spark(r.t.ranks,r.c>0?"#15803d":"#dc2626")}</td></tr>`).join("")}</tbody></table>`;
 
   // links + glance
   [["conf","conf"],["bubble","bubble"],["mw","mw"],["quad","quad"]].forEach(([id,tab])=>$("l-"+id).href=`reports.html#${sport}|${tab}`);
