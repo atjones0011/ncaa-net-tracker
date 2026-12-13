@@ -1,7 +1,10 @@
 name: Collect NET rankings
 on:
   schedule:
-    - cron: "30 11 * * *"   # daily 11:30 UTC (~6:30am ET); NCAA updates overnight
+    # Two off-peak slots (avoid :00/:30, which GitHub often delays or drops).
+    # The second is a backup; repeat runs are no-ops (collect skips seen dates).
+    - cron: "17 11 * * *"   # ~6:17am ET; NCAA updates overnight
+    - cron: "47 15 * * *"   # ~10:47am ET backup
   workflow_dispatch:
 permissions:
   contents: write
