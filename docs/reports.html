@@ -3,69 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NCAA NET Reports</title>
-<style>
-  body{font:16px/1.5 system-ui,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a1a}
-  h1{font-size:1.4rem;margin:0}
-  h2{font-size:1.05rem;margin:1.25rem 0 .4rem}
-  a{color:#2563eb}
-  .sub{color:#666;margin:.25rem 0 1rem;font-size:.9rem}
-  .bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.5rem 0}
-  select,input{padding:.45rem;font-size:1rem;max-width:100%}
-  .tabs{display:flex;flex-wrap:wrap;gap:.25rem;border-bottom:1px solid #ddd;margin-top:1rem}
-  .tabs button{border:0;background:none;padding:.5rem .8rem;font-size:.95rem;cursor:pointer;border-bottom:2px solid transparent;color:#555}
-  .tabs button.on{color:#111;border-color:#2563eb;font-weight:600}
-  table{border-collapse:collapse;width:100%;font-size:.9rem;margin:.4rem 0}
-  th,td{padding:.3rem .5rem;text-align:left;border-bottom:1px solid #eee;white-space:nowrap}
-  th{cursor:pointer;user-select:none;background:#fafafa;position:sticky;top:0}
-  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-  .up{color:#16a34a}.down{color:#dc2626}.muted{color:#888}
-  .wrap{overflow-x:auto}
-  .cols{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
-  @media(max-width:700px){.cols{grid-template-columns:1fr}}
-  .note{color:#666;font-size:.85rem}
-</style>
+<title>Reports · NET Pulse</title>
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/common.js"></script>
 </head>
 <body>
-<h1>NCAA NET Reports</h1>
-<p class="sub"><a href="./">&larr; Rank chart</a> · <span id="meta">Loading…</span></p>
-<div class="bar">
-  <select id="sport"><option value="men">Men's</option><option value="women">Women's</option></select>
-</div>
-<div class="tabs" id="tabs"></div>
-<div id="view"></div>
+<header class="topbar" id="topbar"></header>
+<main class="page">
+  <div class="controls">
+    <div class="seg" id="sport"><button data-s="men">Men's</button><button data-s="women">Women's</button></div>
+    <span id="live"></span>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <section class="card" id="view"></section>
+</main>
 <script>
 const TABS={movers:"Risers & fallers",conf:"Conferences",bubble:"Bubble watch",mw:"Men vs women",quad:"Quad trends"};
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-let D={}, sport="men", tab="movers", opts={days:7, conf:"", team:""};
+renderShell("reports");
+let D={}, sport=getSport(), tab="movers", opts={days:7, conf:"", team:""};
 const h=decodeURIComponent(location.hash.slice(1)).split("|");
-if(["men","women"].includes(h[0]))sport=h[0];
 if(TABS[h[1]])tab=h[1];
-$("sport").value=sport;
 
 Promise.all(["men","women"].map(s=>fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json()).then(d=>D[s]=d))).then(()=>{
   $("tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
   $("tabs").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;show()}};
-  $("sport").onchange=e=>{sport=e.target.value;opts.team="";show()};
+  $("sport").onclick=e=>{const v=e.target.dataset.s;if(v&&v!==sport){sport=v;saveSport(v);opts.team="";opts.conf="";show()}};
   show();
 });
 
 const last=(a)=>a.at(-1);
-const days=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
-// teams with a rank on the latest snapshot
-function current(d=D[sport]){
-  const L=d.dates.length-1;
-  return Object.entries(d.teams).filter(([,t])=>t.ranks[L]!=null).map(([name,t])=>({name,conf:t.conf,rank:t.ranks[L],t}));
-}
-// index of the snapshot closest to N days before the latest (earliest if history is shorter)
-function baseIndex(d,n){
-  const L=d.dates.length-1; let best=0;
-  for(let i=0;i<L;i++) if(days(d.dates[i],d.dates[L])>=n) best=i;
-  return best;
-}
-const delta=v=>v==null?'<span class="muted">–</span>':v>0?`<span class="up">▲ ${v}</span>`:v<0?`<span class="down">▼ ${-v}</span>`:'<span class="muted">0</span>';
-
 // Sortable table: cols = [{h, v(row)->sort value, f(row)->html, n:numeric}]
 function table(cols,rows,sortCol=0,asc=true){
   const id="t"+Math.random().toString(36).slice(2);
@@ -88,7 +54,8 @@ function table(cols,rows,sortCol=0,asc=true){
 function show(){
   document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
   const d=D[sport];
-  $("meta").textContent=`${d.dates.length} snapshots, ${d.dates[0]} to ${last(d.dates)}`;
+  document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
+  $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
   $("view").innerHTML=VIEWS[tab](d);
   location.hash=encodeURIComponent([sport,tab].join("|"));
   document.querySelectorAll("[data-opt]").forEach(el=>el.onchange=()=>{opts[el.dataset.opt]=el.dataset.num?+el.value:el.value;show()});
@@ -104,7 +71,7 @@ movers(d){
   const cols=[{h:"Team",v:r=>r.name},{h:"Conf",v:r=>r.conf},{h:"Was",v:r=>r.from,n:1},{h:"Now",v:r=>r.rank,n:1},{h:"Change",v:r=>r.chg,f:r=>delta(r.chg),n:1}];
   return `<div class="bar"><label>Window <select data-opt="days" data-num="1">${[1,7,30].map(n=>`<option value="${n}" ${n===opts.days?"selected":""}>${n} day${n>1?"s":""}</option>`).join("")}</select></label>
     <span class="note">Comparing ${d.dates[b]} → ${d.dates[L]} (${days(d.dates[b],d.dates[L])} days of history available)</span></div>
-    <div class="cols"><div><h2>Biggest risers</h2>${table(cols,up,4,false)}</div><div><h2>Biggest fallers</h2>${table(cols,dn,4,true)}</div></div>`;
+    <div class="cols"><div><h3>Biggest risers</h3>${table(cols,up,4,false)}</div><div><h3>Biggest fallers</h3>${table(cols,dn,4,true)}</div></div>`;
 },
 conf(d){
   const L=d.dates.length-1, cur=current(d);
@@ -115,9 +82,9 @@ conf(d){
   });
   const cols=[{h:"Conference",v:r=>r.c},{h:"Teams",v:r=>r.n,n:1},{h:"Avg rank",v:r=>r.avg,f:r=>r.avg.toFixed(1),n:1},{h:"Median",v:r=>r.med,n:1},
     {h:"Top 25",v:r=>r.t25,n:1},{h:"Top 50",v:r=>r.t50,n:1},{h:"Best team",v:r=>r.best.rank,f:r=>`${esc(r.best.name)} (${r.best.rank})`}];
-  let html=`<h2>Conference strength</h2><p class="note">Ranked by average NET of member teams. Click a column to sort.</p>${table(cols,rows,2,true)}`;
+  let html=`<h3>Conference strength</h3><p class="note">Ranked by average NET of member teams. Click a column to sort.</p>${table(cols,rows,2,true)}`;
   const confs=Object.keys(by).sort();
-  html+=`<h2>Conference detail</h2><div class="bar"><select data-opt="conf"><option value="">Choose a conference…</option>${confs.map(c=>`<option ${c===opts.conf?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`;
+  html+=`<h3>Conference detail</h3><div class="bar"><select data-opt="conf"><option value="">Choose a conference…</option>${confs.map(c=>`<option ${c===opts.conf?"selected":""}>${esc(c)}</option>`).join("")}</select></div>`;
   if(by[opts.conf]){
     const b=baseIndex(d,7);
     const tc=[{h:"Rank",v:r=>r.rank,n:1},{h:"Team",v:r=>r.name},{h:"7-day",v:r=>r.t.ranks[b]==null?null:r.t.ranks[b]-r.rank,f:r=>delta(r.t.ranks[b]==null?null:r.t.ranks[b]-r.rank),n:1}];
@@ -131,7 +98,7 @@ bubble(d){
   const cols=[{h:"Rank",v:r=>r.rank,n:1},{h:"Team",v:r=>r.name},{h:"Conf",v:r=>r.conf},
     {h:"Change",v:r=>r.chg,f:r=>delta(r.chg),n:1},
     {h:"Q1",v:r=>r.q&&r.q[0]},{h:"Q2",v:r=>r.q&&r.q[1]},{h:"Q3",v:r=>r.q&&r.q[2]},{h:"Q4",v:r=>r.q&&r.q[3]}];
-  return `<h2>Bubble watch: NET 30–60</h2><p class="note">Change is vs ${d.dates[b]}. Quad records are W-L.</p>${table(cols,rows,0,true)}`;
+  return `<h3>Bubble watch: NET 30–60</h3><p class="note">Change is vs ${d.dates[b]}. Quad records are W-L.</p>${table(cols,rows,0,true)}`;
 },
 mw(){
   const m=D.men,w=D.women,mL=m.dates.length-1,wL=w.dates.length-1;
@@ -139,7 +106,7 @@ mw(){
     .map(n=>({n,conf:m.teams[n].conf,m:m.teams[n].ranks[mL],w:w.teams[n].ranks[wL]}));
   const cols=[{h:"School",v:r=>r.n},{h:"Men's conf",v:r=>r.conf},{h:"Men's NET",v:r=>r.m,n:1},{h:"Women's NET",v:r=>r.w,n:1},
     {h:"Gap (M−W)",v:r=>r.m-r.w,f:r=>(r.m-r.w>0?"+":"")+(r.m-r.w),n:1}];
-  return `<h2>Men vs women by school</h2><p class="note">Schools ranked in both. Positive gap means the women's team is ranked higher. ${rows.length} schools.</p>${table(cols,rows,2,true)}`;
+  return `<h3>Men vs women by school</h3><p class="note">Schools ranked in both. Positive gap means the women's team is ranked higher. ${rows.length} schools.</p>${table(cols,rows,2,true)}`;
 },
 quad(d){
   const names=Object.keys(d.teams).filter(n=>d.teams[n].quads.some(Boolean));
@@ -147,7 +114,7 @@ quad(d){
   const t=d.teams[opts.team];
   const rows=d.dates.map((date,i)=>({date,rank:t.ranks[i],q:t.quads[i]})).filter(r=>r.q);
   const cols=[{h:"Snapshot",v:r=>r.date},{h:"NET",v:r=>r.rank,n:1},...[0,1,2,3].map(i=>({h:"Quad "+(i+1),v:r=>r.q[i]}))];
-  return `<h2>Quad record by snapshot</h2>
+  return `<h3>Quad record by snapshot</h3>
     <div class="bar"><select data-opt="team">${names.sort().map(n=>`<option ${n===opts.team?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
     <p class="note">Quad records are only collected from 2026-12-12 onward, so earlier snapshots are not shown.</p>${table(cols,rows,0,true)}`;
 }};

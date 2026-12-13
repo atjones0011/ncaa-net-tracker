@@ -1,5 +1,6 @@
 """Merge daily CSV snapshots into docs/data/<sport>.json for the site."""
 import csv, json, sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -15,9 +16,10 @@ def main(sports):
             dates.append(f.stem)
             with f.open() as fh:
                 for row in csv.DictReader(fh):
-                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}, "quads": {}})
+                    t = teams.setdefault(row["team"], {"conf": row["conf"], "ranks": {}, "records": {}, "quads": {}})
                     t["conf"] = row["conf"]
                     t["ranks"][i] = int(row["rank"])
+                    t["records"][i] = row["record"]
                     if row.get("q1") is not None:  # absent in pre-Quad snapshots
                         t["quads"][i] = [row["q1"], row["q2"], row["q3"], row["q4"]]
         out = {
@@ -26,6 +28,7 @@ def main(sports):
                 name: {
                     "conf": t["conf"],
                     "ranks": [t["ranks"].get(i) for i in range(len(dates))],
+                    "records": [t["records"].get(i) for i in range(len(dates))],
                     # [Q1, Q2, Q3, Q4] "W-L" strings per date; null before Quad collection began
                     "quads": [t["quads"].get(i) for i in range(len(dates))],
                 }
@@ -34,6 +37,12 @@ def main(sports):
         }
         dest = ROOT / "docs" / "data" / f"{sport}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
+        # generated_at only moves when the data does, so reruns don't create empty commits
+        out["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if dest.exists():
+            old = json.loads(dest.read_text())
+            if {k: v for k, v in old.items() if k != "generated_at"} == {k: v for k, v in out.items() if k != "generated_at"}:
+                out["generated_at"] = old.get("generated_at", out["generated_at"])
         dest.write_text(json.dumps(out, separators=(",", ":")))
         print(f"{sport}: {len(dates)} snapshots, {len(teams)} teams")
 
