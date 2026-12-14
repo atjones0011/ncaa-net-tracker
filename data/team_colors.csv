@@ -1,0 +1,366 @@
+school,color
+A&M-Corpus Christi,#007AC1
+Abilene Christian,#582C83
+Air Force,#0032A0
+Akron,#0F192B
+Alabama,#9D2235
+Alabama A&M,#862633
+Alabama St.,#010101
+Alcorn,#512D6D
+American,#A6192E
+App State,#010101
+Arizona,#00205B
+Arizona St.,#8A0C3C
+Ark.-Pine Bluff,#010101
+Arkansas,#9D2235
+Arkansas St.,#C8102E
+Army West Point,#010101
+Auburn,#FA4616
+Austin Peay,#BA0C2F
+BYU,#0047BA
+Ball St.,#BA0C2F
+Baylor,#1B3E30
+Bellarmine,#772F40
+Belmont,#0D2C6B
+Bethune-Cookman,#6F263D
+Binghamton,#006747
+Boise St.,#0032A0
+Boston College,#862633
+Boston U.,#C8102E
+Bowling Green,#FE5000
+Bradley,#A21B21
+Brown,#4E3629
+Bryant,#010101
+Bucknell,#071D49
+Buffalo,#0057B8
+Butler,#13294B
+CSU Bakersfield,#0032A0
+CSUN,#BB2531
+Cal Poly,#193E30
+Cal St. Fullerton,#FF671F
+California,#041E42
+California Baptist,#171F3B
+Campbell,#FF4713
+Canisius,#0C2340
+Central Ark.,#582C83
+Central Conn. St.,#003087
+Central Mich.,#6F263D
+Charleston So.,#15233C
+Charlotte,#124D39
+Chattanooga,#00416D
+Chicago St.,#006747
+Cincinnati,#C8102E
+Clemson,#FF6720
+Cleveland St.,#115740
+Coastal Carolina,#007377
+Col. of Charleston,#76232F
+Colgate,#772430
+Colorado,#010101
+Colorado St.,#2C5234
+Columbia,#97CAEB
+Coppin St.,#0C3354
+Cornell,#B32025
+Creighton,#0032A0
+Dartmouth,#046A38
+Davidson,#C8102E
+Dayton,#D50032
+DePaul,#003DA5
+Delaware,#006095
+Delaware St.,#DA291C
+Denver,#B90C2F
+Detroit Mercy,#A6192E
+Drake,#002F6C
+Drexel,#1D2D4F
+Duke,#002D72
+Duquesne,#BA0C2F
+ETSU,#041E42
+East Carolina,#582C83
+East Texas A&M,#00205B
+Eastern Ill.,#003594
+Eastern Ky.,#6F263D
+Eastern Mich.,#046A38
+Eastern Wash.,#A6192E
+Elon,#76232F
+Evansville,#470A68
+FDU,#72293C
+FGCU,#002D72
+FIU,#091F3F
+Fairfield,#C8102E
+Fla. Atlantic,#002855
+Florida,#003087
+Florida A&M,#FF8200
+Florida St.,#76253A
+Fordham,#6F263D
+Fresno St.,#D50032
+Furman,#582C83
+Ga. Southern,#041E42
+Gardner-Webb,#A82931
+George Mason,#1A5632
+George Washington,#041E42
+Georgetown,#141F35
+Georgia,#DA291C
+Georgia St.,#264391
+Georgia Tech,#B3A369
+Gonzaga,#041E42
+Grambling,#010101
+Grand Canyon,#5F259F
+Green Bay,#0F5640
+Hampton,#0033A0
+Harvard,#912235
+Hawaii,#154734
+High Point,#330072
+Hofstra,#003594
+Holy Cross,#582C83
+Houston,#E51636
+Houston Christian,#002F87
+Howard,#00263E
+IU Indy,#A90533
+Idaho,#010101
+Idaho St.,#F47920
+Illinois,#F15A22
+Illinois St.,#C8102E
+Indiana,#970310
+Indiana St.,#1E437B
+Iona,#6F2C3F
+Iowa,#010101
+Iowa St.,#A6192E
+Jackson St.,#041E42
+Jacksonville,#004E42
+Jacksonville St.,#C8102E
+James Madison,#330072
+Kansas,#1967B8
+Kansas City,#004B87
+Kansas St.,#582C83
+Kennesaw St.,#010101
+Kent St.,#003976
+Kentucky,#3258AF
+LIU,#68A8D0
+LMU (CA),#AB0C2F
+LSU,#582C83
+LSU New Orleans,#0057B8
+La Salle,#003057
+Lafayette,#862633
+Lamar University,#D50032
+Le Moyne,#154734
+Lehigh,#653819
+Liberty,#971A1F
+Lindenwood,#010101
+Lipscomb,#2E1A47
+Little Rock,#6F263D
+Long Beach St.,#010101
+Longwood,#041E42
+Louisiana,#C8102E
+Louisiana Tech,#003087
+Louisville,#EE2722
+Loyola Chicago,#861F41
+Loyola Maryland,#115740
+Maine,#0C2340
+Manhattan,#046A38
+Marist,#C8102E
+Marquette,#1D2953
+Marshall,#00B140
+Maryland,#C8102E
+Massachusetts,#732122
+McNeese,#003087
+Memphis,#173B70
+Mercer,#E87722
+Mercyhurst,#00594C
+Merrimack,#003057
+Miami (FL),#154734
+Miami (OH),#C8102E
+Michigan,#041E42
+Michigan St.,#173F35
+Middle Tenn.,#006FAB
+Milwaukee,#010101
+Minnesota,#861F41
+Mississippi St.,#5D1725
+Mississippi Val.,#046A38
+Missouri,#010101
+Missouri St.,#6F2C3F
+Monmouth,#041E42
+Montana,#6F2C3F
+Montana St.,#00205B
+Morehead St.,#0032A0
+Morgan St.,#FC4C02
+Mount St. Mary's,#002F6C
+Murray St.,#0C2340
+N.C. A&T,#002D72
+N.C. Central,#862633
+NC State,#C8102E
+NIU,#BA0C2F
+NJIT,#D7282F
+Navy,#00205B
+Nebraska,#C8102E
+Nevada,#041E42
+New Hampshire,#041E42
+New Haven,#102B4E
+New Mexico,#BA0C2F
+New Mexico St.,#891619
+Niagara,#582C83
+Nicholls,#A6192E
+Norfolk St.,#007A53
+North Ala.,#582C83
+North Carolina,#7BAFD4
+North Dakota,#009A44
+North Dakota St.,#115740
+North Florida,#001B49
+North Texas,#007A33
+Northeastern,#C8102E
+Northern Ariz.,#00205B
+Northern Colo.,#002855
+Northern Ky.,#010101
+Northwestern,#4E2A84
+Northwestern St.,#54209E
+Notre Dame,#0C2340
+Oakland,#010101
+Ohio,#154734
+Ohio St.,#CE0F3E
+Oklahoma,#9D2235
+Oklahoma St.,#DF4F2A
+Old Dominion,#0B4071
+Ole Miss,#C8102E
+Omaha,#010101
+Oral Roberts,#011E41
+Oregon,#173F35
+Oregon St.,#DC4405
+Pacific,#E35205
+Penn,#002D72
+Penn St.,#041E42
+Pepperdine,#00205B
+Pittsburgh,#003594
+Portland,#31006F
+Portland St.,#154734
+Prairie View,#582C83
+Presbyterian,#005394
+Princeton,#E87722
+Providence,#010101
+Purdue,#010101
+Purdue Fort Wayne,#1F3D7C
+Queens (NC),#0D2D6C
+Quinnipiac,#0C2340
+Radford,#C8102E
+Rhode Island,#041E42
+Rice,#00205B
+Richmond,#BA0C2F
+Rider,#9D2235
+Robert Morris,#041E42
+Rutgers,#C8102E
+SFA,#532F7C
+SIUE,#DB372F
+SMU,#A80000
+Sacramento St.,#115740
+Sacred Heart,#BA0C2F
+Saint Joseph's,#A90533
+Saint Louis,#003DA5
+Saint Mary's (CA),#E51B24
+Saint Peter's,#21375C
+Sam Houston,#DF502A
+Samford,#0C2340
+San Diego,#00205B
+San Diego St.,#A6192E
+San Francisco,#205C40
+San Jose St.,#233A82
+Santa Clara,#862633
+Seattle U,#BA0C2F
+Seton Hall,#1A5DAD
+Siena,#006747
+South Alabama,#BF0D3E
+South Carolina,#862633
+South Carolina St.,#862633
+South Dakota,#BA0C2F
+South Dakota St.,#0032A0
+South Fla.,#006747
+Southeast Mo. St.,#010101
+Southeastern La.,#1D4C30
+Southern California,#9D2235
+Southern Ill.,#6F263D
+Southern Ind.,#002855
+Southern Miss.,#010101
+Southern U.,#69B3E7
+Southern Utah,#BA0C2F
+St. Bonaventure,#412E26
+St. John's (NY),#BA0C2F
+St. Thomas (MN),#412784
+Stanford,#9D2235
+Stetson,#006747
+Stonehill,#582C83
+Stony Brook,#A6192E
+Syracuse,#DC4405
+TCU,#592D82
+Tarleton St.,#582C83
+Temple,#B30838
+Tennessee,#FF8200
+Tennessee St.,#272E63
+Tennessee Tech,#753BBD
+Texas,#CB6015
+Texas A&M,#5D0025
+Texas Southern,#6F263D
+Texas St.,#572932
+Texas Tech,#ED1F2A
+The Citadel,#77A5C3
+Toledo,#00205B
+Towson,#010101
+Troy,#9D2235
+Tulane,#006747
+Tulsa,#002D72
+UAB,#006341
+UAlbany,#46166B
+UC Davis,#002855
+UC Irvine,#0C2340
+UC Riverside,#1E437B
+UC San Diego,#192847
+UC Santa Barbara,#0032A0
+UCF,#010101
+UCLA,#0072CE
+UConn,#0C2340
+UIC,#DB0032
+UIW,#CB333B
+ULM,#8A2432
+UMBC,#010101
+UMES,#5D0024
+UMass Lowell,#003DA5
+UNC Asheville,#002F6C
+UNC Greensboro,#13294B
+UNCW,#00685E
+UNI,#470A68
+UNLV,#C8102E
+USC Upstate,#008445
+UT Arlington,#003DA5
+UT Martin,#0C2340
+UTEP,#041E42
+UTRGV,#FF4D00
+UTSA,#0A2240
+Utah,#D42331
+Utah St.,#00263A
+Utah Tech,#BA1C21
+Utah Valley,#275D38
+VCU,#010101
+VMI,#E4002B
+Valparaiso,#693F23
+Vanderbilt,#010101
+Vermont,#154734
+Villanova,#001F5B
+Virginia,#232D4B
+Virginia Tech,#861F41
+Wagner,#034638
+Wake Forest,#010101
+Washington,#33006F
+Washington St.,#9D2235
+Weber St.,#470A68
+West Florida,#0072CE
+West Ga.,#0032A0
+West Virginia,#0F2D52
+Western Caro.,#5F259F
+Western Ill.,#59327E
+Western Ky.,#C8102E
+Western Mich.,#511B00
+Wichita St.,#010101
+William & Mary,#095540
+Winthrop,#9D2235
+Wisconsin,#BA0C2F
+Wofford,#8A6E4B
+Wright St.,#046A38
+Wyoming,#4E3629
+Xavier,#0C2340
+Yale,#111C2C
+Youngstown St.,#C8102E

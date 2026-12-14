@@ -3,7 +3,11 @@
 Daily snapshots of the NCAA men's and women's basketball NET rankings, with a dashboard of each team's rank over time, plus reports on movers, conferences, bubble teams, men vs. women, and Quad records.
 
 - `scripts/collect.py` fetches the current rankings from [ncaa-api](https://github.com/henrygd/ncaa-api) and saves `data/<sport>/<date>.csv`. The date comes from the page's "Through Games" stamp, and repeat days are skipped. Pass `women` to collect the women's rankings.
-- `scripts/build.py` merges the snapshots into `docs/data/<sport>.json`.
+- `scripts/games.py` collects the game ledger (schedule, results, venues) into `data/games/<sport>/games.csv` from the NCAA scoreboard, via the same API.
+- `scripts/derive_games.py` turns the ledger into per-team results: neutral-site inference (venue differs from the home team's most common home venue), Quad classification from current NET, conference record, and strength of schedule. Quad cut lines are per sport (the women's were fitted to the NET page's own Quad columns). Games with no venue in the NCAA data are resolved against NET's published Home/Road/Neutral counts. Non-D1 opponents are labelled `non-D1`, count as Quad 4, and carry rank = lowest NET + 1. SOS is the average opponent NET (lower = tougher).
+- `scripts/validate_games.py` is the acceptance check: derived records, Home/Road/Neutral and Quads vs the NET page, plus the list of unmatched school names. Fix mismatches by adding rows to `data/team_aliases.csv` (`alias,net_name`).
+- `scripts/colors.py` collects each school's primary color (from the game detail feed) into `data/team_colors.csv`; `data/color_overrides.csv` (school,color) wins over it. The site uses them for tiles and chart lines; teams on one chart with near-identical colors get different dash patterns and point shapes.
+- `scripts/build.py` merges the snapshots into `docs/data/<sport>.json` and the ledger into `docs/data/<sport>-games.json`.
 - `.github/workflows/collect.yml` runs both daily and commits the result.
 - `docs/` holds static pages: `index.html` (dashboard), `rankings.html`, `reports.html`, `teams.html` (index) and `team.html` (per-team résumé, `#men|Illinois`), all served by GitHub Pages. Shared styles and helpers live in `docs/assets/`. Team tiles are generated monograms, not logos.
 - `scripts/backfill_wayback.py` is a one-off that backfills earlier dates from Wayback Machine captures.

@@ -52,14 +52,15 @@
 <script>
 renderShell("teams");
 const SPORT=getSport();
-let sport=SPORT, d, name, range="all", nearby=true, chart;
+let sport=SPORT, d, G=null, name, range="all", nearby=true, chart;
 { const h=decodeURIComponent(location.hash.slice(1)).split("|");
   if(["men","women"].includes(h[0]))h.shift();
   name=h[0]||""; }
-const ORANGE="#e8590c", FADES=["#7c8aa5","#7c9cf0","#e5a35a","#6cbf8a"];
+const mainColor=()=>lineColor(teamColor(name));
 
 async function load(){
   d=await loadSport(sport);
+  G=await fetch(`data/${sport}-games.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
   document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
   $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
   if(!d.teams[name]||d.teams[name].ranks.at(-1)==null){
@@ -71,6 +72,36 @@ async function load(){
 }
 
 const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const LOC={H:"Home",A:"Away",N:"Neutral"};
+const CUTS_BY_SPORT={men:{H:[30,75,160],N:[50,100,200],A:[75,135,240]},women:{H:[25,55,90],N:[35,65,105],A:[45,80,130]}};
+const gm=a=>a?{date:a[0],opp:a[1],rank:a[2],loc:a[3],res:a[4],ts:a[5],os:a[6],q:a[7],conf:a[8],venue:a[9],raw:a[10]}:null;
+const oppLabel=g=>g.opp==="non-D1"?"non-D1":`#${g.rank} ${esc(g.opp)}`;
+const vsAt=g=>g.loc==="A"?"at":"vs";
+const ordinal=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+// Opponent Watch: how close an upcoming opponent sits to a Quad cut line (+/- 8 NET spots)
+function watch(g){
+  if(g.opp==="non-D1")return null;
+  const cuts=CUTS_BY_SPORT[sport][g.loc]; let best=null;
+  cuts.forEach((c,i)=>{const dist=g.rank-(c+.5); if(Math.abs(dist)<=8&&(!best||Math.abs(dist)<Math.abs(best.dist)))best={dist,c,i}});
+  if(!best)return null;
+  const upgrade=best.dist>0; // just outside the better Quad: if they climb, a win here gets better
+  return {line:`Q${best.i+1}/Q${best.i+2} ${LOC[g.loc].toLowerCase()} line (${best.c})`,impact:upgrade?"Upgrade":"Risk",
+    tip:upgrade?"Just outside the better Quad. If this opponent climbs, a win here becomes more valuable.":"Just inside the better Quad. If this opponent slips, a win here gets worse and a loss gets harder to justify."};
+}
+function gtable(gs){
+  if(!gs.length)return '<p class="note">None yet.</p>';
+  return `<table><thead><tr><th>Opponent</th><th>Loc</th><th class="n">NET</th></tr></thead><tbody>${gs.map(g=>`<tr><td title="${esc(g.raw)}">${g.opp==="non-D1"?"non-D1":esc(g.opp)}</td><td>${LOC[g.loc]}</td><td class="n">${g.opp==="non-D1"?"–":g.rank}</td></tr>`).join("")}</tbody></table>`;
+}
+function wtable(up){
+  const rows=up.map(g=>({g,w:watch(g)})).filter(r=>r.w).slice(0,8);
+  if(!rows.length)return '<p class="note">No upcoming games sit near a Quad cut line right now.</p>';
+  const cls={Upgrade:"background:#dcfce7;color:#166534",Risk:"background:#fef3c7;color:#92400e"};
+  return `<table><thead><tr><th>Date</th><th>Opponent</th><th class="n">NET</th><th>Boundary</th><th>Impact</th></tr></thead><tbody>${rows.map(({g,w})=>`<tr><td>${fmtDate(g.date)}</td><td>${vsAt(g)} ${esc(g.opp)}</td><td class="n">${g.rank}</td><td>${w.line}</td><td title="${esc(w.tip)}"><span style="${cls[w.impact]};padding:.1rem .55rem;border-radius:999px;font-size:.8rem;font-weight:600">${w.impact}</span></td></tr>`).join("")}</tbody></table>`;
+}
+function stable(gs){
+  return `<table><thead><tr><th>Date</th><th>Opponent</th><th>Loc</th><th class="n">NET</th><th class="n">Quad</th><th>Result</th></tr></thead><tbody>${gs.map(g=>`<tr${g.res?"":' style="color:var(--muted)"'}><td>${fmtDate(g.date)}</td><td title="${esc(g.raw)}">${vsAt(g)} ${g.opp==="non-D1"?"non-D1":esc(g.opp)}</td><td>${LOC[g.loc]}</td><td class="n">${g.opp==="non-D1"?"–":g.rank}</td><td class="n">Q${g.q}</td><td>${g.res?`<span class="${g.res==="W"?"up":"down"}">${g.res}</span> ${g.ts}-${g.os}`:"–"}</td></tr>`).join("")}</tbody></table>`;
+}
+
 function build(){
   const L=d.dates.length-1,t=d.teams[name],rank=t.ranks[L];
   const b7=baseIndex(d,7),b30=baseIndex(d,30);
@@ -82,11 +113,16 @@ function build(){
   const stat=(label,c,b)=>`<div class="card stat"><small>${label}</small><b>${c==null?"–":c>0?`<span class="up">▲ +${c}</span>`:c<0?`<span class="down">▼ ${c}</span>`:"0"}</b><span>since ${fmtDate(d.dates[b])} (${span(b)} day${span(b)===1?"":"s"})</span></div>`;
   const vn=t.venues[L], qd=t.quads[L], rec=t.records[L];
   const ranks=t.ranks.filter(x=>x!=null), best=Math.min(...ranks), worst=Math.max(...ranks);
+  const gt=G&&G.teams[name], games=gt?gt.games.map(gm):[], played=games.filter(g=>g.res), upcoming=games.filter(g=>!g.res);
+  const bw=gt&&gm(gt.best_win), wl_=gt&&gm(gt.worst_loss);
+  const gStat=(label,g,sub)=>`<div class="card stat"><small>${label}</small><b class="sm">${g?`${vsAt(g)} ${oppLabel(g)}`:"–"}</b><span>${g?`${fmtDate(g.date)} · ${LOC[g.loc]} · ${g.ts}-${g.os}`:sub}</span></div>`;
 
   const quadTiles=[0,1,2,3].map(i=>{
-    if(!qd)return `<div class="q"><div class="top"><span class="tag">Q${i+1}</span></div><small>No data</small></div>`;
-    const [w,l]=wl(qd[i]),n=w+l;
-    return `<div class="q"><div class="top"><span class="tag">Q${i+1}</span><span class="rec">${esc(qd[i])}</span><div class="bar"><i style="width:${n?100*w/n:0}%"></i></div></div><small>${n?`${Math.round(100*w/n)}% wins in ${n} game${n>1?"s":""}`:"No games yet"}</small></div>`;
+    const rec_=gt?gt.quads[i].join("-"):(qd?qd[i]:null);
+    if(!rec_)return `<div class="q"><div class="top"><span class="tag">Q${i+1}</span></div><small>No data</small></div>`;
+    const [w,l]=wl(rec_),n=w+l;
+    const mix=gt?Object.entries(gt.quad_loc[i]).map(([k,v])=>`${LOC[k]} ${v}`).join(" · "):"";
+    return `<div class="q"><div class="top"><span class="tag">Q${i+1}</span><span class="rec">${esc(rec_)}</span><div class="bar"><i style="width:${n?100*w/n:0}%"></i></div></div><small>${n?`${mix||Math.round(100*w/n)+"% wins in "+n+" game"+(n>1?"s":"")}`:"No games yet"}</small></div>`;
   }).join("");
 
   const sentences=[teamSentence(d,name,b7)];
@@ -96,13 +132,13 @@ function build(){
 
   $("root").innerHTML=`
   <span class="crumb"><a href="teams.html">Teams</a> / ${esc(name)}</span>
-  <div class="thead">${mono(name,"l",ORANGE)}<div><h1>${esc(name)}</h1><p>${esc(t.conf)} · ${esc(rec||"")} · Track NET movement, quadrant results, and résumé strength over time.</p></div></div>
+  <div class="thead">${mono(name,"l",mainColor())}<div><h1>${esc(name)}</h1><p>${esc(t.conf)} · ${esc(rec||"")} · Track NET movement, quadrant results, and résumé strength over time.</p></div></div>
   <div class="stats">
     <div class="card stat"><small>Current NET</small><b>${rank}</b><span>${sport==="men"?"Men's":"Women's"} · ${all.length} teams</span></div>
     ${stat("7-Day Change",chg(t,b7,L),b7)}
     ${stat("30-Day Change",chg(t,b30,L),b30)}
-    <div class="card stat"><small>Record</small><b>${esc(rec||"–")}</b><span>${vn?`Home ${esc(vn[2])} · Road ${esc(vn[0])} · Neutral ${esc(vn[1])}`:"Venue splits not available"}</span></div>
-    <div class="card stat"><small>Conference rank</small><b>${ord(confRank)}</b><span>of ${confTeams.length} in the ${esc(t.conf)}</span></div>
+    ${gStat("Best Win",bw,"No wins yet")}
+    ${gStat("Worst Loss",wl_,"No losses yet")}
   </div>
 
   <div class="grid dash">
@@ -117,22 +153,27 @@ function build(){
         </div>
         <div class="chartbox" style="height:380px"><canvas id="c"></canvas></div>
       </section>
-      <section class="card"><h2>Quadrant Results</h2><p class="sub">Current record against each Quad${qd?"":" — collected from Dec 12 onward"}.</p><div class="quads">${quadTiles}</div></section>
-      <section class="card soon"><h2>Notable Wins &amp; Losses</h2>
-        <p class="sub">Coming with game-level data</p>
-        <ul style="margin:.2rem 0 0;padding-left:1.1rem"><li>Top wins and damaging losses by opponent NET</li><li>Opponent Watch: upcoming games near Quad cut lines</li><li>Strength of schedule</li></ul></section>
+      <section class="card"><h2>Quadrant Results</h2><p class="sub">Record against each Quad, by opponent NET${gt?". Non-D1 games count as Quad 4.":qd?".":". Collected from Dec 12 onward."}</p><div class="quads">${quadTiles}</div></section>
+      ${gt?`<section class="card"><h2>Notable Wins &amp; Losses</h2><div class="cols" style="margin-top:.5rem">
+        <div><h3 style="color:var(--up)">🏆 Top Wins</h3>${gtable(played.filter(g=>g.res==="W"&&g.opp!=="non-D1").sort((a,b)=>a.rank-b.rank).slice(0,4))}</div>
+        <div><h3 style="color:var(--down)">⚠ Damaging Losses</h3>${gtable(played.filter(g=>g.res==="L").sort((a,b)=>b.rank-a.rank).slice(0,4))}</div></div></section>
+      <section class="card"><h2>Opponent Watch</h2><p class="sub">Upcoming opponents within 8 NET spots of a Quad cut line. A rise or fall can change what the game is worth.</p>${wtable(upcoming)}</section>
+      <section class="card"><h2>Schedule &amp; Results</h2><p class="sub">${played.length} played · ${upcoming.length} remaining. Opponent NET is current.</p><div class="wrap" style="max-height:420px;overflow-y:auto">${stable(games)}</div></section>`
+      :`<section class="card soon"><h2>Notable Wins &amp; Losses</h2><p class="sub">Game-level data isn't available for this sport yet.</p></section>`}
     </div>
     <div class="stack">
       <section class="card"><h2>Résumé Snapshot</h2><dl>
         <div class="kv"><dt>Overall record</dt><dd>${esc(rec||"–")}</dd></div>
-        <div class="kv"><dt>Home</dt><dd>${vn?esc(vn[2]):"–"}</dd></div>
-        <div class="kv"><dt>Road</dt><dd>${vn?esc(vn[0]):"–"}</dd></div>
-        <div class="kv"><dt>Neutral</dt><dd>${vn?esc(vn[1]):"–"}</dd></div>
-        <div class="kv"><dt>Non-Division I</dt><dd>${vn?esc(vn[3]):"–"}</dd></div>
+        ${gt?`<div class="kv"><dt>Conference record</dt><dd>${gt.conf_wl.join("-")}</dd></div>`:""}
+        <div class="kv"><dt>Conference rank</dt><dd>${ordinal(confRank)} of ${confTeams.length}</dd></div>
+        ${gt&&gt.sos!=null?`<div class="kv"><dt>Strength of schedule</dt><dd>${gt.sos.toFixed(1)} <small style="font-weight:400;color:var(--muted)">(${ordinal(gt.sos_rank)} toughest)</small></dd></div>
+        <div class="kv"><dt>Non-conference SOS</dt><dd>${gt.sos_nc==null?"–":gt.sos_nc.toFixed(1)}</dd></div>
+        <div class="kv"><dt>Remaining SOS</dt><dd>${gt.sos_rem==null?"–":gt.sos_rem.toFixed(1)}</dd></div>`:""}
+        <div class="kv"><dt>Home / Road / Neutral</dt><dd>${vn?`${esc(vn[2])} / ${esc(vn[0])} / ${esc(vn[1])}`:"–"}</dd></div>
         <div class="kv"><dt>Best / worst NET</dt><dd>${best} / ${worst}</dd></div></dl></section>
       <section class="card glance"><h2>Today at a Glance</h2><ul>${sentences.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></section>
       <section class="card"><h2>Nearby in the Rankings</h2><p class="sub">Teams within three spots.</p><div class="wrap"><table><thead><tr><th class="n">NET</th><th>Team</th><th>Record</th></tr></thead><tbody>${
-        [...near,{name,rank,t,self:1}].sort((a,b)=>a.rank-b.rank).map(r=>`<tr${r.self?' style="background:#fff7ed"':""}><td class="n">${r.rank}</td><td><div class="tm">${mono(r.name,"s",r.self?ORANGE:undefined)}${r.self?esc(r.name):teamLink(sport,r.name)}</div></td><td>${esc(r.t.records[L]||"")}</td></tr>`).join("")}</tbody></table></div></section>
+        [...near,{name,rank,t,self:1}].sort((a,b)=>a.rank-b.rank).map(r=>`<tr${r.self?' style="background:#fff7ed"':""}><td class="n">${r.rank}</td><td><div class="tm">${mono(r.name,"s",r.self?mainColor():undefined)}${r.self?esc(r.name):teamLink(sport,r.name)}</div></td><td>${esc(r.t.records[L]||"")}</td></tr>`).join("")}</tbody></table></div></section>
     </div>
   </div>
 
@@ -146,13 +187,15 @@ function build(){
   // chart
   const ctxTeams=nearby?all.filter(r=>r.name!==name).sort((a,b)=>Math.abs(a.rank-rank)-Math.abs(b.rank-rank)).slice(0,3).sort((a,b)=>a.rank-b.rank):[];
   const s0=range==="all"?0:(()=>{for(let i=0;i<=L;i++)if(days(d.dates[i],d.dates[L])<=+range)return i;return 0})();
-  const ds=(n,color,w)=>({label:n,borderColor:color,backgroundColor:color,borderWidth:w,tension:.25,pointRadius:w>2?3:2,
+  const sty=lineStyles([name,...ctxTeams.map(r=>r.name)]);
+  const ds=(n,style,w,fade)=>({label:n,borderColor:fade?style.color+"88":style.color,backgroundColor:fade?style.color+"88":style.color,borderWidth:w,tension:.25,pointRadius:w>2?3.5:2.5,
+    borderDash:style.dash,pointStyle:style.point,
     data:d.dates.map((dt,j)=>({x:dayNum(dt),y:d.teams[n].ranks[j]})).filter((p,j)=>j>=s0&&p.y!=null)});
-  const sets=[...ctxTeams.map((r,i)=>ds(r.name,FADES[i%4],1.8)),ds(name,ORANGE,3.2)];
+  const sets=[...ctxTeams.map((r,i)=>ds(r.name,sty[i+1],1.8,true)),ds(name,sty[0],3.2,false)];
   chart=new Chart($("c"),{type:"line",plugins:[endLabels],data:{datasets:sets},options:{
     maintainAspectRatio:false,animation:false,layout:{padding:{right:130,top:8,left:4}},
     interaction:{mode:"nearest",axis:"x",intersect:false},
-    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line"}},
+    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:36}},
       tooltip:{callbacks:{title:i=>fmtDate(isoDay(i[0].parsed.x)),label:c=>`${c.dataset.label}: ${c.parsed.y}`}}},
     scales:{x:{type:"linear",min:dayNum(d.dates[s0]),max:dayNum(d.dates[L]),
         ticks:{maxTicksLimit:8,stepSize:days(d.dates[s0],d.dates[L])<=10?1:undefined,callback:v=>Number.isInteger(v)?fmtDate(isoDay(v)):""},grid:{display:false}},

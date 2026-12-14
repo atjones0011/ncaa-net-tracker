@@ -62,9 +62,8 @@ function startIdx(){
   for(let i=0;i<=L;i++) if(days(d.dates[i],d.dates[L])<=+range) return i;
   return 0;
 }
-// slot colors keep teams on one chart visually distinct; tiles use the same color
-const SLOTS=["#e8590c","#1c7ed6","#c92a2a","#2b8a3e","#7048e8","#a61e4d","#0b7285","#343a40"];
-function colors(){return picked.map((t,i)=>SLOTS[i%SLOTS.length])}
+// school colors; teams with similar colors get different dash patterns and point shapes
+function styles(){return lineStyles(picked)}
 
 async function load(){
   d=await loadSport(sport);
@@ -76,7 +75,7 @@ async function load(){
   chart=new Chart($("c"),{type:"line",plugins:[endLabels],data:{datasets:[]},options:{
     maintainAspectRatio:false,animation:false,layout:{padding:{right:110,top:8,left:4}},
     interaction:{mode:"nearest",axis:"x",intersect:false},
-    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line"}},
+    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:36}},
       tooltip:{callbacks:{title:i=>fmtDate(isoDay(i[0].parsed.x)),label:c=>`${c.dataset.label}: ${c.parsed.y}`}}},
     scales:{
       x:{type:"linear",ticks:{maxTicksLimit:8,callback:v=>Number.isInteger(v)?fmtDate(isoDay(v)):""},grid:{display:false}},
@@ -87,15 +86,15 @@ async function load(){
 function render(){
   document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
   document.querySelectorAll("#range button").forEach(b=>b.classList.toggle("on",b.dataset.r===String(range)));
-  const L=d.dates.length-1, b=baseIndex(d,7), cols=colors(), s0=startIdx();
+  const L=d.dates.length-1, b=baseIndex(d,7), st=styles(), cols=st.map(x=>x.color), s0=startIdx();
 
   // cards
-  $("cards").innerHTML=picked.map((t,i)=>`<div class="tcard">${mono(t,"l",cols[i])}<div><b><a href="${teamHref(sport,t)}" style="color:inherit">${esc(t)}</a></b><small>${esc(d.teams[t].conf)}</small></div><button class="x" data-t="${esc(t)}" title="Remove">×</button></div>`).join("")
+  $("cards").innerHTML=picked.map((t,i)=>`<div class="tcard">${mono(t,"l",cols[i])}<div><b><a href="${teamHref(sport,t)}" style="color:inherit">${esc(t)}</a></b><small>${esc(d.teams[t].conf)} ${lineSwatch(st[i])}</small></div><button class="x" data-t="${esc(t)}" title="Remove">×</button></div>`).join("")
     ||`<div class="tcard empty">Search above to add a team</div>`;
   $("cards").querySelectorAll(".x").forEach(x=>x.onclick=()=>{picked=picked.filter(t=>t!==x.dataset.t);render()});
 
   // chart
-  chart.data.datasets=picked.map((t,i)=>({label:t,borderColor:cols[i],backgroundColor:cols[i],borderWidth:2.5,tension:.25,pointRadius:3,
+  chart.data.datasets=picked.map((t,i)=>({label:t,borderColor:cols[i],backgroundColor:cols[i],borderWidth:2.5,tension:.25,pointRadius:3.5,borderDash:st[i].dash,pointStyle:st[i].point,
     data:d.dates.map((dt,j)=>({x:dayNum(dt),y:d.teams[t].ranks[j]})).filter((p,j)=>j>=s0&&p.y!=null)}));
   const maxR=Math.max(10,...chart.data.datasets.flatMap(ds=>ds.data.map(p=>p.y)));
   chart.options.scales.y.max=Math.ceil((maxR+3)/5)*5;

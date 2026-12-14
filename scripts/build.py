@@ -3,7 +3,50 @@ import csv, json, sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+from derive_games import derive
+
 ROOT = Path(__file__).resolve().parent.parent
+
+
+def write_json(dest, out):
+    """Write JSON; generated_at only moves when the data does, so reruns don't create empty commits."""
+    out["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    if dest.exists():
+        old = json.loads(dest.read_text())
+        if {k: v for k, v in old.items() if k != "generated_at"} == {k: v for k, v in out.items() if k != "generated_at"}:
+            out["generated_at"] = old.get("generated_at", out["generated_at"])
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(json.dumps(out, separators=(",", ":")))
+
+
+def build_games(sport):
+    """docs/data/<sport>-games.json: per-team schedule/results, Quads, conference record, SOS."""
+    if not (ROOT / "data" / "games" / sport / "games.csv").exists():
+        return
+    D = derive(sport)
+    pack = lambda x: None if x is None else [x["date"], x["opp"], x["rank"], x["loc"], x["res"], x["ts"], x["os"], x["q"], x["conf"], x["venue"], x["raw"]]  # noqa: E731
+    teams = {}
+    for t, v in D["teams"].items():
+        teams[t] = {k: v.get(k) for k in ("sos", "sos_nc", "sos_rem", "sos_rank", "conf_wl", "quads", "quad_loc")}
+        teams[t]["best_win"], teams[t]["worst_loss"] = pack(v["best_win"]), pack(v["worst_loss"])
+        teams[t]["games"] = [pack(x) for x in v["games"]]
+    out = {"snapshot": D["snapshot"], "non_d1_rank": D["non_d1_rank"], "teams": teams}
+    write_json(ROOT / "docs" / "data" / f"{sport}-games.json", out)
+    print(f"{sport}: games json for {len(teams)} teams")
+
+
+def build_colors():
+    """docs/data/colors.json from data/team_colors.csv, with data/color_overrides.csv on top."""
+    colors = {}
+    for name in ("team_colors.csv", "color_overrides.csv"):
+        f = ROOT / "data" / name
+        if f.exists():
+            with f.open(newline="") as fh:
+                colors.update({r["school"]: r["color"].upper() for r in csv.DictReader(fh) if r.get("color")})
+    if colors:
+        dest = ROOT / "docs" / "data" / "colors.json"
+        dest.write_text(json.dumps(colors, separators=(",", ":"), sort_keys=True))
+        print(f"colors: {len(colors)} schools")
 
 
 def main(sports):
@@ -40,14 +83,10 @@ def main(sports):
         }
         dest = ROOT / "docs" / "data" / f"{sport}.json"
         dest.parent.mkdir(parents=True, exist_ok=True)
-        # generated_at only moves when the data does, so reruns don't create empty commits
-        out["generated_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        if dest.exists():
-            old = json.loads(dest.read_text())
-            if {k: v for k, v in old.items() if k != "generated_at"} == {k: v for k, v in out.items() if k != "generated_at"}:
-                out["generated_at"] = old.get("generated_at", out["generated_at"])
-        dest.write_text(json.dumps(out, separators=(",", ":")))
+        write_json(dest, out)
         print(f"{sport}: {len(dates)} snapshots, {len(teams)} teams")
+        build_games(sport)
+    build_colors()
 
 
 if __name__ == "__main__":

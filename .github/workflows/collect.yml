@@ -17,6 +17,10 @@ jobs:
         with:
           python-version: "3.12"
       - run: python scripts/collect.py men women
+      - name: Collect games (schedule, results, venues)
+        id: games
+        continue-on-error: true   # a games hiccup must not block the rankings snapshot
+        run: python scripts/games.py men women
       - run: python scripts/build.py men women
       - name: Commit changes
         run: |
@@ -25,3 +29,8 @@ jobs:
           git add data docs/data
           git diff --cached --quiet || git commit -m "Add NET snapshot $(date -u +%F)"
           git push
+      - name: Fail the run if game collection failed
+        if: steps.games.outcome == 'failure'
+        run: |
+          echo "scripts/games.py failed; rankings were still committed" >&2
+          exit 1

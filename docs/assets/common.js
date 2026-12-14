@@ -11,7 +11,13 @@ function getSport(){
   return ["men","women"].includes(t)?t:(localStorage.getItem("np.sport")||"men");
 }
 function saveSport(s){try{localStorage.setItem("np.sport",s)}catch(e){}}
-async function loadSport(s){return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
+async function loadSport(s){await loadColors();return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
+/* ---- school colors: data/colors.json (school -> hex); hash palette is the fallback ---- */
+let COLORS=null;
+async function loadColors(){
+  if(COLORS)return;
+  COLORS=await fetch("data/colors.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}));
+}
 
 /* ---- header ---- */
 const NAV=[["index.html","Dashboard","dashboard"],["rankings.html","Rankings","rankings"],["reports.html","Reports","reports"],["teams.html","Teams","teams"],["reports.html#SPORT|conf","Conferences","conf"]];
@@ -45,13 +51,28 @@ function initials(name){
   return w.length<2?(w[0]||"?")[0].toUpperCase():(w[0][0]+w[1][0]).toUpperCase();
 }
 function hashIdx(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h%TILE_COLORS.length}
-// deterministic color; `taken` lets a set of teams on one chart avoid collisions
-function teamColor(name,taken=[]){
-  let i=hashIdx(name);
-  for(let k=0;k<TILE_COLORS.length&&taken.includes(TILE_COLORS[i]);k++) i=(i+1)%TILE_COLORS.length;
-  return TILE_COLORS[i];
+const teamColor=name=>(COLORS&&COLORS[name])||TILE_COLORS[hashIdx(name)];
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>{const [r,g,b]=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r+.7152*g+.0722*b};
+// very light school colors (yellow, white) vanish on a white page, so darken them for lines and tiles
+function lineColor(h){
+  let [r,g,b]=rgb(h);
+  while(lum("#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join(""))>.4){r*=.9;g*=.9;b*=.9}
+  return "#"+[r,g,b].map(v=>Math.round(v).toString(16).padStart(2,"0")).join("");
 }
-const mono=(name,size="m",color)=>`<span class="mono ${size}" style="background:${color||teamColor(name)}">${esc(initials(name))}</span>`;
+const similar=(a,b)=>{const x=rgb(a),y=rgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])<60};
+/* Teams sharing (nearly) the same color get different line styles so they stay distinguishable on one chart. */
+const DASHES=[[],[9,5],[2,4],[10,4,2,4]], POINTS=["circle","triangle","rect","rectRot"];
+function lineStyles(names){
+  const out=[];
+  names.forEach(n=>{
+    const color=lineColor(teamColor(n)), k=out.filter(o=>similar(o.color,color)).length;
+    out.push({color,dash:DASHES[k%4],point:POINTS[k%4]});
+  });
+  return out;
+}
+const lineSwatch=s=>`<svg width="30" height="8" viewBox="0 0 30 8" style="vertical-align:middle"><line x1="1" y1="4" x2="29" y2="4" stroke="${s.color}" stroke-width="2.5" stroke-dasharray="${s.dash.join(" ")}" stroke-linecap="round"/></svg>`;
+const mono=(name,size="m",color)=>{const bg=color||lineColor(teamColor(name));return `<span class="mono ${size}" style="background:${bg};color:${lum(bg)>.3?"#1b2540":"#fff"}">${esc(initials(name))}</span>`};
 
 /* ---- sparkline: ranks over time, improvement draws upward ---- */
 function spark(ranks,color){
