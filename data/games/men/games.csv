@@ -2386,7 +2386,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6653312,2026-12-16,pre,Longwood,Elon,longwood,elon,,,1797465600,Schar Center,Elon,NC
 6653339,2026-12-16,pre,UT Martin,Penn St.,ut-martin,penn-st,,,1797463800,Bryce Jordan Center,State College,PA
 6653446,2026-12-16,pre,Utah Valley,Boise St.,utah-valley,boise-st,,,1797472800,ExtraMile Arena,Boise,ID
-6653804,2026-12-16,pre,Reinhardt,Jacksonville St.,reinhardt,jacksonville-st,,,1797440400,,,
+6653804,2026-12-16,final,Reinhardt,Jacksonville St.,reinhardt,jacksonville-st,50,93,1797440400,,,
 6653883,2026-12-16,pre,Stetson,Wright St.,stetson,wright-st,,,1797465600,Ervin J. Nutter Center,Fairborn,OH
 6653908,2026-12-16,pre,Texas Southern,Minnesota,texas-southern,minnesota,,,1797471000,The Barn by Blue Cross and Blue Shield of Minnesota,Minneapolis,MN
 6654227,2026-12-16,pre,Tenn. Wesleyan,Furman,tenn-wesleyan,furman,,,1797463800,,,
@@ -2401,13 +2401,13 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6655267,2026-12-16,pre,Louisiana Tech,Troy,louisiana-tech,troy,,,1797471000,Trojan Arena,Troy,AL
 6655327,2026-12-16,pre,San Francisco,Texas St.,san-francisco,texas-st,,,1797471000,Strahan Arena,San Marcos,TX
 6655505,2026-12-16,pre,Mid-Atlantic Christ.,Hampton,mid-atlantic-christ,hampton,,,1797465600,,,
-6655640,2026-12-16,pre,Biblical Stud. (TX),Rice,biblical-stud-tx,rice,,,1797440400,,,
+6655640,2026-12-16,final,Biblical Stud. (TX),Rice,biblical-stud-tx,rice,64,74,1797440400,,,
 6655777,2026-12-16,pre,Colo. Christian,Denver,colo-christian,denver,,,1797472800,,,
 6656007,2026-12-16,pre,UT Permian Basin,UTEP,tex-permian-basin,utep,,,1797472800,,,
 6656017,2026-12-16,pre,Winthrop,North Texas,winthrop,north-texas,,,1797469200,Super Pit,Denton,TX
 6656053,2026-12-16,pre,UAlbany,St. Bonaventure,albany-ny,st-bonaventure,,,1797465600,Reilly Center,St. Bonaventure,NY
 6656136,2026-12-16,pre,Charleston So.,North Florida,charleston-so,north-florida,,,1797465600,UNF Arena,Jacksonville,FL
-6656361,2026-12-16,pre,Ecclesia,Ark.-Pine Bluff,ecclesia,ark-pine-bluff,,,1797440400,,,
+6656361,2026-12-16,final,Ecclesia,Ark.-Pine Bluff,ecclesia,ark-pine-bluff,70,128,1797440400,,,
 6660599,2026-12-16,pre,Fisher,UMass Lowell,fisher,umass-lowell,,,1797462000,,,
 6661318,2026-12-16,pre,Toccoa Falls,The Citadel,toccoa-falls,citadel,,,1797465600,,,
 6661824,2026-12-16,pre,Saint Peter's,Rutgers,st-peters,rutgers,,,1797463800,Jersey Mike's Arena,Piscataway,NJ
@@ -2675,7 +2675,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650713,2026-12-22,pre,Chicago St.,Missouri,chicago-st,missouri,,,1797987600,Mizzou Arena,Columbia,MO
 6650867,2026-12-22,pre,North Dakota,Colorado,north-dakota,colorado,,,1797969600,CU Events Center,Boulder,CO
 6650919,2026-12-22,pre,Buffalo,Rhode Island,buffalo,rhode-island,,,1797915600,Thomas M. Ryan Center,Kingston,RI
-6650959,2026-12-22,pre,Kean,Saint Peter's,kean,st-peters,,,1797958800,,,
+6650959,2026-12-22,pre,Kean,Saint Peter's,kean,st-peters,,,1797962400,,,
 6650991,2026-12-22,pre,La Salle,BYU,la-salle,byu,,,1797991200,Marriott Center,Provo,UT
 6651161,2026-12-22,pre,Oklahoma,SMU,oklahoma,smu,,,1797989400,Moody Coliseum,Dallas,TX
 6651264,2026-12-22,pre,Furman,ETSU,furman,east-tenn-st,,,1797984000,Freedom Hall,Johnson City,TN
@@ -3760,7 +3760,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6653965,2027-01-16,pre,UT Martin,Western Ill.,ut-martin,western-ill,,,1800135000,,,
 6654008,2027-01-16,pre,Boise St.,Gonzaga,boise-st,gonzaga,,,1800156600,,,
 6654057,2027-01-16,pre,Campbell,William & Mary,campbell,william-mary,,,1800126000,,,
-6654100,2027-01-16,pre,The Citadel,VMI,citadel,vmi,,,1800122400,,,
+6654100,2027-01-16,pre,The Citadel,VMI,citadel,vmi,,,1800111600,,,
 6654118,2027-01-16,pre,UTRGV,McNeese,utrgv,mcneese,,,1800136800,,,
 6654146,2027-01-16,pre,Col. of Charleston,N.C. A&T,col-of-charleston,nc-at,,,1800075600,,,
 6654189,2027-01-16,pre,Lehigh,Navy,lehigh,navy,,,1800126000,,,
