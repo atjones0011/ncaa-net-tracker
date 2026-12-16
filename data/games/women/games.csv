@@ -2254,7 +2254,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650926,2026-12-15,final,Northern Colo.,Omaha,northern-colo,neb-omaha,74,47,1797377400,Baxter Arena,Omaha,NE
 6651202,2026-12-15,final,Robert Morris,West Virginia,robert-morris,west-virginia,52,84,1797379200,Hope Coliseum,Morgantown,WV
 6651385,2026-12-15,final,Fla. Atlantic,UCF,fla-atlantic,ucf,76,88,1797377400,Addition Financial Arena,Orlando,FL
-6651928,2026-12-15,live,UMES,La Salle,umes,la-salle,11,24,1797377400,John E. Glaser Arena,Philadelphia,PA
+6651928,2026-12-15,pre,UMES,La Salle,umes,la-salle,11,24,1797377400,John E. Glaser Arena,Philadelphia,PA
 6660660,2026-12-15,final,Central Ark.,Arkansas,central-ark,arkansas,73,78,1797381000,Bud Walton Arena,Fayetteville,AR
 6660735,2026-12-15,final,Murray St.,Bellarmine,murray-st,bellarmine,87,66,1797377400,Knights Hall,Louisville,KY
 6662300,2026-12-15,final,Virginia Union,Old Dominion,virginia-union,old-dominion,36,88,1797377400,,,

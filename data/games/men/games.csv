@@ -2316,7 +2316,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648876,2026-12-15,final,Westminster (MO),Lindenwood,westminster-mo,lindenwood-mo,48,104,1797379200,,,
 6649248,2026-12-15,final,Mississippi Val.,Mississippi St.,mississippi-val,mississippi-st,47,85,1797381000,Humphrey Coliseum,Starkville,MS
 6649524,2026-12-15,final,Gardner-Webb,Wake Forest,gardner-webb,wake-forest,61,96,1797386400,LJVM Coliseum,Winston-Salem,NC
-6650004,2026-12-15,live,Austin Peay,Seattle U,austin-peay,seattle,55,76,1797390000,Redhawk Center,Seattle,WA
+6650004,2026-12-15,final,Austin Peay,Seattle U,austin-peay,seattle,61,81,1797390000,Redhawk Center,Seattle,WA
 6650831,2026-12-15,final,N.C. Central,High Point,nc-central,high-point,58,86,1797379200,Qubein Arena,High Point,NC
 6650987,2026-12-15,final,Weber St.,BYU,weber-st,byu,57,106,1797386400,Marriott Center,Provo,UT
 6651239,2026-12-15,final,UTRGV,Dayton,utrgv,dayton,55,67,1797379200,University of Dayton Arena,Dayton,OH
