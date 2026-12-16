@@ -2640,8 +2640,8 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6654178,2026-12-21,pre,Duke,Texas Tech,duke,texas-tech,,,1797897600,Madison Square Garden,New York,NY
 6654379,2026-12-21,pre,App State,Grambling,appalachian-st,grambling,,,1797879600,FCH Assembly Center,Grambling,LA
 6654508,2026-12-21,pre,Trinity Baptist,FIU,trinity-baptist,fiu,,,1797829200,,,
-6654900,2026-12-21,pre,Boise St.,Santa Clara,boise-st,santa-clara,,,1797840000,The Pavilion at Jserra,San Juan Capistrano,CA
-6655214,2026-12-21,pre,New Mexico,Oregon St.,new-mexico,oregon-st,,,1797840000,The Pavilion at Jserra,San Juan Capistrano,CA
+6654900,2026-12-21,pre,Boise St.,Santa Clara,boise-st,santa-clara,,,1797892200,The Pavilion at Jserra,San Juan Capistrano,CA
+6655214,2026-12-21,pre,New Mexico,Oregon St.,new-mexico,oregon-st,,,1797901200,The Pavilion at Jserra,San Juan Capistrano,CA
 6655375,2026-12-21,pre,Northern Ariz.,Iowa St.,northern-ariz,iowa-st,,,1797894000,James H. Hilton Coliseum,Ames,IA
 6655440,2026-12-21,pre,SFA,A&M-Corpus Christi,stephen-f-austin,am-corpus-chris,,,1797901200,Hilliard Center,Corpus Christi,TX
 6655547,2026-12-21,pre,UIC,Missouri St.,ill-chicago,missouri-st,,,1797883200,Great Southern Bank Arena,Springfield,MO
@@ -2752,8 +2752,8 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6653671,2026-12-23,pre,Alabama St.,Hawaii,alabama-st,hawaii,,,1798002000,Bankoh Arena at Stan Sheriff Center,Honolulu,HI
 6653740,2026-12-23,pre,Idaho,Arizona St.,idaho,arizona-st,,,1798074000,Desert Financial Arena,Tempe,AZ
 6654669,2026-12-23,pre,West Va. Tech,Marshall,west-va-tech,marshall,,,1798002000,,,
-6654901,2026-12-23,pre,Boise St.,New Mexico,boise-st,new-mexico,,,1798054200,The Pavilion at Jserra,San Juan Capistrano,CA
-6655271,2026-12-23,pre,Santa Clara,Oregon St.,santa-clara,oregon-st,,,1798068600,,,
+6654901,2026-12-23,pre,Boise St.,New Mexico,boise-st,new-mexico,,,1798057800,The Pavilion at Jserra,San Juan Capistrano,CA
+6655271,2026-12-23,pre,Santa Clara,Oregon St.,santa-clara,oregon-st,,,1798066800,The Pavilion at Jserra,San Juan Capistrano,CA
 6655618,2026-12-23,pre,Ohio,Robert Morris,ohio,robert-morris,,,1798002000,UPMC Events Center,Carnot-Moon,PA
 6656346,2026-12-23,pre,NJIT,Wagner,njit,wagner,,,1798002000,Spiro Sports Center,Staten Island,NY
 6655154,2026-12-27,pre,McDaniel,George Mason,mcdaniel,george-mason,,,1798405200,,,

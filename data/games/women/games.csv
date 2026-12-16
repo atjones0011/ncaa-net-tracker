@@ -2265,7 +2265,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6645840,2026-12-16,final,App State,Marshall,appalachian-st,marshall,59,70,1797436800,Cam Henderson Center,Huntington,WV
 6646144,2026-12-16,pre,Alcorn,Alabama,alcorn,alabama,,,1797465600,Coleman Coliseum,Tuscaloosa,AL
 6646294,2026-12-16,pre,Mercer,High Point,mercer,high-point,,,1797465600,,,
-6646587,2026-12-16,pre,Radford,Chattanooga,radford,chattanooga,,,1797458400,McKenzie Arena,Chattanooga,TN
+6646587,2026-12-16,live,Radford,Chattanooga,radford,chattanooga,25,24,1797458400,McKenzie Arena,Chattanooga,TN
 6646609,2026-12-16,pre,UAlbany,South Carolina,albany-ny,south-carolina,,,1797465600,Colonial Life Arena,Columbia,SC
 6646633,2026-12-16,pre,Utah St.,Idaho,utah-st,idaho,,,1797472800,ICCU Arena,Moscow,ID
 6646644,2026-12-16,pre,UNC Asheville,Wake Forest,unc-asheville,wake-forest,,,1797462000,LJVM Coliseum,Winston-Salem,NC
@@ -2304,7 +2304,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6651999,2026-12-16,pre,Wis. Lutheran,Green Bay,wis-lutheran,green-bay,,,1797467400,,,
 6652203,2026-12-16,pre,UTSA,Texas St.,utsa,texas-st,,,1797463800,Strahan Arena,San Marcos,TX
 6665474,2026-12-16,final,Ark. Baptist,Grambling,ark-baptist,grambling,48,83,1797440400,,,
-6679647,2026-12-16,live,LaGrange,West Ga.,lagrange,west-ga,26,73,1797447600,,,
+6679647,2026-12-16,final,LaGrange,West Ga.,lagrange,west-ga,44,102,1797447600,,,
 6679791,2026-12-16,pre,Samford,Mississippi St.,samford,mississippi-st,,,1797467400,Humphrey Coliseum,Starkville,MS
 6645967,2026-12-17,pre,Northwestern St.,Southeastern La.,northwestern-st,southeastern-la,,,1797552000,University Center,Hammond,LA
 6646054,2026-12-17,pre,McNeese,East Texas A&M,mcneese,tex-am-commerce,,,1797553800,Field House,Commerce,TX
@@ -2456,7 +2456,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646172,2026-12-20,pre,Clemson,Louisville,clemson,louisville,,,1797805800,KFC Yum! Center,Louisville,KY
 6646256,2026-12-20,pre,Air Force,Cal St. Fullerton,air-force,cal-st-fullerton,,,1797793200,Titan Gym,Fullerton,CA
 6646394,2026-12-20,pre,Navy,NC State,navy,north-carolina-st,,,1797786000,Reynolds Coliseum,Raleigh,NC
-6646491,2026-12-20,pre,Auburn,South Fla.,auburn,south-fla,,,1797818400,,,
+6646491,2026-12-20,pre,South Fla.,Auburn,south-fla,auburn,,,1797818400,,,
 6646517,2026-12-20,pre,UTSA,SMU,utsa,smu,,,1797800400,Moody Coliseum,Dallas,TX
 6646542,2026-12-20,pre,Longwood,Stetson,longwood,stetson,,,1797793200,Insight Credit Union Arena,DeLand,FL
 6646551,2026-12-20,pre,A&M-Corpus Christi,Fresno St.,am-corpus-chris,fresno-st,,,1797804000,Save Mart Center,Fresno,CA
@@ -2561,7 +2561,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6649541,2026-12-21,pre,Morehead St.,Tennessee,morehead-st,tennessee,,,1797879600,Food City Center,Knoxville,TN
 6650140,2026-12-21,pre,Radford,Virginia Tech,radford,virginia-tech,,,1797872400,Cassell Coliseum,Blacksburg,VA
 6650271,2026-12-21,pre,Delaware St.,Hofstra,delaware-st,hofstra,,,1797868800,David S. Mack Sports and Exhibition Complex,Hempstead,NY
-6650363,2026-12-21,pre,South Fla.,Middle Tenn.,south-fla,middle-tenn,,,1797895800,,,
+6650363,2026-12-21,pre,Middle Tenn.,South Fla.,middle-tenn,south-fla,,,1797895800,,,
 6650780,2026-12-21,pre,Seattle U,Idaho,seattle,idaho,,,1797890400,ICCU Arena,Moscow,ID
 6651236,2026-12-21,pre,Columbia (SC),Western Caro.,columbia-college,western-caro,,,1797872400,,,
 6651333,2026-12-21,pre,Winthrop,East Carolina,winthrop,east-carolina,,,1797872400,Williams Arena at Minges,Greenville,NC
