@@ -2315,17 +2315,17 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646393,2026-12-17,pre,NC State,Florida St.,north-carolina-st,florida-st,,,1797548400,Donald L. Tucker Civic Center,Tallahassee,FL
 6646489,2026-12-17,pre,Jackson St.,Auburn,jackson-st,auburn,,,1797544800,Neville Arena,Auburn,AL
 6646752,2026-12-17,pre,UC Davis,Utah Valley,uc-davis,utah-valley,,,1797555600,UCCU Center,Orem,UT
-6646870,2026-12-17,live,Eastern Ill.,DePaul,eastern-ill,depaul,15,15,1797526800,Wintrust Arena,Chicago,IL
-6646962,2026-12-17,pre,Sam Houston,Texas A&M,sam-houston-st,texas-am,,,1797537600,Reed Arena,College Station,TX
+6646870,2026-12-17,final,Eastern Ill.,DePaul,eastern-ill,depaul,51,65,1797526800,Wintrust Arena,Chicago,IL
+6646962,2026-12-17,live,Sam Houston,Texas A&M,sam-houston-st,texas-am,0,0,1797537600,Reed Arena,College Station,TX
 6647121,2026-12-17,pre,Jacksonville,Georgia,jacksonville,georgia,,,1797541200,Stegeman Coliseum,Athens,GA
 6647719,2026-12-17,pre,New Mexico St.,UC Riverside,new-mexico-st,uc-riverside,,,1797559200,SRC Arena,Riverside,CA
 6647751,2026-12-17,pre,Arizona St.,Stanford,arizona-st,stanford,,,1797562800,Maples Pavilion,Stanford,CA
 6647962,2026-12-17,pre,Alabama St.,South Carolina St.,alabama-st,south-carolina-st,,,1797548400,Smith-Hammond-Middleton,Orangeburg,SC
-6648052,2026-12-17,live,Delaware,Stony Brook,delaware,stony-brook,29,47,1797523200,Stony Brook Arena,Stony Brook,NY
+6648052,2026-12-17,final,Delaware,Stony Brook,delaware,stony-brook,51,65,1797523200,Stony Brook Arena,Stony Brook,NY
 6648311,2026-12-17,pre,Santa Clara,Washington,santa-clara,washington,,,1797562800,Alaska Airlines Arena,Seattle,WA
 6648473,2026-12-17,pre,Southern U.,Oklahoma,southern-u,oklahoma,,,1797548400,Lloyd Noble Center,Norman,OK
 6648494,2026-12-17,pre,LSU New Orleans,UIW,new-orleans,uiw,,,1797552000,McDermott Center,San Antonio,TX
-6648663,2026-12-17,live,Delaware St.,Wisconsin,delaware-st,wisconsin,5,19,1797526800,Kohl Center,Madison,WI
+6648663,2026-12-17,final,Delaware St.,Wisconsin,delaware-st,wisconsin,40,102,1797526800,Kohl Center,Madison,WI
 6648783,2026-12-17,pre,Jacksonville St.,Missouri,jacksonville-st,missouri,,,1797553800,Mizzou Arena,Columbia,MO
 6648838,2026-12-17,pre,Northern Ky.,Louisville,northern-ky,louisville,,,1797552000,KFC Yum! Center,Louisville,KY
 6649687,2026-12-17,pre,Rice,Middle Tenn.,rice,middle-tenn,,,1797552000,Murphy Center,Murfreesboro,TN
@@ -2334,12 +2334,12 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650427,2026-12-17,pre,Cheyney,Temple,cheyney,temple,,,1797550200,,,
 6650435,2026-12-17,pre,Mercyhurst,Pittsburgh,mercyhurst,pittsburgh,,,1797552000,Petersen Events Center,Pittsburgh,PA
 6651126,2026-12-17,pre,Lyon,Central Ark.,lyon,central-ark,,,1797548400,,,
-6651331,2026-12-17,live,Campbell,East Carolina,campbell,east-carolina,29,44,1797523200,Williams Arena at Minges,Greenville,NC
+6651331,2026-12-17,final,Campbell,East Carolina,campbell,east-carolina,42,65,1797523200,Williams Arena at Minges,Greenville,NC
 6651523,2026-12-17,pre,SFA,A&M-Corpus Christi,stephen-f-austin,am-corpus-chris,,,1797555600,Dugan Wellness Center,Corpus Christi,TX
 6651585,2026-12-17,pre,Davidson,Georgetown,davidson,georgetown,,,1797552000,McDonough Arena,Washington,DC
 6651737,2026-12-17,pre,Nicholls,Houston Christian,nicholls-st,houston-christian,,,1797548400,Sharp Gymnasium,Houston,TX
 6652037,2026-12-17,pre,Denver,Kansas City,denver,umkc,,,1797555600,Swinney Center,Kansas City,MO
-6662034,2026-12-17,live,Alice Lloyd,Morehead St.,alice-lloyd,morehead-st,41,66,1797523200,,,
+6662034,2026-12-17,final,Alice Lloyd,Morehead St.,alice-lloyd,morehead-st,56,89,1797523200,,,
 6662570,2026-12-17,pre,Thomas (GA),Florida A&M,thomas-ga,florida-am,,,1797550200,,,
 6665558,2026-12-17,pre,Bob Jones,Furman,bob-jones,furman,,,1797550200,,,
 6645451,2026-12-18,pre,Howard,California Baptist,howard,california-baptist,,,1797645600,Dale E. and Sarah Ann Fowler Events Center,Riverside,CA
