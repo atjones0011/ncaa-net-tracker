@@ -16,7 +16,29 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python scripts/collect.py men women
+
+      # Run our own copy of ncaa-api so we aren't limited to the public server's ~1 request/second.
+      # Deliberately a step (not a job `services:` container) so that any failure here, e.g. the image
+      # won't pull or NCAA blocks this runner's IP, just falls back to the public API instead of failing the job.
+      - name: Start local ncaa-api (falls back to the public API if unavailable)
+        continue-on-error: true
+        run: |
+          docker run -d --rm --name ncaa-api -p 3000:3000 henrygd/ncaa-api
+          for i in $(seq 1 30); do
+            if curl -sf -o /dev/null http://localhost:3000/rankings/basketball-men/d1/ncaa-mens-basketball-net-rankings; then
+              echo "NCAA_API=http://localhost:3000" >> "$GITHUB_ENV"
+              echo "local ncaa-api is ready"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "::warning::local ncaa-api did not become ready; using the public API"
+          docker logs ncaa-api 2>&1 | tail -20 || true
+
+      - name: Collect rankings
+        id: rankings
+        continue-on-error: true   # a stale-data failure must not stop the games step or the commit
+        run: python scripts/collect.py men women
       - name: Collect games (schedule, results, venues)
         id: games
         continue-on-error: true   # a games hiccup must not block the rankings snapshot
@@ -29,8 +51,10 @@ jobs:
           git add data docs/data
           git diff --cached --quiet || git commit -m "Add NET snapshot $(date -u +%F)"
           git push
-      - name: Fail the run if game collection failed
-        if: steps.games.outcome == 'failure'
+
+      # Data is committed above either way; this just makes the run red so a stall is visible.
+      - name: Fail the run if collection failed or data is stale
+        if: steps.rankings.outcome == 'failure' || steps.games.outcome == 'failure'
         run: |
-          echo "scripts/games.py failed; rankings were still committed" >&2
+          echo "rankings: ${{ steps.rankings.outcome }}, games: ${{ steps.games.outcome }}" >&2
           exit 1
