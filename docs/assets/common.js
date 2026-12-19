@@ -1,4 +1,7 @@
 /* NET Pulse shared helpers (plain globals; no build step). */
+/* Fallbacks for older iOS Safari: Array.at (15.4+) and canvas roundRect (16+). */
+if(!Array.prototype.at)Object.defineProperty(Array.prototype,"at",{value:function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]},writable:true,configurable:true});
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const dayNum=d=>Math.floor(Date.parse(d)/864e5);
@@ -8,7 +11,8 @@ const fmtDate=(d,o={month:"short",day:"numeric"})=>new Date(d+"T00:00:00Z").toLo
 /* ---- sport state: hash first token > localStorage > men ---- */
 function getSport(){
   const t=decodeURIComponent(location.hash.slice(1)).split("|")[0];
-  return ["men","women"].includes(t)?t:(localStorage.getItem("np.sport")||"men");
+  let s=null;try{s=localStorage.getItem("np.sport")}catch(e){}
+  return ["men","women"].includes(t)?t:(s||"men");
 }
 function saveSport(s){try{localStorage.setItem("np.sport",s)}catch(e){}}
 async function loadSport(s){await loadColors();return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
@@ -158,3 +162,32 @@ function table(cols,rows,sortCol=0,asc=true){
   return `<div class="wrap" id="${id}"></div>`;
 }
 
+
+/* ---- team type-ahead (replaces <datalist>, which iOS Safari only shows as a keyboard strip, prefix-only) ----
+   items() -> [{name, sub}]. Matches anywhere in the name ignoring punctuation and spaces ("johns" finds St. John's), prefix matches first. Tap/click picks; Enter picks the
+   highlighted (default: top) match, so the keyboard's Go/Return key works on a phone. */
+function teamPicker({input,list,items,onPick}){
+  let shown=[],act=0;
+  const close=()=>{list.hidden=true;input.setAttribute("aria-expanded","false")};
+  const mark=()=>[...list.children].forEach((li,i)=>li.classList.toggle("on",i===act));
+  function draw(){
+    const q=input.value.trim().toLowerCase();
+    if(!q){close();return}
+    const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,""),nq=norm(q),all=items(),lc=x=>norm(x.name);
+    shown=[...all.filter(x=>lc(x).startsWith(nq)),...all.filter(x=>!lc(x).startsWith(nq)&&lc(x).includes(nq))].slice(0,8);
+    act=0;
+    list.innerHTML=shown.length?shown.map((x,i)=>`<li role="option" data-i="${i}">${mono(x.name,"s")}<span>${esc(x.name)}</span><small>${esc(x.sub||"")}</small></li>`).join(""):'<li class="none">No matching team</li>';
+    list.hidden=false;input.setAttribute("aria-expanded","true");mark();
+  }
+  const pick=i=>{const x=shown[i];if(!x)return;input.value="";close();onPick(x.name)};
+  input.setAttribute("role","combobox");input.setAttribute("aria-autocomplete","list");
+  input.addEventListener("input",draw);
+  input.addEventListener("focus",draw);
+  input.addEventListener("keydown",e=>{
+    if(e.key==="ArrowDown"||e.key==="ArrowUp"){if(!shown.length)return;e.preventDefault();act=(act+(e.key==="ArrowDown"?1:-1)+shown.length)%shown.length;mark()}
+    else if(e.key==="Enter"){e.preventDefault();pick(act)}
+    else if(e.key==="Escape")close();
+  });
+  list.addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)pick(+li.dataset.i)});
+  document.addEventListener("pointerdown",e=>{if(e.target!==input&&!list.contains(e.target))close()});
+}

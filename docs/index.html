@@ -14,8 +14,7 @@
 <main class="page">
   <div class="controls">
     <div class="seg" id="sport"><button data-s="men">Men's</button><button data-s="women">Women's</button></div>
-    <input class="search" id="q" list="teams" placeholder="Add a team to compare…" autocomplete="off">
-    <datalist id="teams"></datalist>
+    <div class="picker"><input class="search" id="q" type="search" placeholder="Add a team to compare…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-expanded="false" aria-controls="sug"><ul class="suggest" id="sug" role="listbox" hidden></ul></div>
     <span id="live"></span>
   </div>
 
@@ -68,12 +67,11 @@ function styles(){return lineStyles(picked)}
 async function load(){
   d=await loadSport(sport);
   $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
-  $("teams").innerHTML=Object.keys(d.teams).map(t=>`<option value="${esc(t)}">`).join("");
   picked=picked.filter(t=>d.teams[t]&&d.teams[t].ranks.at(-1)!=null);
   if(!picked.length) picked=current(d).sort((a,b)=>a.rank-b.rank).slice(0,5).map(r=>r.name);
   if(chart)chart.destroy();
   chart=new Chart($("c"),{type:"line",plugins:[endLabels],data:{datasets:[]},options:{
-    maintainAspectRatio:false,animation:false,layout:{padding:{right:110,top:8,left:4}},
+    maintainAspectRatio:false,animation:false,layout:{padding:{right:innerWidth<640?92:110,top:8,left:4}},
     interaction:{mode:"nearest",axis:"x",intersect:false},
     plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:36}},
       tooltip:{callbacks:{title:i=>fmtDate(isoDay(i[0].parsed.x)),label:c=>`${c.dataset.label}: ${c.parsed.y}`}}},
@@ -125,8 +123,9 @@ function render(){
 
 $("sport").onclick=e=>{const s=e.target.dataset.s;if(s&&s!==sport){sport=s;saveSport(s);picked=[];load()}};
 $("range").onclick=e=>{const r=e.target.dataset.r;if(r){range=r;render()}};
-$("q").addEventListener("input",e=>{const t=e.target.value;
-  if(d&&d.teams[t]&&!picked.includes(t)){picked.push(t);e.target.value="";render()}});
+teamPicker({input:$("q"),list:$("sug"),
+  items:()=>current(d).sort((a,b)=>a.rank-b.rank).map(r=>({name:r.name,sub:`#${r.rank} · ${r.conf}`})),
+  onPick:t=>{if(!picked.includes(t)){picked.push(t);render()}}});
 load();
 </script>
 </body>
