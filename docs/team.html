@@ -74,7 +74,6 @@ async function load(){
 const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 const LOC={H:"Home",A:"Away",N:"Neutral"};
 const CUTS_BY_SPORT={men:{H:[30,75,160],N:[50,100,200],A:[75,135,240]},women:{H:[25,55,90],N:[35,65,105],A:[45,80,130]}};
-const gm=a=>a?{date:a[0],opp:a[1],rank:a[2],loc:a[3],res:a[4],ts:a[5],os:a[6],q:a[7],conf:a[8],venue:a[9],raw:a[10]}:null;
 const oppLabel=g=>g.opp==="non-D1"?"non-D1":`#${g.rank} ${esc(g.opp)}`;
 const vsAt=g=>g.loc==="A"?"at":"vs";
 const ordinal=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
@@ -103,6 +102,7 @@ function stable(gs){
 }
 
 function build(){
+  destroyQuadCharts();
   const L=d.dates.length-1,t=d.teams[name],rank=t.ranks[L];
   const b7=baseIndex(d,7),b30=baseIndex(d,30);
   const confTeams=current(d).filter(r=>r.conf===t.conf).sort((a,b)=>a.rank-b.rank);
@@ -154,6 +154,7 @@ function build(){
         <div class="chartbox" style="height:380px"><canvas id="c"></canvas></div>
       </section>
       <section class="card"><h2>Quadrant Results</h2><p class="sub">Record against each Quad, by opponent NET${gt?". Non-D1 games count as Quad 4.":qd?".":". Collected from Dec 12 onward."}</p><div class="quads">${quadTiles}</div></section>
+      ${gt?`<section class="card"><div class="card-head"><div><h2>Quad Trends</h2><p class="sub">Cumulative <span style="color:#16a34a;font-weight:600">wins</span> and <span style="color:#dc2626;font-weight:600">losses</span> against each Quad through the season.</p></div><a href="reports.html#${sport}|quad|${encodeURIComponent(name)}" style="font-size:.9rem">League view →</a></div><div id="qtrend"></div></section>`:""}
       ${gt?`<section class="card"><h2>Notable Wins &amp; Losses</h2><div class="cols" style="margin-top:.5rem">
         <div><h3 style="color:var(--up)">🏆 Top Wins</h3>${gtable(played.filter(g=>g.res==="W"&&g.opp!=="non-D1").sort((a,b)=>a.rank-b.rank).slice(0,4))}</div>
         <div><h3 style="color:var(--down)">⚠ Damaging Losses</h3>${gtable(played.filter(g=>g.res==="L").sort((a,b)=>b.rank-a.rank).slice(0,4))}</div></div></section>
@@ -183,6 +184,8 @@ function build(){
     <a class="link" href="index.html#${[sport,name,...near.slice(0,3).map(r=>r.name)].map(encodeURIComponent).join("|")}"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Team Compare</b><span>Compare ${esc(name)} with the teams just around it.</span></a>
     <button class="link" id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><b>Share Report</b><span>Copy a link to this résumé.</span></button>
   </div>`;
+
+  if(gt)drawQuadCharts($("qtrend"),gt,G.snapshot);
 
   // chart
   const ctxTeams=nearby?all.filter(r=>r.name!==name).sort((a,b)=>Math.abs(a.rank-rank)-Math.abs(b.rank-rank)).slice(0,3).sort((a,b)=>a.rank-b.rank):[];

@@ -107,3 +107,13 @@ button.link{width:100%;font:inherit;text-align:left;cursor:pointer}
   .nav a{white-space:nowrap;padding:.4rem .7rem;flex:none}
   .page{padding:.75rem .9rem 2.5rem}
 }
+
+/* Quad trend small multiples */
+.qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:.5rem}
+@media(max-width:640px){.qgrid{grid-template-columns:minmax(0,1fr)}}
+.qbox{border:1px solid var(--line);border-radius:12px;padding:.55rem .7rem .4rem;min-width:0}
+.qh{display:flex;align-items:baseline;gap:.6rem}
+.qh b{color:var(--navy)}.qh span{font-weight:700;font-variant-numeric:tabular-nums}.qh small{margin-left:auto;color:var(--muted)}
+.qc{position:relative;height:150px;margin-top:.25rem}
+.key{display:inline-flex;align-items:center;gap:.35rem;margin-right:.9rem;font-size:.85rem;color:var(--muted)}
+.key i{width:18px;height:3px;border-radius:2px;display:inline-block}

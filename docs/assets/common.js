@@ -191,3 +191,40 @@ function teamPicker({input,list,items,onPick}){
   list.addEventListener("click",e=>{const li=e.target.closest("li[data-i]");if(li)pick(+li.dataset.i)});
   document.addEventListener("pointerdown",e=>{if(e.target!==input&&!list.contains(e.target))close()});
 }
+
+/* ---- game rows from <sport>-games.json: [date, opp, rank, loc, res, ts, os, quad, conf, venue, raw] ---- */
+const gm=a=>a?{date:a[0],opp:a[1],rank:a[2],loc:a[3],res:a[4],ts:a[5],os:a[6],q:a[7],conf:a[8],venue:a[9],raw:a[10]}:null;
+
+/* ---- Quad trends: cumulative wins/losses per Quad as the season unfolded (current NET classifies each game) ---- */
+const QLAB=["Quad 1","Quad 2","Quad 3","Quad 4"];
+let QCHARTS=[];
+function destroyQuadCharts(){QCHARTS.forEach(c=>c.destroy());QCHARTS=[]}
+function quadSeries(gt){
+  const all=gt.games.map(gm), played=all.filter(g=>g.res).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);
+  const dates=[...new Set(played.map(g=>g.date))];
+  const cum=[0,1,2,3].map(()=>({w:0,l:0})), q=[0,1,2,3].map(()=>({w:[],l:[]}));
+  let k=0;
+  dates.forEach(d=>{
+    while(k<played.length&&played[k].date===d){const g=played[k++];cum[g.q-1][g.res==="W"?"w":"l"]++}
+    cum.forEach((x,i)=>{q[i].w.push(x.w);q[i].l.push(x.l)});
+  });
+  const up=all.filter(g=>!g.res);
+  return {dates,q,final:cum,remain:[1,2,3,4].map(n=>up.filter(g=>g.q===n).length)};
+}
+function drawQuadCharts(el,gt,endDate){
+  destroyQuadCharts();
+  const S=quadSeries(gt);
+  if(!S.dates.length){el.className="";el.innerHTML='<p class="note">No games played yet.</p>';return}
+  el.className="qgrid";
+  el.innerHTML=[0,1,2,3].map(i=>`<div class="qbox"><div class="qh"><b>${QLAB[i]}</b><span>${S.final[i].w}-${S.final[i].l}</span><small>${S.remain[i]} to play</small></div><div class="qc"><canvas id="qc${i}"></canvas></div></div>`).join("");
+  const x0=dayNum(S.dates[0])-1, lastX=dayNum(S.dates.at(-1)), x1=Math.max(lastX,endDate?dayNum(endDate):0);   // run flat to the latest snapshot
+  [0,1,2,3].forEach(i=>{
+    const pts=k=>{const p=[{x:x0,y:0},...S.dates.map((d,j)=>({x:dayNum(d),y:S.q[i][k][j]}))];if(x1>lastX)p.push({x:x1,y:p.at(-1).y});return p};
+    const ds=(label,k,color,dash)=>({label,data:pts(k),borderColor:color,backgroundColor:color,borderWidth:2.5,borderDash:dash,stepped:"before",pointRadius:0,pointHoverRadius:4});
+    QCHARTS.push(new Chart($("qc"+i),{type:"line",data:{datasets:[ds("Wins","w","#16a34a",[]),ds("Losses","l","#dc2626",[7,4])]},options:{
+      maintainAspectRatio:false,animation:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{display:false},tooltip:{callbacks:{title:t=>fmtDate(isoDay(t[0].parsed.x)),label:c=>`${c.dataset.label}: ${c.parsed.y}`}}},
+      scales:{x:{type:"linear",min:x0,max:x1,ticks:{maxTicksLimit:5,callback:v=>Number.isInteger(v)?fmtDate(isoDay(v)):""},grid:{display:false}},
+              y:{beginAtZero:true,suggestedMax:3,ticks:{precision:0,maxTicksLimit:5},grid:{color:"#eef1f7"}}}}}));
+  });
+}

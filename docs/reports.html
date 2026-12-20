@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Reports · NET Pulse</title>
 <link rel="stylesheet" href="assets/style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
 <script src="assets/common.js"></script>
 </head>
 <body>
@@ -20,12 +21,14 @@
 <script>
 const TABS={movers:"Risers & fallers",conf:"Conferences",bubble:"Bubble watch",mw:"Men vs women",quad:"Quad trends"};
 renderShell("reports");
-let D={}, sport=getSport(), tab="movers", opts={days:7, conf:"", team:""};
+let D={}, GD={}, QL=[], sport=getSport(), tab="movers", opts={days:7, conf:"", team:""};
 const h=decodeURIComponent(location.hash.slice(1)).split("|");
 if(TABS[h[1]])tab=h[1];
-if(h[2])opts.conf=h[2];
+if(h[2]){opts.conf=h[2];opts.team=h[2]}
 
-Promise.all(["men","women"].map(s=>fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json()).then(d=>D[s]=d))).then(()=>{
+loadColors().then(()=>Promise.all(["men","women"].map(s=>Promise.all([
+  fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json()).then(d=>D[s]=d),
+  fetch(`data/${s}-games.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(g=>GD[s]=g)])))).then(()=>{
   $("tabs").innerHTML=Object.entries(TABS).map(([k,v])=>`<button data-t="${k}">${v}</button>`).join("");
   $("tabs").onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;show()}};
   $("sport").onclick=e=>{const v=e.target.dataset.s;if(v&&v!==sport){sport=v;saveSport(v);opts.team="";opts.conf="";show()}};
@@ -38,7 +41,9 @@ function show(){
   const d=D[sport];
   document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
   $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
+  destroyQuadCharts();
   $("view").innerHTML=VIEWS[tab](d);
+  if(tab==="quad")drawQuadView();
   location.hash=encodeURIComponent([sport,tab].join("|"));
   document.querySelectorAll("[data-opt]").forEach(el=>el.onchange=()=>{opts[el.dataset.opt]=el.dataset.num?+el.value:el.value;show()});
 }
@@ -91,15 +96,36 @@ mw(){
   return `<h3>Men vs women by school</h3><p class="note">Schools ranked in both. Positive gap means the women's team is ranked higher. ${rows.length} schools.</p>${table(cols,rows,2,true)}`;
 },
 quad(d){
-  const names=Object.keys(d.teams).filter(n=>d.teams[n].quads.some(Boolean));
+  const G=GD[sport];
+  const names=current(d).map(x=>x.name).sort();
   if(!opts.team||!d.teams[opts.team])opts.team=current(d).sort((a,b)=>a.rank-b.rank)[0].name;
   const t=d.teams[opts.team];
   const rows=d.dates.map((date,i)=>({date,rank:t.ranks[i],q:t.quads[i]})).filter(r=>r.q);
   const cols=[{h:"Snapshot",v:r=>r.date},{h:"NET",v:r=>r.rank,n:1},...[0,1,2,3].map(i=>({h:"Quad "+(i+1),v:r=>r.q[i]}))];
-  return `<h3>Quad record by snapshot</h3>
-    <div class="bar"><select data-opt="team">${names.sort().map(n=>`<option ${n===opts.team?"selected":""}>${esc(n)}</option>`).join("")}</select></div>
-    <p class="note">Quad records are only collected from 2026-12-12 onward, so earlier snapshots are not shown.</p>${table(cols,rows,0,true)}`;
+  let lead="";
+  if(G){
+    const L=G.snapshot, cutoff=isoDay(dayNum(L)-7);
+    const lb=current(d).map(x=>{
+      const gs=(G.teams[x.name]?G.teams[x.name].games:[]).map(gm).filter(g=>g.res&&g.q===1);
+      const w=gs.filter(g=>g.res==="W").length, l=gs.length-w;
+      return {name:x.name,rank:x.rank,w,l,recent:gs.filter(g=>g.res==="W"&&g.date>cutoff).length};
+    }).filter(x=>x.w+x.l>0).sort((a,b)=>b.w-a.w||a.l-b.l).slice(0,15);
+    const lc=[{h:"Team",v:x=>x.name,f:x=>teamLink(sport,x.name)},{h:"NET",v:x=>x.rank,n:1},{h:"Q1 wins",v:x=>x.w,n:1},
+      {h:"Q1 record",v:x=>x.w/(x.w+x.l),f:x=>`${x.w}-${x.l}`,n:1},{h:"Q1 wins, last 7 days",v:x=>x.recent,n:1}];
+    lead=`<h3 style="margin-top:1.5rem">Most Quad 1 wins</h3><p class="note">Top 15 by Quad 1 wins this season, and how many came in the last 7 days.</p>${table(lc,lb,2,false)}`;
+  }
+  return `<h3>Quad record over time</h3>
+    <p class="note">Cumulative <span style="color:#16a34a;font-weight:600">wins</span> and <span style="color:#dc2626;font-weight:600">losses</span> against each Quad as the season unfolded. Every game is classified by today's NET, and non-D1 games count as Quad 4.</p>
+    <div class="bar"><select data-opt="team">${names.map(n=>`<option ${n===opts.team?"selected":""}>${esc(n)}</option>`).join("")}</select>
+      <a href="${teamHref(sport,opts.team)}">Open ${esc(opts.team)}'s résumé →</a></div>
+    <div id="qtrend"><p class="note">${G?"":"Game data isn't available for this sport yet."}</p></div>${lead}
+    <h3 style="margin-top:1.5rem">Quad records as published by the NCAA</h3>
+    <p class="note">The NET page's own snapshots, collected daily from 2026-12-12 (these exclude non-D1 games).</p>${table(cols,rows,0,true)}`;
 }};
+function drawQuadView(){
+  const gt=GD[sport]&&GD[sport].teams[opts.team];
+  if(gt)drawQuadCharts($("qtrend"),gt,GD[sport].snapshot);
+}
 </script>
 </body>
 </html>
