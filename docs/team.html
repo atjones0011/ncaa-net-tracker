@@ -179,9 +179,9 @@ function build(){
   </div>
 
   <div class="links">
-    <a class="link" href="reports.html#${sport}|bubble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Bubble Watch</b><span>See where ${esc(name)} sits among teams ranked 30–60.</span></a>
+    <a class="link" href="reports.html#${sport}|quad|${encodeURIComponent(name)}"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Quad Trends</b><span>Compare ${esc(name)}'s Quad record with the rest of the league.</span></a>
     <a class="link" href="reports.html#${sport}|conf|${encodeURIComponent(t.conf)}"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Conference View</b><span>${esc(name)} in the ${esc(t.conf)} standings.</span></a>
-    <a class="link" href="index.html#${[sport,name,...near.slice(0,3).map(r=>r.name)].map(encodeURIComponent).join("|")}"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Team Compare</b><span>Compare ${esc(name)} with the teams just around it.</span></a>
+    <a class="link" href="compare.html#${[sport,name,...near.slice(0,2).map(r=>r.name)].map(encodeURIComponent).join("|")}"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/><path d="M3 9h5M16 9h5M3 15h5M16 15h5"/></svg><b>Team Compare</b><span>Put ${esc(name)} side by side with the teams just around it.</span></a>
     <button class="link" id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><b>Share Report</b><span>Copy a link to this résumé.</span></button>
   </div>`;
 

@@ -33,7 +33,7 @@
       </section>
       <div class="links" style="margin-top:0">
         <a class="link" id="l-conf"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Conferences</b><span>Compare strength and top teams across conferences.</span></a>
-        <a class="link" id="l-bubble"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><b>Bubble Watch</b><span>Track teams ranked 30–60 with record and trend.</span></a>
+        <a class="link" id="l-compare"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/><path d="M3 9h5M16 9h5M3 15h5M16 15h5"/></svg><b>Team Compare</b><span>Put teams' résumés side by side: Quads, SOS, best wins.</span></a>
         <a class="link" id="l-mw"><svg viewBox="0 0 24 24"><path d="M12 4v16M6 20h12M4 8h16"/><path d="m4 8-2 6a3 3 0 0 0 4 0L4 8Zm16 0-2 6a3 3 0 0 0 4 0l-2-6Z"/></svg><b>Men vs. Women</b><span>Side-by-side NET by school across both divisions.</span></a>
         <a class="link" id="l-quad"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Quad Trends</b><span>Quad 1–4 records and how they move over time.</span></a>
       </div>
@@ -116,7 +116,8 @@ function render(){
     [...up,...dn].map((r,i)=>`<tr><td>${i+1}</td><td><div class="tm">${mono(r.name,"s")}${teamLink(sport,r.name)}</div></td><td class="n">${r.rank}</td><td class="n">${delta(r.c)}</td><td>${spark(r.t.ranks,r.c>0?"#15803d":"#dc2626")}</td></tr>`).join("")}</tbody></table>`;
 
   // links + glance
-  [["conf","conf"],["bubble","bubble"],["mw","mw"],["quad","quad"]].forEach(([id,tab])=>$("l-"+id).href=`reports.html#${sport}|${tab}`);
+  [["conf","conf"],["mw","mw"],["quad","quad"]].forEach(([id,tab])=>$("l-"+id).href=`reports.html#${sport}|${tab}`);
+  $("l-compare").href=`compare.html#${[sport,...picked.slice(0,4)].map(encodeURIComponent).join("|")}`;
   $("glance").innerHTML=glance(d,picked).map(x=>`<li>${x}</li>`).join("")||"<li>Not enough history yet.</li>";
   history.replaceState(null,"","#"+[sport,...picked].map(encodeURIComponent).join("|"));
 }

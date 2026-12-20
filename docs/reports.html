@@ -19,7 +19,7 @@
   <section class="card" id="view"></section>
 </main>
 <script>
-const TABS={movers:"Risers & fallers",conf:"Conferences",bubble:"Bubble watch",mw:"Men vs women",quad:"Quad trends"};
+const TABS={movers:"Risers & fallers",conf:"Conferences",...(FEATURES.bubble?{bubble:"Bubble watch"}:{}),mw:"Men vs women",quad:"Quad trends"};
 renderShell("reports");
 let D={}, GD={}, QL=[], sport=getSport(), tab="movers", opts={days:7, conf:"", team:""};
 const h=decodeURIComponent(location.hash.slice(1)).split("|");

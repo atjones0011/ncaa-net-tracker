@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare teams · NET Pulse</title>
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .cmp{border-collapse:separate;border-spacing:0;min-width:100%}
+  .cmp th,.cmp td{padding:.5rem .6rem;border-bottom:1px solid #eef1f7;vertical-align:top;white-space:normal}
+  .cmp thead th{border-bottom:1px solid var(--line);vertical-align:bottom;background:#fff}
+  .cmp tbody th[scope=row]{text-align:left;font-weight:500;color:var(--muted);font-size:.88rem;white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}
+  .cmp td{min-width:130px;font-variant-numeric:tabular-nums}
+  .cmp td.best{background:#ecfdf3}
+  .cmp td.best b,.cmp td.best>span:first-child{color:#166534}
+  .cmp tr.grp th{background:#f6f8fc;color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;padding:.35rem .6rem;position:static}
+  .cmp .th{display:flex;align-items:center;gap:.5rem;font-size:.95rem;color:var(--ink)}
+  .cmp .th a{color:inherit;font-weight:700}
+  .cmp .sub{display:block;color:var(--muted);font-size:.78rem;font-weight:400;margin:0}
+  .cmp small{display:block;color:var(--muted);font-size:.78rem}
+  .qbar{height:5px;border-radius:3px;background:#fde2e2;margin-top:4px;overflow:hidden}
+  .qbar i{display:block;height:100%;background:#22a05a}
+  .big{font-size:1.15rem;font-weight:700;color:var(--navy)}
+  .res-w{color:var(--up);font-weight:700}.res-l{color:var(--down);font-weight:700}
+  .chartbox.short{height:380px}
+  .empty{text-align:center;padding:2rem 1rem;color:var(--muted)}
+  .empty button{margin-top:.6rem;font:inherit;border:1px solid var(--line);background:#fff;border-radius:10px;padding:.5rem 1rem;cursor:pointer}
+  .picker.slim{max-width:420px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="assets/common.js"></script>
+</head>
+<body>
+<header class="topbar" id="topbar"></header>
+<main class="page">
+  <div class="controls">
+    <div class="seg" id="sport"><button data-s="men">Men's</button><button data-s="women">Women's</button></div>
+    <div class="picker slim"><input class="search" id="q" type="search" placeholder="Add a team (up to 4)…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" aria-expanded="false" aria-controls="sug"><ul class="suggest" id="sug" role="listbox" hidden></ul></div>
+    <span id="live"></span>
+  </div>
+  <div class="teams" id="cards"></div>
+  <div id="out"></div>
+</main>
+<script>
+renderShell("compare");
+const MAX=4;
+let sport=getSport(), d, G=null, picked=[], chart;
+function readHash(){
+  const h=decodeURIComponent(location.hash.slice(1)).split("|");
+  if(["men","women"].includes(h[0]))sport=h.shift();
+  picked=h.filter(Boolean).slice(0,MAX);
+}
+readHash();
+// following a Compare link while already on this page changes only the hash
+addEventListener("hashchange",()=>{
+  if(location.hash===lastHash)return;       // our own replaceState updates don't fire this, but be safe
+  readHash(); saveSport(sport); load();
+});
+let lastHash=location.hash;
+
+async function load(){
+  d=await loadSport(sport);
+  G=await fetch(`data/${sport}-games.json`,{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null);
+  $("live").outerHTML=livePill(d).replace('class="pill"','class="pill" id="live"');
+  picked=picked.filter(t=>d.teams[t]&&d.teams[t].ranks.at(-1)!=null);
+  if(!picked.length) picked=current(d).sort((a,b)=>a.rank-b.rank).slice(0,3).map(r=>r.name);
+  render();
+}
+
+const LOC={H:"Home",A:"Away",N:"Neutral"};
+const pct=(w,l)=>w+l?w/(w+l):null;
+const ord=n=>{const s=["th","st","nd","rd"],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+
+function render(){
+  document.querySelectorAll("#sport button").forEach(b=>b.classList.toggle("on",b.dataset.s===sport));
+  if(chart){chart.destroy();chart=null}
+  const st=lineStyles(picked);
+  $("cards").innerHTML=picked.map((t,i)=>`<div class="tcard">${mono(t,"l",st[i].color)}<div><b><a href="${teamHref(sport,t)}" style="color:inherit">${esc(t)}</a></b><small>${esc(d.teams[t].conf)} ${lineSwatch(st[i])}</small></div><button class="x" data-t="${esc(t)}" title="Remove">×</button></div>`).join("");
+  $("cards").querySelectorAll(".x").forEach(x=>x.onclick=()=>{picked=picked.filter(t=>t!==x.dataset.t);render()});
+  history.replaceState(null,"","#"+[sport,...picked].map(encodeURIComponent).join("|")); lastHash=location.hash;
+  $("q").placeholder=picked.length>=MAX?`Remove a team to add another (max ${MAX})`:"Add a team (up to 4)…";
+  $("q").disabled=picked.length>=MAX;
+
+  if(picked.length<2){
+    $("out").innerHTML=`<section class="card empty">Pick at least two teams to compare.<br><button id="top3">Start with the top 3 teams</button></section>`;
+    $("top3").onclick=()=>{picked=current(d).sort((a,b)=>a.rank-b.rank).slice(0,3).map(r=>r.name);render()};
+    return;
+  }
+  const L=d.dates.length-1, b7=baseIndex(d,7);
+  const S=picked.map((t,i)=>{
+    const tm=d.teams[t], gt=G&&G.teams[t], games=gt?gt.games.map(gm):[];
+    return {t,i,tm,gt,games,played:games.filter(g=>g.res),up:games.filter(g=>!g.res),rank:tm.ranks[L],chg:chg(tm,b7,L),rec:tm.records[L],vn:tm.venues[L],style:st[i]};
+  });
+
+  // ---- comparison table ----
+  const ncol=S.length+1;
+  const grp=name=>`<tr class="grp"><th colspan="${ncol}">${name}</th></tr>`;
+  // cell(s) -> {html, val}; best: "min"|"max" highlights the leader when values differ
+  const row=(label,cell,best)=>{
+    const cs=S.map(cell);
+    if(best&&cs.every(c=>c.val!=null)){
+      const vals=cs.map(c=>c.val), target=best==="min"?Math.min(...vals):Math.max(...vals);
+      if(new Set(vals).size>1)cs.forEach(c=>c.best=c.val===target);
+    }
+    return `<tr><th scope="row">${label}</th>${cs.map(c=>`<td class="${c.best?"best":""}">${c.html}</td>`).join("")}</tr>`;
+  };
+  const dash='<span class="muted">–</span>';
+  const g1=s=>s.gt?s.gt:null;
+  const quadCell=n=>s=>{
+    if(!s.gt)return {html:dash};
+    const [w,l]=s.gt.quads[n], t=w+l, mix=Object.entries(s.gt.quad_loc[n]).map(([k,v])=>`${LOC[k][0]}${v}`).join(" ");
+    return {html:`<span class="big">${w}-${l}</span>${t?`<div class="qbar"><i style="width:${100*w/t}%"></i></div>`:""}<small>${mix||"no games"}</small>`,val:t?w-l:null};
+  };
+  const gameCell=(g,none)=>g?`<span class="big" style="font-size:1rem">${vsAtL(g)} ${g.opp==="non-D1"?"non-D1":`#${g.rank} ${esc(g.opp)}`}</span><small>${fmtDate(g.date)} · ${LOC[g.loc]} · ${g.ts}-${g.os}</small>`:`<span class="muted">${none}</span>`;
+  const vsAtL=g=>g.loc==="A"?"at":"vs";
+  const rows=[
+    grp("Ranking"),
+    row("NET",s=>({html:`<span class="big">${s.rank}</span>`,val:s.rank}),"min"),
+    row("Change since "+fmtDate(d.dates[b7]),s=>({html:delta(s.chg),val:s.chg}),"max"),
+    row("Record",s=>({html:`<span class="big">${esc(s.rec||"–")}</span>${s.gt?`<small>Conference ${s.gt.conf_wl.join("-")}</small>`:""}`})),
+    row("Conference",s=>({html:`${esc(s.tm.conf)}<small>${ord(current(d).filter(r=>r.conf===s.tm.conf&&r.rank<s.rank).length+1)} in conference by NET</small>`})),
+    G?grp("Strength of schedule (average opponent NET, lower is tougher)"):"",
+    G?row("Overall SOS",s=>s.gt&&s.gt.sos!=null?{html:`<span class="big">${s.gt.sos.toFixed(1)}</span><small>${ord(s.gt.sos_rank)} toughest</small>`,val:s.gt.sos}:{html:dash},"min"):"",
+    G?row("Non-conference SOS",s=>s.gt&&s.gt.sos_nc!=null?{html:s.gt.sos_nc.toFixed(1),val:s.gt.sos_nc}:{html:dash},"min"):"",
+    G?row("Remaining SOS",s=>s.gt&&s.gt.sos_rem!=null?{html:s.gt.sos_rem.toFixed(1),val:s.gt.sos_rem}:{html:dash}):"",
+    G?grp("Quadrant results (non-D1 games count as Quad 4)"):"",
+    G?row("Quad 1",quadCell(0),"max"):"",G?row("Quad 2",quadCell(1),"max"):"",G?row("Quad 3",quadCell(2)):"",G?row("Quad 4",quadCell(3)):"",
+    G?grp("Résumé highlights"):"",
+    G?row("Best win",s=>({html:gameCell(s.gt&&gm(s.gt.best_win),"No wins yet"),val:s.gt&&s.gt.best_win?-s.gt.best_win[2]:null}),"max"):"",
+    G?row("Worst loss",s=>({html:gameCell(s.gt&&gm(s.gt.worst_loss),"No losses yet")})):"",
+    grp("Where they've played"),
+    row("Home / Road / Neutral",s=>({html:s.vn?`${esc(s.vn[2])} / ${esc(s.vn[0])} / ${esc(s.vn[1])}`:dash})),
+    G?grp("Rest of the season"):"",
+    G?row("Games remaining",s=>({html:`<span class="big">${s.up.length}</span><small>${[1,2,3,4].map(q=>`Q${q} ${s.up.filter(g=>g.q===q).length}`).join(" · ")}</small>`})):"",
+  ].join("");
+  const head=`<tr><th></th>${S.map(s=>`<th scope="col"><div class="th">${mono(s.t,"m",s.style.color)}<div><a href="${teamHref(sport,s.t)}">${esc(s.t)}</a><span class="sub">${esc(s.tm.conf)}</span></div></div></th>`).join("")}</tr>`;
+
+  // ---- head to head ----
+  let h2h="";
+  if(G){
+    const names=S.map(s=>s.t), found=[];
+    S.forEach(s=>s.games.forEach(g=>{
+      if(names.includes(g.opp)&&names.indexOf(s.t)<names.indexOf(g.opp)){
+        const w=g.res?`<span class="${g.res==="W"?"res-w":"res-l"}">${esc(s.t)} ${g.res==="W"?"won":"lost"} ${g.ts}-${g.os}</span>`:"Upcoming";
+        found.push({date:g.date,html:`<tr><td>${fmtDate(g.date)}</td><td>${esc(s.t)} ${vsAtL(g)} ${esc(g.opp)}</td><td>${LOC[g.loc]}</td><td>${w}</td></tr>`});
+      }
+    }));
+    const lines=found.sort((a,b)=>a.date<b.date?-1:1).map(x=>x.html);
+    h2h=lines.length?`<section class="card" style="margin-top:1rem"><h2>Head to head</h2><p class="sub">Games between the teams selected, played and scheduled.</p><div class="wrap"><table><thead><tr><th>Date</th><th>Game</th><th>Location</th><th>Result</th></tr></thead><tbody>${lines.join("")}</tbody></table></div></section>`:"";
+  }
+
+  // ---- common opponents ----
+  let common="";
+  if(G){
+    const map={};
+    S.forEach(s=>s.played.forEach(g=>{
+      if(g.opp==="non-D1"||g.opp==="TBA"||picked.includes(g.opp))return;
+      ((map[g.opp]??={rank:g.rank,by:{}}).by[s.t]??=[]).push(g);
+    }));
+    const list=Object.entries(map).filter(([,v])=>Object.keys(v.by).length>=2)
+      .sort((a,b)=>Object.keys(b[1].by).length-Object.keys(a[1].by).length||a[1].rank-b[1].rank).slice(0,15);
+    common=list.length?`<section class="card" style="margin-top:1rem"><h2>Common opponents</h2><p class="sub">Opponents at least two of these teams have played, best opponents first.</p><div class="wrap"><table><thead><tr><th>Opponent</th>${S.map(s=>`<th>${esc(s.t)}</th>`).join("")}</tr></thead><tbody>${
+      list.map(([opp,v])=>`<tr><td>#${v.rank} ${esc(opp)}</td>${S.map(s=>`<td>${(v.by[s.t]||[]).map(g=>`<span class="${g.res==="W"?"res-w":"res-l"}">${g.res}</span> ${g.ts}-${g.os} <span class="muted">${LOC[g.loc][0]}</span>`).join("<br>")||dash}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`:"";
+  }
+
+  $("out").innerHTML=`
+    <section class="card"><h2>Résumé comparison</h2><p class="sub">The best value in each row is highlighted. Opponent NET and Quads use today's rankings.</p>
+      <div class="wrap"><table class="cmp"><thead>${head}</thead><tbody>${rows}</tbody></table></div></section>
+    <section class="card" style="margin-top:1rem"><div class="card-head"><div><h2>NET rank history</h2><p class="sub">${fmtDate(d.dates[0])} – ${fmtDate(d.dates[L])} (lower rank is better)</p></div></div><div class="chartbox short"><canvas id="c"></canvas></div></section>
+    ${h2h}${common}`;
+
+  // ---- history chart ----
+  const sets=S.map(s=>({label:s.t,borderColor:s.style.color,backgroundColor:s.style.color,borderWidth:2.5,tension:.25,pointRadius:3.5,borderDash:s.style.dash,pointStyle:s.style.point,
+    data:d.dates.map((dt,j)=>({x:dayNum(dt),y:s.tm.ranks[j]})).filter(p=>p.y!=null)}));
+  const maxR=Math.max(10,...sets.flatMap(x=>x.data.map(p=>p.y)));
+  chart=new Chart($("c"),{type:"line",plugins:[endLabels],data:{datasets:sets},options:{
+    maintainAspectRatio:false,animation:false,layout:{padding:{right:innerWidth<640?92:120,top:8,left:4}},
+    interaction:{mode:"nearest",axis:"x",intersect:false},
+    plugins:{legend:{position:"bottom",labels:{usePointStyle:true,pointStyle:"line",boxWidth:36}},
+      tooltip:{callbacks:{title:i=>fmtDate(isoDay(i[0].parsed.x)),label:c=>`${c.dataset.label}: ${c.parsed.y}`}}},
+    scales:{x:{type:"linear",min:dayNum(d.dates[0]),max:dayNum(d.dates[L]),ticks:{maxTicksLimit:8,callback:v=>Number.isInteger(v)?fmtDate(isoDay(v)):""},grid:{display:false}},
+      y:{reverse:true,min:1,max:Math.ceil((maxR+3)/5)*5,title:{display:true,text:"NET Rank"},grid:{color:"#eef1f7"}}}}});
+}
+
+teamPicker({input:$("q"),list:$("sug"),
+  items:()=>current(d).filter(r=>!picked.includes(r.name)).sort((a,b)=>a.rank-b.rank).map(r=>({name:r.name,sub:`#${r.rank} · ${r.conf}`})),
+  onPick:t=>{if(picked.length<MAX&&!picked.includes(t)){picked.push(t);render()}}});
+$("sport").onclick=e=>{const s=e.target.dataset.s;if(s&&s!==sport){sport=s;saveSport(s);load()}};
+load();
+</script>
+</body>
+</html>

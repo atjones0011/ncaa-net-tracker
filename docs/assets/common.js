@@ -24,7 +24,10 @@ async function loadColors(){
 }
 
 /* ---- header ---- */
-const NAV=[["index.html","Dashboard","dashboard"],["rankings.html","Rankings","rankings"],["reports.html","Reports","reports"],["teams.html","Teams","teams"],["reports.html#SPORT|conf","Conferences","conf"]];
+/* Features that are built but switched off. Bubble Watch is paused until we decide what "bubble" means with the
+   expanded tournament field (the code stays in reports.html). */
+const FEATURES={bubble:false};
+const NAV=[["index.html","Dashboard","dashboard"],["rankings.html","Rankings","rankings"],["reports.html","Reports","reports"],["teams.html","Teams","teams"],["compare.html","Compare","compare"],["reports.html#SPORT|conf","Conferences","conf"]];
 function renderShell(active){
   $("topbar").innerHTML=`<div class="topbar-in"><div class="brand"><b>NET Pulse</b><small>College Basketball Résumé Tracker</small></div>
     <nav class="nav">${NAV.map(([h,l,k])=>`<a href="${h.replace("SPORT",getSport())}" class="${k===active?"on":""}">${l}</a>`).join("")}</nav></div>`;
