@@ -23,6 +23,7 @@ QUAD_CUTS_BY_SPORT = {
 }
 QUAD_CUTS = QUAD_CUTS_BY_SPORT["men"]
 NON_D1 = "non-D1"
+TBD_NAMES = {"tba", "tbd"}   # placeholder opponents (a data gap, not a team): shown on the schedule, excluded from Quads and SOS
 BLANK_VENUE_IS_NEUTRAL = True  # see derive()
 ET = ZoneInfo("America/New_York")
 
@@ -200,6 +201,8 @@ def derive(sport):
                 orank = net[opp]["rank"]
                 name, q = opp, quad(loc, orank, cuts)
                 conf = int(net[opp]["conf"] == net[me]["conf"])
+            elif opp.lower() in TBD_NAMES:
+                loc, orank, name, q, conf = listed, None, "TBA", None, 0
             else:
                 loc, orank, name, q, conf = listed, non_d1_rank, NON_D1, 4, 0
             teams[me].append({
@@ -214,12 +217,13 @@ def derive(sport):
         played = [x for x in gl if x["res"]]
         up = [x for x in gl if not x["res"]]
         avg = lambda xs: round(sum(x["rank"] for x in xs) / len(xs), 1) if xs else None  # noqa: E731
+        xs_ = lambda xs: [x for x in xs if x["rank"] is not None]  # noqa: E731  (TBA games have no rank)
         wl = lambda xs: [sum(x["res"] == "W" for x in xs), sum(x["res"] == "L" for x in xs)]  # noqa: E731
         wins = [x for x in played if x["res"] == "W" and x["opp"] != NON_D1]
         losses = [x for x in played if x["res"] == "L"]
         out[t] = {
             "games": gl,
-            "sos": avg(played), "sos_nc": avg([x for x in played if not x["conf"]]), "sos_rem": avg(up),
+            "sos": avg(xs_(played)), "sos_nc": avg(xs_([x for x in played if not x["conf"]])), "sos_rem": avg(xs_(up)),
             "conf_wl": wl([x for x in played if x["conf"]]),
             "quads": [wl([x for x in played if x["q"] == i]) for i in (1, 2, 3, 4)],
             "quad_loc": [dict(Counter(x["loc"] for x in played if x["q"] == i)) for i in (1, 2, 3, 4)],
