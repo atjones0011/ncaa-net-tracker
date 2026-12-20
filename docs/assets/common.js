@@ -15,7 +15,7 @@ function getSport(){
   return ["men","women"].includes(t)?t:(s||"men");
 }
 function saveSport(s){try{localStorage.setItem("np.sport",s)}catch(e){}}
-async function loadSport(s){await loadColors();return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
+async function loadSport(s){await Promise.all([loadColors(),loadRivals(),loadSlugs()]);return fetch(`data/${s}.json`,{cache:"no-cache"}).then(r=>r.json())}
 /* ---- school colors: data/colors.json (school -> hex); hash palette is the fallback ---- */
 let COLORS=null;
 async function loadColors(){
@@ -230,4 +230,50 @@ function drawQuadCharts(el,gt,endDate){
       scales:{x:{type:"linear",min:x0,max:x1,ticks:{maxTicksLimit:5,callback:v=>Number.isInteger(v)?fmtDate(isoDay(v)):""},grid:{display:false}},
               y:{beginAtZero:true,suggestedMax:3,ticks:{precision:0,maxTicksLimit:5},grid:{color:"#eef1f7"}}}}}));
   });
+}
+
+/* ---- hand-curated rivalries (data/rivalries.csv) and share-page slugs ---- */
+let RIVALS=null, SLUGS=null;
+async function loadRivals(){if(RIVALS)return;RIVALS=await fetch("data/rivalries.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))}
+async function loadSlugs(){if(SLUGS)return;SLUGS=await fetch("data/slugs.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).catch(()=>({}))}
+// the static, link-preview-friendly page for a team; falls back to the current URL if slugs aren't built yet
+function shareUrl(sport,name){const s=SLUGS&&SLUGS[sport]&&SLUGS[sport][name];return s?new URL(`t/${sport}/${s}.html`,location.href).href:location.href}
+
+/* ---- related teams: ranking proximity + conference + rivalry/geography ----
+   Rivalries are hard to derive at scale, so they come from a small curated list; geography (same city / same state,
+   from each team's home arena) and "they play each other outside the conference" fill in the rest. */
+function relation(a,b,d,G){
+  const L=d.dates.length-1, ta=d.teams[a], tb=d.teams[b];
+  const gap=Math.abs(ta.ranks[L]-tb.ranks[L]), sameConf=ta.conf===tb.conf;
+  const ha=G&&G.teams[a]&&G.teams[a].home, hb=G&&G.teams[b]&&G.teams[b].home;
+  const sameCity=!!(ha&&hb&&ha[1]&&ha[1]===hb[1]&&ha[2]===hb[2]), sameState=!!(ha&&hb&&ha[2]&&ha[2]===hb[2]);
+  const rival=!!(RIVALS&&RIVALS[a]&&RIVALS[a].includes(b));
+  const meet=!!(G&&G.teams[a]&&G.teams[a].games.some(g=>g[1]===b));
+  const score=Math.exp(-gap/12)+(sameConf?.8:0)+(sameCity?.6:sameState?.45:0)+(rival?1.2:0)+(!sameConf&&meet?.35:0);
+  const why=[];
+  if(rival)why.push("Rival");
+  if(sameCity)why.push("Same city");else if(sameState)why.push("In-state");
+  if(sameConf)why.push("Same conference");
+  if(!sameConf&&meet&&!rival)why.push("Plays them");
+  if(gap<=10&&gap>0)why.push(`${gap} spot${gap>1?"s":""} apart`);
+  return {score,why,gap,sameConf,geo:sameCity||sameState,rival,meet};
+}
+function relatedTeams(name,d,G,limit=6,exclude=[]){
+  return current(d).filter(r=>r.name!==name&&!exclude.includes(r.name)).map(r=>({...r,rel:relation(name,r.name,d,G)}))
+    .sort((a,b)=>b.rel.score-a.rel.score||a.rank-b.rank).slice(0,limit);
+}
+const whyChips=why=>why.map(w=>`<span class="why">${esc(w)}</span>`).join("");
+// Suggestions for a comparison: three lenses, each judged against whichever selected team it relates to most.
+function suggestGroups(picked,d,G,per=4){
+  const rows=current(d).filter(r=>!picked.includes(r.name)).map(r=>{
+    const rels=picked.map(p=>({p,rel:relation(p,r.name,d,G)})), top=[...rels].sort((a,b)=>b.rel.score-a.rel.score)[0];
+    return {...r,anchor:top.p,why:top.rel.why,score:top.rel.score,minGap:Math.min(...rels.map(x=>x.rel.gap)),
+      confPeer:rels.some(x=>x.rel.sameConf),local:rels.some(x=>x.rel.rival||x.rel.geo)};
+  });
+  const pick=(f,s)=>rows.filter(f).sort(s).slice(0,per);
+  return [
+    {title:"Closest in NET",items:pick(()=>true,(a,b)=>a.minGap-b.minGap||a.rank-b.rank)},
+    {title:"Same conference",items:pick(r=>r.confPeer,(a,b)=>a.minGap-b.minGap||a.rank-b.rank)},
+    {title:"Rivals & in-state",items:pick(r=>r.local,(a,b)=>b.score-a.score||a.rank-b.rank)},
+  ].filter(g=>g.items.length);
 }

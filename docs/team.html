@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team · NET Pulse</title>
+<meta name="description" content="A college basketball team's NET history, Quad record, strength of schedule and schedule.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f1b3d'/%3E%3Ctext x='16' y='22.5' font-size='15' font-weight='700' text-anchor='middle' fill='white' font-family='Arial,sans-serif'%3ENP%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NET Pulse">
+<meta property="og:title" content="Team résumé · NET Pulse">
+<meta property="og:description" content="A college basketball team's NET history, Quad record, strength of schedule and schedule.">
+<meta property="og:url" content="https://atjones0011.github.io/ncaa-net-tracker/team.html">
+<meta property="og:image" content="https://atjones0011.github.io/ncaa-net-tracker/assets/og-default.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Team résumé · NET Pulse">
+<meta name="twitter:description" content="A college basketball team's NET history, Quad record, strength of schedule and schedule.">
+<meta name="twitter:image" content="https://atjones0011.github.io/ncaa-net-tracker/assets/og-default.png">
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .crumb{display:inline-block;background:var(--blue-soft);color:#0b3fb3;border-radius:8px;padding:.15rem .7rem;font-size:.85rem;margin-bottom:.8rem}
@@ -108,7 +122,7 @@ function build(){
   const confTeams=current(d).filter(r=>r.conf===t.conf).sort((a,b)=>a.rank-b.rank);
   const confRank=confTeams.findIndex(r=>r.name===name)+1;
   const all=current(d).sort((a,b)=>a.rank-b.rank);
-  const near=all.filter(r=>r.name!==name&&Math.abs(r.rank-rank)<=3);
+  const rel=relatedTeams(name,d,G,6);   // ranking proximity + conference + rivalry/geography
   const span=n=>days(d.dates[n],d.dates[L]);
   const stat=(label,c,b)=>`<div class="card stat"><small>${label}</small><b>${c==null?"–":c>0?`<span class="up">▲ +${c}</span>`:c<0?`<span class="down">▼ ${c}</span>`:"0"}</b><span>since ${fmtDate(d.dates[b])} (${span(b)} day${span(b)===1?"":"s"})</span></div>`;
   const vn=t.venues[L], qd=t.quads[L], rec=t.records[L];
@@ -147,7 +161,7 @@ function build(){
         <div class="card-head">
           <div><h2>NET Rank History</h2><p class="sub" id="csub"></p></div>
           <div style="display:flex;gap:.8rem;align-items:center;flex-wrap:wrap">
-            <label class="check"><input type="checkbox" id="nb" ${nearby?"checked":""}> Nearby teams</label>
+            <label class="check"><input type="checkbox" id="nb" ${nearby?"checked":""}> Related teams</label>
             <div class="seg small" id="range"><button data-r="all">Season</button><button data-r="30">30D</button><button data-r="14">14D</button><button data-r="7">7D</button></div>
           </div>
         </div>
@@ -173,22 +187,22 @@ function build(){
         <div class="kv"><dt>Home / Road / Neutral</dt><dd>${vn?`${esc(vn[2])} / ${esc(vn[0])} / ${esc(vn[1])}`:"–"}</dd></div>
         <div class="kv"><dt>Best / worst NET</dt><dd>${best} / ${worst}</dd></div></dl></section>
       <section class="card glance"><h2>Today at a Glance</h2><ul>${sentences.filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul></section>
-      <section class="card"><h2>Nearby in the Rankings</h2><p class="sub">Teams within three spots.</p><div class="wrap"><table><thead><tr><th class="n">NET</th><th>Team</th><th>Record</th></tr></thead><tbody>${
-        [...near,{name,rank,t,self:1}].sort((a,b)=>a.rank-b.rank).map(r=>`<tr${r.self?' style="background:#fff7ed"':""}><td class="n">${r.rank}</td><td><div class="tm">${mono(r.name,"s",r.self?mainColor():undefined)}${r.self?esc(r.name):teamLink(sport,r.name)}</div></td><td>${esc(r.t.records[L]||"")}</td></tr>`).join("")}</tbody></table></div></section>
+      <section class="card"><h2>Related Teams</h2><p class="sub">Closest by ranking, conference, rivalry and geography.</p><div class="wrap"><table><thead><tr><th>Team</th><th class="n">NET</th><th>Why</th></tr></thead><tbody>${
+        rel.map(r=>`<tr><td><div class="tm">${mono(r.name,"s")}${teamLink(sport,r.name)}</div></td><td class="n">${r.rank}</td><td style="white-space:normal">${whyChips(r.rel.why)}</td></tr>`).join("")}</tbody></table></div></section>
     </div>
   </div>
 
   <div class="links">
     <a class="link" href="reports.html#${sport}|quad|${encodeURIComponent(name)}"><svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><b>Quad Trends</b><span>Compare ${esc(name)}'s Quad record with the rest of the league.</span></a>
     <a class="link" href="reports.html#${sport}|conf|${encodeURIComponent(t.conf)}"><svg viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/></svg><b>Conference View</b><span>${esc(name)} in the ${esc(t.conf)} standings.</span></a>
-    <a class="link" href="compare.html#${[sport,name,...near.slice(0,2).map(r=>r.name)].map(encodeURIComponent).join("|")}"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/><path d="M3 9h5M16 9h5M3 15h5M16 15h5"/></svg><b>Team Compare</b><span>Put ${esc(name)} side by side with the teams just around it.</span></a>
+    <a class="link" href="compare.html#${[sport,name,...rel.slice(0,2).map(r=>r.name)].map(encodeURIComponent).join("|")}"><svg viewBox="0 0 24 24"><path d="M8 4v16M16 4v16"/><path d="M3 9h5M16 9h5M3 15h5M16 15h5"/></svg><b>Team Compare</b><span>Put ${esc(name)} side by side with the teams just around it.</span></a>
     <button class="link" id="share"><svg viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></svg><b>Share Report</b><span>Copy a link to this résumé.</span></button>
   </div>`;
 
   if(gt)drawQuadCharts($("qtrend"),gt,G.snapshot);
 
   // chart
-  const ctxTeams=nearby?all.filter(r=>r.name!==name).sort((a,b)=>Math.abs(a.rank-rank)-Math.abs(b.rank-rank)).slice(0,3).sort((a,b)=>a.rank-b.rank):[];
+  const ctxTeams=nearby?rel.slice(0,3).sort((a,b)=>a.rank-b.rank):[];
   const s0=range==="all"?0:(()=>{for(let i=0;i<=L;i++)if(days(d.dates[i],d.dates[L])<=+range)return i;return 0})();
   const sty=lineStyles([name,...ctxTeams.map(r=>r.name)]);
   const ds=(n,style,w,fade)=>({label:n,borderColor:fade?style.color+"88":style.color,backgroundColor:fade?style.color+"88":style.color,borderWidth:w,tension:.25,pointRadius:w>2?3.5:2.5,
@@ -207,7 +221,7 @@ function build(){
   document.querySelectorAll("#range button").forEach(x=>x.classList.toggle("on",x.dataset.r===String(range)));
   $("range").onclick=e=>{const r=e.target.dataset.r;if(r){range=r;chart.destroy();build()}};
   $("nb").onchange=e=>{nearby=e.target.checked;chart.destroy();build()};
-  $("share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>{$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1600)})};
+  $("share").onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(shareUrl(sport,name)).then(()=>{$("toast").classList.add("on");setTimeout(()=>$("toast").classList.remove("on"),1600)})};
 }
 
 $("sport").onclick=async e=>{const s=e.target.dataset.s;if(!s||s===sport)return;

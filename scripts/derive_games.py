@@ -169,6 +169,21 @@ def resolve_blank_venues(rows, norm, net, hv, snap):
     return state
 
 
+def home_locations(rows, norm, net, hv):
+    """[venue, city, state] of each team's main home arena (most listed-home games among its home venues)."""
+    place = {g["venue"]: (g.get("city", ""), g.get("st", "")) for g in rows if g.get("venue")}
+    cnt = defaultdict(Counter)
+    for g in rows:
+        h, a = norm(g["home"]), norm(g["away"])
+        if g.get("venue") and h in hv and g["venue"] in hv[h] and a in net:
+            cnt[h][g["venue"]] += 1
+    out = {}
+    for t, vs in hv.items():
+        best = cnt[t].most_common(1)[0][0] if cnt[t] else sorted(vs)[0]
+        out[t] = [best, *place.get(best, ("", ""))]
+    return out
+
+
 def derive(sport):
     snap, net = latest_net(sport)
     aliases = load_aliases()
@@ -233,4 +248,4 @@ def derive(sport):
     ranked = sorted((v["sos"], t) for t, v in out.items() if v["sos"] is not None)
     for i, (_, t) in enumerate(ranked, 1):
         out[t]["sos_rank"] = i
-    return {"snapshot": snap, "non_d1_rank": non_d1_rank, "home_venues": {t: sorted(v) for t, v in hv.items()}, "teams": out, "net": net, "ledger": rows}
+    return {"snapshot": snap, "non_d1_rank": non_d1_rank, "home_venues": {t: sorted(v) for t, v in hv.items()}, "home_loc": home_locations(rows, norm, net, hv), "teams": out, "net": net, "ledger": rows}

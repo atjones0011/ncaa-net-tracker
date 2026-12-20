@@ -117,3 +117,6 @@ button.link{width:100%;font:inherit;text-align:left;cursor:pointer}
 .qc{position:relative;height:150px;margin-top:.25rem}
 .key{display:inline-flex;align-items:center;gap:.35rem;margin-right:.9rem;font-size:.85rem;color:var(--muted)}
 .key i{width:18px;height:3px;border-radius:2px;display:inline-block}
+
+.why{display:inline-block;background:#eef2fb;color:#3b4a73;border-radius:999px;padding:.05rem .55rem;font-size:.74rem;margin:.1rem .25rem .1rem 0;white-space:nowrap}
+.why:first-child{background:#e3edff;color:#0b3fb3;font-weight:600}

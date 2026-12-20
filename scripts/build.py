@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from derive_games import derive
+import share_pages
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -28,6 +29,7 @@ def build_games(sport):
     teams = {}
     for t, v in D["teams"].items():
         teams[t] = {k: v.get(k) for k in ("sos", "sos_nc", "sos_rem", "sos_rank", "conf_wl", "quads", "quad_loc")}
+        teams[t]["home"] = D["home_loc"].get(t)   # [venue, city, state] of the main home arena
         teams[t]["best_win"], teams[t]["worst_loss"] = pack(v["best_win"]), pack(v["worst_loss"])
         teams[t]["games"] = [pack(x) for x in v["games"]]
     out = {"snapshot": D["snapshot"], "non_d1_rank": D["non_d1_rank"], "teams": teams}
@@ -47,6 +49,24 @@ def build_colors():
         dest = ROOT / "docs" / "data" / "colors.json"
         dest.write_text(json.dumps(colors, separators=(",", ":"), sort_keys=True))
         print(f"colors: {len(colors)} schools")
+
+
+def build_rivalries(all_names):
+    """docs/data/rivalries.json {team: [rival, ...]} (symmetric) from the hand-curated data/rivalries.csv."""
+    f = ROOT / "data" / "rivalries.csv"
+    if not f.exists():
+        return
+    riv, unknown = {}, set()
+    with f.open(newline="") as fh:
+        for r in csv.DictReader(fh):
+            a, b = r["team_a"].strip(), r["team_b"].strip()
+            for x in (a, b):
+                if x not in all_names:
+                    unknown.add(x)
+            if a in all_names and b in all_names:
+                riv.setdefault(a, []).append(b); riv.setdefault(b, []).append(a)
+    (ROOT / "docs" / "data" / "rivalries.json").write_text(json.dumps(riv, separators=(",", ":"), sort_keys=True))
+    print(f"rivalries: {sum(len(v) for v in riv.values()) // 2} pairs" + (f"; names not in NET: {sorted(unknown)}" if unknown else ""))
 
 
 def main(sports):
@@ -87,6 +107,13 @@ def main(sports):
         print(f"{sport}: {len(dates)} snapshots, {len(teams)} teams")
         build_games(sport)
     build_colors()
+    names = set()
+    for sp in sports:
+        f = ROOT / "docs" / "data" / f"{sp}.json"
+        if f.exists():
+            names |= set(json.loads(f.read_text())["teams"])
+    build_rivalries(names)
+    share_pages.build(sports)
 
 
 if __name__ == "__main__":
