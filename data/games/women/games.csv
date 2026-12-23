@@ -2583,49 +2583,49 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6666102,2026-12-21,final,Berkeley (NJ),LIU,berkeley-nj,long-island,33,94,1797897600,,,,
 6679572,2026-12-21,final,Washington St.,Holy Cross,washington-st,holy-cross,44,43,1797868800,Michael J. Hagan Arena '85,Philadelphia,PA,2026-12-21
 6679573,2026-12-21,final,Liberty,Saint Joseph's,liberty,saint-josephs,51,58,1797876000,Michael J. Hagan Arena '85,Philadelphia,PA,2026-12-21
-6645423,2026-12-22,live,Lindenwood,Kansas City,lindenwood-mo,umkc,36,34,1797969600,Swinney Center,Kansas City,MO,
-6645543,2026-12-22,pre,Coppin St.,Dayton,coppin-st,dayton,,,1797984000,University of Dayton Arena,Dayton,OH,
+6645423,2026-12-22,final,Lindenwood,Kansas City,lindenwood-mo,umkc,78,82,1797969600,Swinney Center,Kansas City,MO,
+6645543,2026-12-22,final,Coppin St.,Dayton,coppin-st,dayton,49,78,1797984000,University of Dayton Arena,Dayton,OH,
 6645572,2026-12-22,final,New Haven,St. John's (NY),new-haven,st-johns-ny,49,93,1797962400,Carnesecca Arena,Queens,NY,
 6645843,2026-12-22,final,Marshall,Northern Ky.,marshall,northern-ky,62,57,1797958800,Truist Arena,Highland Heights,KY,
-6645964,2026-12-22,pre,A&M-Corpus Christi,Pacific,am-corpus-chris,pacific,,,1797976800,Alex G. Spanos Center,Stockton,CA,
+6645964,2026-12-22,final,A&M-Corpus Christi,Pacific,am-corpus-chris,pacific,47,72,1797976800,Alex G. Spanos Center,Stockton,CA,
 6645989,2026-12-22,final,Ga. Southern,James Madison,ga-southern,james-madison,74,91,1797958800,Atlantic Union Bank Center,Harrisonburg,VA,
 6646084,2026-12-22,final,Florida A&M,Florida,florida-am,florida,48,94,1797962400,Tower Hill Arena,Gainesville,FL,
 6646131,2026-12-22,final,Western Mich.,Purdue,western-mich,purdue,77,67,1797958800,Mackey Arena,West Lafayette,IN,
 6646198,2026-12-22,final,Bellevue,South Dakota,bellevue,south-dakota,56,110,1797958800,,,,
-6646553,2026-12-22,live,Hawaii,Fresno St.,hawaii,fresno-st,2,0,1797973200,Save Mart Center,Fresno,CA,
+6646553,2026-12-22,final,Hawaii,Fresno St.,hawaii,fresno-st,54,56,1797973200,Save Mart Center,Fresno,CA,
 6646646,2026-12-22,final,Furman,Wake Forest,furman,wake-forest,57,75,1797962400,LJVM Coliseum,Winston-Salem,NC,
 6646680,2026-12-22,final,Alabama A&M,Marquette,alabama-am,marquette,47,58,1797958800,Al McGuire Center,Milwaukee,WI,
 6646814,2026-12-22,final,Bradley,Belmont,bradley,belmont,58,55,1797966000,Curb Event Center,Nashville,TN,
 6646963,2026-12-22,final,Prairie View,Texas A&M,prairie-view,texas-am,54,93,1797962400,Reed Arena,College Station,TX,
 6646988,2026-12-22,final,St. Francis (IL),SIUE,st-francis-il,siu-edwardsville,44,90,1797966000,,,,
-6647236,2026-12-22,pre,Butler,Creighton,butler,creighton,,,1797980400,,,,2026-12-20
-6647274,2026-12-22,pre,Southern Ind.,Arkansas St.,southern-ind,arkansas-st,,,1797980400,First National Bank Arena,Jonesboro,AR,
-6647594,2026-12-22,live,Saint Mary's (CA),Boise St.,st-marys-ca,boise-st,0,6,1797973200,ExtraMile Arena,Boise,ID,
+6647236,2026-12-22,final,Butler,Creighton,butler,creighton,78,71,1797980400,,,,2026-12-20
+6647274,2026-12-22,final,Southern Ind.,Arkansas St.,southern-ind,arkansas-st,70,58,1797980400,First National Bank Arena,Jonesboro,AR,
+6647594,2026-12-22,final,Saint Mary's (CA),Boise St.,st-marys-ca,boise-st,71,87,1797973200,ExtraMile Arena,Boise,ID,
 6648104,2026-12-22,final,Austin Peay,Missouri St.,austin-peay,missouri-st,52,79,1797966000,Great Southern Bank Arena,Springfield,MO,
 6648116,2026-12-22,final,Old Dominion,Illinois,old-dominion,illinois,43,110,1797958800,State Farm Center,Champaign,IL,
 6648155,2026-12-22,final,Gardner-Webb,UNCW,gardner-webb,unc-wilmington,36,59,1797962400,Trask Coliseum,Wilmington,NC,
-6648396,2026-12-22,live,Wyoming,Denver,wyoming,denver,29,48,1797969600,Hamilton Gymnasium,Denver,CO,
-6648423,2026-12-22,pre,Southern Ill.,UNI,southern-ill,uni,,,1797984000,McLeod Center,Cedar Falls,IA,
+6648396,2026-12-22,final,Wyoming,Denver,wyoming,denver,58,90,1797969600,Hamilton Gymnasium,Denver,CO,
+6648423,2026-12-22,final,Southern Ill.,UNI,southern-ill,uni,64,71,1797984000,McLeod Center,Cedar Falls,IA,
 6648720,2026-12-22,final,Valparaiso,UIC,valparaiso,ill-chicago,58,68,1797962400,Credit Union 1 Arena,Chicago,IL,
 6648761,2026-12-22,final,Stony Brook,Virginia,stony-brook,virginia,66,75,1797962400,John Paul Jones Arena,Charlottesville,VA,
 6648815,2026-12-22,final,Oakland,Toledo,oakland,toledo,49,73,1797962400,John F. Savage Arena,Toledo,OH,
-6648927,2026-12-22,pre,LMU (CA),Nevada,loyola-marymount,nevada,,,1797976800,Lawlor Events Center,Reno,NV,
-6649295,2026-12-22,live,Southern Utah,California,southern-utah,california,32,49,1797969600,Haas Pavilion,Berkeley,CA,
+6648927,2026-12-22,final,LMU (CA),Nevada,loyola-marymount,nevada,71,76,1797976800,Lawlor Events Center,Reno,NV,
+6649295,2026-12-22,final,Southern Utah,California,southern-utah,california,61,90,1797969600,Haas Pavilion,Berkeley,CA,
 6650636,2026-12-22,final,UT Martin,UAB,ut-martin,uab,60,75,1797958800,Bartow Arena,Birmingham,AL,
-6650930,2026-12-22,live,North Texas,Northern Colo.,north-texas,northern-colo,25,36,1797969600,Bank of Colorado Arena,Greeley,CO,
+6650930,2026-12-22,final,North Texas,Northern Colo.,north-texas,northern-colo,51,63,1797969600,Bank of Colorado Arena,Greeley,CO,
 6650956,2026-12-22,final,Davidson,Ohio,davidson,ohio,73,76,1797962400,Convocation Center,Athens,OH,
 6651294,2026-12-22,final,Boston College,Miami (FL),boston-college,miami-fl,47,86,1797958800,Watsco Center,Coral Gables,FL,
-6652003,2026-12-22,pre,Green Bay,St. Thomas (MN),green-bay,st-thomas-mn,,,1797984000,Lee & Penny Anderson Arena,St. Paul,MN,
+6652003,2026-12-22,final,Green Bay,St. Thomas (MN),green-bay,st-thomas-mn,84,47,1797984000,Lee & Penny Anderson Arena,St. Paul,MN,
 6660825,2026-12-22,final,Queens (NC),N.C. Central,queens-nc,nc-central,69,59,1797962400,McDougald-McLendon Arena,Durham,NC,
 6661300,2026-12-22,final,Campbell,Richmond,campbell,richmond,64,72,1797955200,Robins Center,Richmond,VA,
 6663362,2026-12-22,final,UMass Lowell,Northeastern,umass-lowell,northeastern,62,71,1797955200,,,,2026-12-20
 6679891,2026-12-22,final,CarolinaU,App State,piedmont-intl,appalachian-st,50,94,1797962400,,,,
-6646295,2026-12-23,pre,Norfolk St.,High Point,norfolk-st,high-point,,,1798045200,,,,2026-12-20
+6646295,2026-12-23,live,Norfolk St.,High Point,norfolk-st,high-point,33,28,1798045200,,,,2026-12-23
 6646518,2026-12-23,pre,UIW,SMU,uiw,smu,,,1798048800,Moody Coliseum,Dallas,TX,
 6647167,2026-12-23,pre,UConn,Villanova,uconn,villanova,,,1798048800,Finneran Pavilion,Villanova,PA,
-6648289,2026-12-23,pre,Xavier,Seton Hall,xavier,seton-hall,,,1798045200,Walsh Gymnasium,South Orange,NJ,
+6648289,2026-12-23,live,Xavier,Seton Hall,xavier,seton-hall,38,30,1798045200,Walsh Gymnasium,South Orange,NJ,
 6651108,2026-12-23,pre,Colorado St.,Loyola Chicago,colorado-st,loyola-chicago,,,1798048800,Joseph J. Gentile Arena,Chicago,IL,
-6651854,2026-12-23,pre,Providence,Georgetown,providence,georgetown,,,1798045200,McDonough Arena,Washington,DC,
+6651854,2026-12-23,live,Providence,Georgetown,providence,georgetown,27,38,1798045200,McDonough Arena,Washington,DC,
 6645934,2026-12-27,pre,Alcorn,LSU,alcorn,lsu,,,1798401600,Maravich Assembly Center,Baton Rouge,LA,
 6646731,2026-12-27,pre,Mississippi Val.,Ole Miss,mississippi-val,ole-miss,,,1798401600,The Sandy and John Black Pavilion at Ole Miss,Oxford,MS,
 6645512,2026-12-28,pre,Stonehill,New Hampshire,stonehill,new-hampshire,,,1798491600,Lundholm Gymnasium,Durham,NH,
@@ -2645,7 +2645,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647752,2026-12-28,pre,Cal Poly,Stanford,cal-poly,stanford,,,1798495200,Maples Pavilion,Stanford,CA,
 6647816,2026-12-28,pre,Cheyney,Monmouth,cheyney,monmouth,,,1798495200,,,,
 6647882,2026-12-28,pre,Fresno St.,Bowling Green,fresno-st,bowling-green,,,1798480800,Stroh Center,Bowling Green,OH,
-6648013,2026-12-28,pre,NJIT,Drexel,njit,drexel,,,1798486200,,,,2026-12-20
+6648013,2026-12-28,pre,NJIT,Drexel,njit,drexel,,,1798486200,,,,2026-12-23
 6648568,2026-12-28,pre,ULM,Arkansas,la-monroe,arkansas,,,1798504200,Bud Walton Arena,Fayetteville,AR,
 6648992,2026-12-28,pre,AUM,West Ga.,aub-montgomery,west-ga,,,1798477200,,,,
 6649186,2026-12-28,pre,Jackson St.,Mississippi St.,jackson-st,mississippi-st,,,1798491600,Humphrey Coliseum,Starkville,MS,
@@ -2664,7 +2664,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6645732,2026-12-29,pre,Cornell,Buffalo,cornell,buffalo,,,1798585200,Broadview Arena,Buffalo,NY,
 6645807,2026-12-29,pre,Ind. Wesleyan,Central Mich.,ind-wesleyan,central-mich,,,1798567200,,,,
 6645881,2026-12-29,pre,Tennessee Tech,ETSU,tennessee-tech,east-tenn-st,,,1798588800,Freedom Hall,Johnson City,TN,
-6646228,2026-12-29,pre,Fairfield,Siena,fairfield,siena,,,1798585200,,,,2026-12-20
+6646228,2026-12-29,pre,Fairfield,Siena,fairfield,siena,,,1798585200,,,,2026-12-23
 6646334,2026-12-29,pre,Manhattan,Saint Peter's,manhattan,st-peters,,,1798585200,Yanitelli Center,Jersey City,NJ,
 6646589,2026-12-29,pre,Samford,Chattanooga,samford,chattanooga,,,1798585200,McKenzie Arena,Chattanooga,TN,
 6646657,2026-12-29,pre,Purdue,Penn St.,purdue,penn-st,,,1798585200,Rec Hall,State College,PA,
@@ -2683,16 +2683,16 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648526,2026-12-29,pre,UNT Dallas,Sam Houston,north-texas-dallas,sam-houston-st,,,1798574400,,,,
 6648531,2026-12-29,pre,Davenport,Eastern Mich.,davenport,eastern-mich,,,1798588800,,,,
 6648544,2026-12-29,pre,Rider,Quinnipiac,rider,quinnipiac,,,1798587000,M&T Bank Arena,Hamden,CT,
-6648569,2026-12-29,pre,Indiana St.,Valparaiso,indiana-st,valparaiso,,,1798574400,,,,2026-12-20
+6648569,2026-12-29,pre,Indiana St.,Valparaiso,indiana-st,valparaiso,,,1798574400,,,,2026-12-23
 6648618,2026-12-29,pre,Arkansas Tech,Western Ky.,arkansas-tech,western-ky,,,1798590600,,,,
 6648665,2026-12-29,pre,Southern California,Wisconsin,southern-california,wisconsin,,,1798574400,Kohl Center,Madison,WI,
 6648724,2026-12-29,pre,Evansville,UIC,evansville,ill-chicago,,,1798592400,Credit Union 1 Arena,Chicago,IL,
 6649120,2026-12-29,pre,Tarleton St.,North Florida,tarleton-st,north-florida,,,1798570800,UNF Arena,Jacksonville,FL,
-6649407,2026-12-29,pre,Merrimack,Iona,merrimack,iona,,,1798585200,,,,2026-12-20
-6649615,2026-12-29,pre,Mercer,Western Caro.,mercer,western-caro,,,1798585200,,,,2026-12-20
+6649407,2026-12-29,pre,Merrimack,Iona,merrimack,iona,,,1798585200,,,,2026-12-23
+6649615,2026-12-29,pre,Mercer,Western Caro.,mercer,western-caro,,,1798585200,,,,2026-12-23
 6650052,2026-12-29,pre,Saginaw Valley,Toledo,saginaw-valley,toledo,,,1798588800,,,,
-6650524,2026-12-29,pre,Howard,Chicago St.,howard,chicago-st,,,1798574400,,,,2026-12-20
-6650570,2026-12-29,pre,Oregon St.,Columbia,oregon-st,columbia,,,1798588800,,,,2026-12-20
+6650524,2026-12-29,pre,Howard,Chicago St.,howard,chicago-st,,,1798574400,,,,2026-12-23
+6650570,2026-12-29,pre,Oregon St.,Columbia,oregon-st,columbia,,,1798588800,,,,2026-12-23
 6650958,2026-12-29,pre,Ohio Wesleyan,Ohio,ohio-wesleyan,ohio,,,1798563600,,,,
 6650990,2026-12-29,pre,Murray St.,Southern Ill.,murray-st,southern-ill,,,1798588800,Banterra Center,Carbondale,IL,
 6651253,2026-12-29,pre,Lander,N.C. A&T,lander,nc-at,,,1798570800,,,,
@@ -2741,9 +2741,9 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650423,2026-12-30,pre,Dordt,North Dakota St.,dordt,north-dakota-st,,,1798671600,,,,
 6650552,2026-12-30,pre,Northwestern,UCLA,northwestern,ucla,,,1798682400,Pauley Pavilion,Los Angeles,CA,
 6650828,2026-12-30,pre,Georgetown,Villanova,georgetown,villanova,,,1798675200,Finneran Pavilion,Villanova,PA,
-6650858,2026-12-30,pre,Gardner-Webb,Radford,gardner-webb,radford,,,1798675200,,,,2026-12-20
+6650858,2026-12-30,pre,Gardner-Webb,Radford,gardner-webb,radford,,,1798675200,,,,2026-12-23
 6651100,2026-12-30,pre,Morehead St.,UT Martin,morehead-st,ut-martin,,,1798673400,Kathleen and Tom Elam Center,Martin,TN,
-6651110,2026-12-30,pre,Loyola Chicago,Davidson,loyola-chicago,davidson,,,1798675200,,,,2026-12-20
+6651110,2026-12-30,pre,Loyola Chicago,Davidson,loyola-chicago,davidson,,,1798675200,,,,2026-12-23
 6651365,2026-12-30,pre,Grand Canyon,San Jose St.,grand-canyon,san-jose-st,,,1798686000,Provident Credit Union Event Center,San Jose,CA,
 6651389,2026-12-30,pre,UTSA,Fla. Atlantic,utsa,fla-atlantic,,,1798675200,Abessinio Court at Eleanor R. Baldwin Arena,Boca Raton,FL,
 6651555,2026-12-30,pre,South Dakota Mines,Colorado St.,south-dakota-mines,colorado-st,,,1798660800,,,,
@@ -2754,13 +2754,13 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6652039,2026-12-30,pre,St. Mary (KS),Kansas City,st-mary-ks,umkc,,,1798673400,,,,
 6656386,2026-12-30,pre,South Dakota St.,Gonzaga,south-dakota-st,gonzaga,,,1798610400,McCarthey Athletic Center,Spokane,WA,
 6660811,2026-12-30,pre,Marywood,Le Moyne,marywood,le-moyne,,,1798671600,,,,
-6660969,2026-12-30,pre,St. Bonaventure,VCU,st-bonaventure,vcu,,,1798671600,,,,2026-12-20
+6660969,2026-12-30,pre,St. Bonaventure,VCU,st-bonaventure,vcu,,,1798671600,,,,2026-12-23
 6660991,2026-12-30,pre,Loyola Maryland,Boston U.,loyola-maryland,boston-u,,,1798671600,Case Gym,Boston,MA,
 6661618,2026-12-30,pre,UC Davis,UNLV,uc-davis,unlv,,,1798684200,The Pavilion,Las Vegas,NV,
 6661942,2026-12-30,pre,Mt. Marty,Omaha,mt-marty,neb-omaha,,,1798677000,,,,
 6662572,2026-12-30,pre,Fort Lauderdale,Florida A&M,fort-lauderdale,florida-am,,,1798664400,,,,
 6665164,2026-12-30,pre,Dayton,George Mason,dayton,george-mason,,,1798650000,EagleBank Arena,Fairfax,VA,
-6665601,2026-12-30,pre,Fordham,Rhode Island,fordham,rhode-island,,,1798671600,,,,2026-12-20
+6665601,2026-12-30,pre,Fordham,Rhode Island,fordham,rhode-island,,,1798671600,,,,2026-12-23
 6645452,2026-12-31,pre,California Baptist,UC Santa Barbara,california-baptist,uc-santa-barbara,,,1798768800,The Thunderdome,Isla Vista,CA,
 6645621,2026-12-31,pre,Purdue Fort Wayne,Milwaukee,ipfw,milwaukee,,,1798740000,Klotsche Center,Milwaukee,WI,
 6645653,2026-12-31,pre,Ga. Southern,Louisiana,ga-southern,la-lafayette,,,1798747200,Cajundome,Lafayette,LA,
@@ -2806,25 +2806,25 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648881,2026-12-31,pre,Idaho,Utah Tech,idaho,utah-tech,,,1798750800,Burns Arena,St. George,UT,
 6648998,2026-12-31,pre,Lipscomb,West Ga.,lipscomb,west-ga,,,1798743600,The Coliseum,Carrollton,GA,
 6649122,2026-12-31,pre,Abilene Christian,North Florida,abilene-christian,north-florida,,,1798743600,UNF Arena,Jacksonville,FL,
-6649249,2026-12-31,pre,Cleveland St.,Green Bay,cleveland-st,green-bay,,,1798743600,,,,2026-12-20
+6649249,2026-12-31,pre,Cleveland St.,Green Bay,cleveland-st,green-bay,,,1798743600,,,,2026-12-23
 6649297,2026-12-31,pre,California,Notre Dame,california,notre-dame,,,1798754400,Purcell Pavilion at the Joyce Center,Notre Dame,IN,
 6649451,2026-12-31,pre,Coastal Carolina,Louisiana Tech,coastal-caro,louisiana-tech,,,1798763400,Thomas Assembly Center,Ruston,LA,
-6649635,2026-12-31,pre,Southern Ill.,Evansville,southern-ill,evansville,,,1798740000,,,,2026-12-20
+6649635,2026-12-31,pre,Southern Ill.,Evansville,southern-ill,evansville,,,1798740000,,,,2026-12-23
 6649923,2026-12-31,pre,Bryant,New Hampshire,bryant,new-hampshire,,,1798750800,Lundholm Gymnasium,Durham,NH,
 6650153,2026-12-31,pre,Virginia Tech,Pittsburgh,virginia-tech,pittsburgh,,,1798743600,Petersen Events Center,Pittsburgh,PA,
 6650243,2026-12-31,pre,Sacramento St.,CSUN,sacramento-st,cal-st-northridge,,,1798750800,Premier America Credit Union Arena,Northridge,CA,
 6650470,2026-12-31,pre,LSU New Orleans,East Texas A&M,new-orleans,tex-am-commerce,,,1798736400,Field House,Commerce,TX,
 6650670,2026-12-31,pre,Duke,Virginia,duke,virginia,,,1798765200,John Paul Jones Arena,Charlottesville,VA,
 6650704,2026-12-31,pre,UMBC,Binghamton,umbc,binghamton,,,1798740000,Events Center,Vestal,NY,
-6650754,2026-12-31,pre,Memphis,Tulsa,memphis,tulsa,,,1798747200,,,,2026-12-20
+6650754,2026-12-31,pre,Memphis,Tulsa,memphis,tulsa,,,1798747200,,,,2026-12-23
 6650782,2026-12-31,pre,Seattle U,LMU (CA),seattle,loyola-marymount,,,1798754400,Albert Gersten Pavilion,Los Angeles,CA,
 6651176,2026-12-31,pre,Bellarmine,North Ala.,bellarmine,north-ala,,,1798743600,CB&S Bank Arena at Flowers Hall,Florence,AL,
 6651208,2026-12-31,pre,Robert Morris,Detroit Mercy,robert-morris,detroit,,,1798740000,Calihan Hall,Detroit,MI,
-6651297,2026-12-31,pre,Louisville,Boston College,louisville,boston-college,,,1798736400,,,,2026-12-20
+6651297,2026-12-31,pre,Louisville,Boston College,louisville,boston-college,,,1798736400,,,,2026-12-23
 6651417,2026-12-31,pre,Wright St.,IU Indy,wright-st,iu-indy,,,1798740000,The Jungle,Indianapolis,IN,
 6651499,2026-12-31,pre,Eastern Wash.,Southern Utah,eastern-wash,southern-utah,,,1798767000,America First Event Center,Cedar City,UT,
 6651525,2026-12-31,pre,Houston Christian,A&M-Corpus Christi,houston-christian,am-corpus-chris,,,1798743600,Hilliard Center,Corpus Christi,TX,
-6651527,2026-12-31,pre,Marquette,Providence,marquette,providence,,,1798740000,,,,2026-12-20
+6651527,2026-12-31,pre,Marquette,Providence,marquette,providence,,,1798740000,,,,2026-12-23
 6651643,2026-12-31,pre,Arkansas,Vanderbilt,arkansas,vanderbilt,,,1798768800,Memorial Gymnasium,Nashville,TN,
 6652115,2026-12-31,pre,UC Riverside,Cal Poly,uc-riverside,cal-poly,,,1798761600,Mott Athletics Center,San Luis Obispo,CA,
 6660829,2026-12-31,pre,Queens (NC),Austin Peay,queens-nc,austin-peay,,,1798743600,F&M Bank Arena,Clarksville,TN,
@@ -2833,7 +2833,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6662942,2026-12-31,pre,Illinois St.,Murray St.,illinois-st,murray-st,,,1798761600,CFSB Center,Murray,KY,
 6662949,2026-12-31,pre,UAlbany,UMass Lowell,albany-ny,umass-lowell,,,1798743600,Kennedy Family Athletic Complex,Lowell,MA,
 6646029,2027-01-01,pre,Oregon St.,Princeton,oregon-st,princeton,,,1798826400,Jadwin Gymnasium,Princeton,NJ,
-6646229,2027-01-01,pre,Siena,Iona,siena,iona,,,1798826400,,,,2026-12-20
+6646229,2027-01-01,pre,Siena,Iona,siena,iona,,,1798826400,,,,2026-12-23
 6646335,2027-01-01,pre,Quinnipiac,Saint Peter's,quinnipiac,st-peters,,,1798844400,Yanitelli Center,Jersey City,NJ,
 6646658,2027-01-01,pre,Michigan,Purdue,michigan,purdue,,,1798822800,Mackey Arena,West Lafayette,IN,
 6646817,2027-01-01,pre,UIC,Belmont,ill-chicago,belmont,,,1798830000,Curb Event Center,Nashville,TN,
@@ -2843,13 +2843,13 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647530,2027-01-01,pre,Marist,Canisius,marist,canisius,,,1798826400,Koessler Athletic Center,Buffalo,NY,
 6647596,2027-01-01,pre,Valparaiso,Bradley,valparaiso,bradley,,,1798848000,Renaissance Coliseum,Peoria,IL,
 6647817,2027-01-01,pre,Monmouth,UNCW,monmouth,unc-wilmington,,,1798844400,Trask Coliseum,Wilmington,NC,
-6648053,2027-01-01,pre,Elon,Drexel,elon,drexel,,,1798826400,,,,2026-12-20
+6648053,2027-01-01,pre,Elon,Drexel,elon,drexel,,,1798826400,,,,2026-12-23
 6648372,2027-01-01,pre,Manhattan,Merrimack,manhattan,merrimack,,,1798826400,Lawler Arena,North Andover,MA,
 6648545,2027-01-01,pre,Rider,Fairfield,rider,fairfield,,,1798830000,Leo D. Mahoney Arena,Fairfield,CT,
 6648762,2027-01-01,pre,Towson,Stony Brook,towson,stony-brook,,,1798830000,Stony Brook Arena,Stony Brook,NY,
 6649601,2027-01-01,pre,Sacred Heart,Niagara,sacred-heart,niagara,,,1798826400,Gallagher Center,Niagara University,NY,
-6651257,2027-01-01,pre,Hampton,N.C. A&T,hampton,nc-at,,,1798830000,,,,2026-12-20
-6660730,2027-01-01,pre,Hofstra,Northeastern,hofstra,northeastern,,,1798826400,,,,2026-12-20
+6651257,2027-01-01,pre,Hampton,N.C. A&T,hampton,nc-at,,,1798830000,,,,2026-12-23
+6660730,2027-01-01,pre,Hofstra,Northeastern,hofstra,northeastern,,,1798826400,,,,2026-12-23
 6645425,2027-01-02,pre,UT Martin,Lindenwood,ut-martin,lindenwood-mo,,,1798916400,Robert F. Hyland Arena,Saint Charles,MO,
 6645453,2027-01-02,pre,California Baptist,Cal Poly,california-baptist,cal-poly,,,1798923600,Mott Athletics Center,San Luis Obispo,CA,
 6645513,2027-01-02,pre,Stonehill,Wagner,stonehill,wagner,,,1798916400,Spiro Sports Center,Staten Island,NY,
@@ -2867,9 +2867,9 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6645911,2027-01-02,pre,Miami (OH),Buffalo,miami-oh,buffalo,,,1798916400,Broadview Arena,Buffalo,NY,
 6646057,2027-01-02,pre,Lamar University,McNeese,lamar,mcneese,,,1798916400,Townsley Law Arena,Lake Charles,LA,
 6646099,2027-01-02,pre,Idaho St.,Northern Ariz.,idaho-st,northern-ariz,,,1798923600,Findlay Toyota Court,Flagstaff,AZ,
-6646264,2027-01-02,pre,Eastern Mich.,Western Mich.,eastern-mich,western-mich,,,1798909200,,,,2026-12-20
+6646264,2027-01-02,pre,Eastern Mich.,Western Mich.,eastern-mich,western-mich,,,1798909200,,,,2026-12-23
 6646452,2027-01-02,pre,Wofford,Furman,wofford,furman,,,1798912800,Timmons Arena,Greenville,SC,
-6646590,2027-01-02,pre,Chattanooga,Mercer,chattanooga,mercer,,,1798916400,,,,2026-12-20
+6646590,2027-01-02,pre,Chattanooga,Mercer,chattanooga,mercer,,,1798916400,,,,2026-12-23
 6646678,2027-01-02,pre,Texas Tech,TCU,texas-tech,tcu,,,1798934400,Ed and Rae Schollmaier Arena,Fort Worth,TX,
 6646682,2027-01-02,pre,Ark.-Pine Bluff,Alabama A&M,ark-pine-bluff,alabama-am,,,1798920000,AAMU Event Center,Huntsville,AL,
 6646755,2027-01-02,pre,Utah Valley,CSUN,utah-valley,cal-st-northridge,,,1798927200,Premier America Credit Union Arena,Northridge,CA,
@@ -2900,7 +2900,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648215,2027-01-02,pre,Portland,Santa Clara,portland,santa-clara,,,1798923600,Leavey Center,Santa Clara,CA,
 6648314,2027-01-02,pre,Wisconsin,Washington,wisconsin,washington,,,1798927200,Alaska Airlines Arena,Seattle,WA,
 6648330,2027-01-02,pre,Saint Mary's (CA),LMU (CA),st-marys-ca,loyola-marymount,,,1798927200,Albert Gersten Pavilion,Los Angeles,CA,
-6648353,2027-01-02,pre,Purdue Fort Wayne,Green Bay,ipfw,green-bay,,,1798916400,,,,2026-12-20
+6648353,2027-01-02,pre,Purdue Fort Wayne,Green Bay,ipfw,green-bay,,,1798916400,,,,2026-12-23
 6648398,2027-01-02,pre,Wyoming,Nevada,wyoming,nevada,,,1798923600,Lawlor Events Center,Reno,NV,
 6648438,2027-01-02,pre,Villanova,St. John's (NY),villanova,st-johns-ny,,,1798916400,Carnesecca Arena,Queens,NY,
 6648496,2027-01-02,pre,UIW,Houston Christian,uiw,houston-christian,,,1798916400,Sharp Gymnasium,Houston,TX,
@@ -2915,7 +2915,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648883,2027-01-02,pre,Eastern Wash.,Utah Tech,eastern-wash,utah-tech,,,1798920000,Burns Arena,St. George,UT,
 6648996,2027-01-02,pre,UTEP,UNLV,utep,unlv,,,1798927200,The Pavilion,Las Vegas,NV,
 6649002,2027-01-02,pre,Bellarmine,West Ga.,bellarmine,west-ga,,,1798916400,The Coliseum,Carrollton,GA,
-6649024,2027-01-02,pre,High Point,Charleston So.,high-point,charleston-so,,,1798916400,,,,2026-12-20
+6649024,2027-01-02,pre,High Point,Charleston So.,high-point,charleston-so,,,1798916400,,,,2026-12-23
 6649124,2027-01-02,pre,UT Arlington,North Florida,texas-arlington,north-florida,,,1798916400,UNF Arena,Jacksonville,FL,
 6649188,2027-01-02,pre,Jackson St.,Alcorn,jackson-st,alcorn,,,1798916400,Davey L. Whitney Health & Physical Education Complex,Lorman,MS,
 6649333,2027-01-02,pre,Bryant,Maine,bryant,maine,,,1798912800,Memorial Gymnasium,Orono,ME,
@@ -2935,7 +2935,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650638,2027-01-02,pre,UAB,Wichita St.,uab,wichita-st,,,1798920000,Charles Koch Arena,Wichita,KS,
 6650726,2027-01-02,pre,App State,South Alabama,appalachian-st,south-ala,,,1798916400,Mitchell Center,Mobile,AL,
 6650784,2027-01-02,pre,Seattle U,Pepperdine,seattle,pepperdine,,,1798927200,The Mountain at Mullin Park,Malibu,CA,
-6650860,2027-01-02,pre,Radford,Presbyterian,radford,presbyterian,,,1798916400,,,,2026-12-20
+6650860,2027-01-02,pre,Radford,Presbyterian,radford,presbyterian,,,1798916400,,,,2026-12-23
 6650900,2027-01-02,pre,Jacksonville St.,Middle Tenn.,jacksonville-st,middle-tenn,,,1798936200,Murphy Center,Murfreesboro,TN,
 6651010,2027-01-02,pre,Lipscomb,North Ala.,lipscomb,north-ala,,,1798920000,CB&S Bank Arena at Flowers Hall,Florence,AL,
 6651112,2027-01-02,pre,Saint Louis,Loyola Chicago,saint-louis,loyola-chicago,,,1798916400,Joseph J. Gentile Arena,Chicago,IL,
@@ -2958,7 +2958,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6662573,2027-01-02,pre,Bethune-Cookman,Florida A&M,bethune-cookman,florida-am,,,1798916400,Al Lawson Center,Tallahassee,FL,
 6663778,2027-01-02,pre,UMES,Morgan St.,umes,morgan-st,,,1798916400,Hill Field House,Baltimore,MD,
 6665158,2027-01-02,pre,Rhode Island,George Mason,rhode-island,george-mason,,,1798920000,EagleBank Arena,Fairfax,VA,
-6665463,2027-01-02,pre,Grambling,Prairie View,grambling,prairie-view,,,1798927200,,,,2026-12-20
+6665463,2027-01-02,pre,Grambling,Prairie View,grambling,prairie-view,,,1798927200,,,,2026-12-23
 6665564,2027-01-02,pre,South Carolina St.,Howard,south-carolina-st,howard,,,1798916400,Burr Gymnasium,Washington,DC,
 6666218,2027-01-02,pre,Western Caro.,ETSU,western-caro,east-tenn-st,,,1798923600,Freedom Hall,Johnson City,TN,
 6666871,2027-01-02,pre,Howard Payne,Texas St.,howard-payne,texas-st,,,1798938000,,,,
@@ -2977,8 +2977,8 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646520,2027-01-03,pre,Stanford,SMU,stanford,smu,,,1799006400,Moody Coliseum,Dallas,TX,
 6646612,2027-01-03,pre,South Carolina,Texas,south-carolina,texas,,,1799006400,Moody Center,Austin,TX,
 6646733,2027-01-03,pre,Ole Miss,Tennessee,ole-miss,tennessee,,,1799013600,Food City Center,Knoxville,TN,
-6646816,2027-01-03,pre,Belmont,Evansville,belmont,evansville,,,1799006400,,,,2026-12-20
-6646900,2027-01-03,pre,Florida St.,Boston College,florida-st,boston-college,,,1799002800,,,,2026-12-20
+6646816,2027-01-03,pre,Belmont,Evansville,belmont,evansville,,,1799006400,,,,2026-12-23
+6646900,2027-01-03,pre,Florida St.,Boston College,florida-st,boston-college,,,1799002800,,,,2026-12-23
 6646967,2027-01-03,pre,Texas A&M,Mississippi St.,texas-am,mississippi-st,,,1799006400,Humphrey Coliseum,Starkville,MS,
 6647011,2027-01-03,pre,Mount St. Mary's,Manhattan,mt-st-marys,manhattan,,,1799017200,Draddy Gymnasium,Riverdale,NY,
 6647170,2027-01-03,pre,UConn,DePaul,uconn,depaul,,,1799010000,Wintrust Arena,Chicago,IL,
@@ -2995,17 +2995,17 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648715,2027-01-03,pre,Iowa St.,Arizona,iowa-st,arizona,,,1799010000,McKale Center at ALKEME Arena,Tucson,AZ,
 6648771,2027-01-03,pre,UIC,Murray St.,ill-chicago,murray-st,,,1799006400,CFSB Center,Murray,KY,
 6649160,2027-01-03,pre,Hofstra,Stony Brook,hofstra,stony-brook,,,1798999200,Stony Brook Arena,Stony Brook,NY,
-6649204,2027-01-03,pre,UNI,Valparaiso,uni,valparaiso,,,1799006400,,,,2026-12-20
+6649204,2027-01-03,pre,UNI,Valparaiso,uni,valparaiso,,,1799006400,,,,2026-12-23
 6649299,2027-01-03,pre,California,Louisville,california,louisville,,,1799002800,KFC Yum! Center,Louisville,KY,
 6649429,2027-01-03,pre,Iona,Fairfield,iona,fairfield,,,1799002800,Leo D. Mahoney Arena,Fairfield,CT,
 6649547,2027-01-03,pre,Davidson,Dayton,davidson,dayton,,,1798993800,University of Dayton Arena,Dayton,OH,
 6649796,2027-01-03,pre,George Washington,Saint Joseph's,george-washington,saint-josephs,,,1799002800,Michael J. Hagan Arena '85,Philadelphia,PA,
 6650157,2027-01-03,pre,Syracuse,Virginia Tech,syracuse,virginia-tech,,,1799010000,Cassell Coliseum,Blacksburg,VA,
 6650498,2027-01-03,pre,West Virginia,Oklahoma St.,west-virginia,oklahoma-st,,,1799024400,Gallagher-Iba Arena,Stillwater,OK,
-6650756,2027-01-03,pre,East Carolina,Tulsa,east-carolina,tulsa,,,1799011800,,,,2026-12-20
+6650756,2027-01-03,pre,East Carolina,Tulsa,east-carolina,tulsa,,,1799011800,,,,2026-12-23
 6650874,2027-01-03,pre,Columbia,Cornell,columbia,cornell,,,1798999200,Newman Arena,Ithaca,NY,
 6650992,2027-01-03,pre,Illinois St.,Southern Ill.,illinois-st,southern-ill,,,1799006400,Banterra Center,Carbondale,IL,
-6651162,2027-01-03,pre,Drexel,Northeastern,drexel,northeastern,,,1798999200,,,,2026-12-20
+6651162,2027-01-03,pre,Drexel,Northeastern,drexel,northeastern,,,1798999200,,,,2026-12-23
 6651391,2027-01-03,pre,Fla. Atlantic,North Texas,fla-atlantic,north-texas,,,1799006400,Super Pit,Denton,TX,
 6651469,2027-01-03,pre,Notre Dame,Miami (FL),notre-dame,miami-fl,,,1799017200,Watsco Center,Coral Gables,FL,
 6652163,2027-01-03,pre,Merrimack,Quinnipiac,merrimack,quinnipiac,,,1799002800,M&T Bank Arena,Hamden,CT,
@@ -3022,7 +3022,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647967,2027-01-04,pre,Ark.-Pine Bluff,Alabama St.,ark-pine-bluff,alabama-st,,,1799103600,Dunn-Oliver Acadome,Montgomery,AL,
 6648105,2027-01-04,pre,New Mexico St.,Missouri St.,new-mexico-st,missouri-st,,,1799109000,Great Southern Bank Arena,Springfield,MO,
 6648619,2027-01-04,pre,Jacksonville St.,Western Ky.,jacksonville-st,western-ky,,,1799109000,E.A. Diddle Arena,Bowling Green,KY,
-6649375,2027-01-04,pre,Southern U.,Prairie View,southern-u,prairie-view,,,1799042400,,,,2026-12-20
+6649375,2027-01-04,pre,Southern U.,Prairie View,southern-u,prairie-view,,,1799042400,,,,2026-12-23
 6665549,2027-01-04,pre,Grambling,Texas Southern,grambling,texas-southern,,,1799105400,Health & Physical Education Arena,Houston,TX,
 6665608,2027-01-04,pre,SUNY New Paltz,Cornell,suny-new-paltz,cornell,,,1799092800,,,,
 6645882,2027-01-05,pre,Tennessee Tech,Wofford,tennessee-tech,wofford,,,1799125200,Jerry Richardson Indoor Stadium,Spartanburg,SC,
@@ -3045,7 +3045,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6645809,2027-01-06,pre,Bowling Green,Central Mich.,bowling-green,central-mich,,,1799278200,McGuirk Arena,Mount Pleasant,MI,
 6645912,2027-01-06,pre,Buffalo,Massachusetts,buffalo,massachusetts,,,1799276400,Mullins Center,Amherst,MA,
 6645991,2027-01-06,pre,South Alabama,Ga. Southern,south-ala,ga-southern,,,1799276400,Jack and Ruth Ann Hill Convocation Center,Statesboro,GA,
-6646265,2027-01-06,pre,Ohio,Western Mich.,ohio,western-mich,,,1799280000,,,,2026-12-20
+6646265,2027-01-06,pre,Ohio,Western Mich.,ohio,western-mich,,,1799280000,,,,2026-12-23
 6646794,2027-01-06,pre,UCF,Kansas St.,ucf,kansas-st,,,1799281800,Bramlage Coliseum,Manhattan,KS,
 6647051,2027-01-06,pre,West Virginia,Houston,west-virginia,houston,,,1799283600,Fertitta Center,Houston,TX,
 6647203,2027-01-06,pre,Providence,Butler,providence,butler,,,1799280000,Hinkle Fieldhouse,Indianapolis,IN,
@@ -3065,7 +3065,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648931,2027-01-06,pre,Air Force,Nevada,air-force,nevada,,,1799287200,Lawlor Events Center,Reno,NV,
 6649000,2027-01-06,pre,UC Davis,UTEP,uc-davis,utep,,,1799287200,GECU Arena at the Don Haskins Center,El Paso,TX,
 6649005,2027-01-06,pre,West Ga.,Central Ark.,west-ga,central-ark,,,1799281800,Farris Center,Conway,AR,
-6649026,2027-01-06,pre,USC Upstate,High Point,usc-upstate,high-point,,,1799280000,,,,2026-12-20
+6649026,2027-01-06,pre,USC Upstate,High Point,usc-upstate,high-point,,,1799280000,,,,2026-12-23
 6649695,2027-01-06,pre,Fla. Atlantic,Rice,fla-atlantic,rice,,,1799283600,Tudor Fieldhouse,Houston,TX,
 6649713,2027-01-06,pre,Duquesne,Loyola Chicago,duquesne,loyola-chicago,,,1799283600,Joseph J. Gentile Arena,Chicago,IL,
 6649798,2027-01-06,pre,St. Bonaventure,George Washington,st-bonaventure,george-washington,,,1799276400,Charles E. Smith Center,Washington,DC,
@@ -3073,11 +3073,11 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650259,2027-01-06,pre,Army West Point,Lehigh,army,lehigh,,,1799211600,Stabler Arena,Bethlehem,PA,
 6650369,2027-01-06,pre,Tulsa,South Fla.,tulsa,south-fla,,,1799211600,Yuengling Center,Tampa,FL,
 6650407,2027-01-06,pre,Lafayette,Loyola Maryland,lafayette,loyola-maryland,,,1799211600,Reitz Arena,Baltimore,MD,
-6650528,2027-01-06,pre,FDU,Chicago St.,fdu,chicago-st,,,1799280000,,,,2026-12-20
-6650862,2027-01-06,pre,Winthrop,Radford,winthrop,radford,,,1799280000,,,,2026-12-20
+6650528,2027-01-06,pre,FDU,Chicago St.,fdu,chicago-st,,,1799280000,,,,2026-12-23
+6650862,2027-01-06,pre,Winthrop,Radford,winthrop,radford,,,1799280000,,,,2026-12-23
 6651339,2027-01-06,pre,East Carolina,Wichita St.,east-carolina,wichita-st,,,1799280000,Charles Koch Arena,Wichita,KS,
 6651369,2027-01-06,pre,UNLV,San Jose St.,unlv,san-jose-st,,,1799290800,Provident Credit Union Event Center,San Jose,CA,
-6651597,2027-01-06,pre,Richmond,Davidson,richmond,davidson,,,1799251200,,,,2026-12-20
+6651597,2027-01-06,pre,Richmond,Davidson,richmond,davidson,,,1799251200,,,,2026-12-23
 6651719,2027-01-06,pre,New Mexico,Grand Canyon,new-mexico,grand-canyon,,,1799283600,Global Credit Union Arena,Phoenix,AZ,
 6651870,2027-01-06,pre,George Mason,Saint Louis,george-mason,saint-louis,,,1799283600,Chaifetz Arena,St. Louis,MO,
 6651934,2027-01-06,pre,La Salle,Saint Joseph's,la-salle,saint-josephs,,,1799280000,Michael J. Hagan Arena '85,Philadelphia,PA,
@@ -3085,7 +3085,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6660686,2027-01-06,pre,Boise St.,Texas St.,boise-st,texas-st,,,1799283600,Strahan Arena,San Marcos,TX,
 6660842,2027-01-06,pre,Utah St.,San Diego St.,utah-st,san-diego-st,,,1799287200,Steve Fisher Court at Viejas Arena,San Diego,CA,
 6662308,2027-01-06,pre,Eastern Ky.,Austin Peay,eastern-ky,austin-peay,,,1799276400,F&M Bank Arena,Clarksville,TN,
-6665602,2027-01-06,pre,Dayton,Rhode Island,dayton,rhode-island,,,1799265600,,,,2026-12-20
+6665602,2027-01-06,pre,Dayton,Rhode Island,dayton,rhode-island,,,1799265600,,,,2026-12-23
 6666111,2027-01-06,pre,VCU,Fordham,vcu,fordham,,,1799251200,Rose Hill Gym,Bronx,NY,
 6666838,2027-01-06,pre,Colgate,American,colgate,american,,,1799276400,Bender Arena,Washington,DC,
 6666902,2027-01-06,pre,Kent St.,Eastern Mich.,kent-st,eastern-mich,,,1799235000,George Gervin GameAbove Center,Ypsilanti,MI,
@@ -3109,9 +3109,9 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646374,2027-01-07,pre,Lamar University,Houston Christian,lamar,houston-christian,,,1799366400,Sharp Gymnasium,Houston,TX,
 6646397,2027-01-07,pre,NC State,California,north-carolina-st,california,,,1799308800,Haas Pavilion,Berkeley,CA,
 6646495,2027-01-07,pre,Vanderbilt,Auburn,vanderbilt,auburn,,,1799301600,Neville Arena,Auburn,AL,
-6646521,2027-01-07,pre,SMU,Boston College,smu,boston-college,,,1799362800,,,,2026-12-20
+6646521,2027-01-07,pre,SMU,Boston College,smu,boston-college,,,1799362800,,,,2026-12-23
 6646614,2027-01-07,pre,South Carolina,Mississippi St.,south-carolina,mississippi-st,,,1799366400,Humphrey Coliseum,Starkville,MS,
-6646684,2027-01-07,pre,Alabama A&M,Jackson St.,alabama-am,jackson-st,,,1799301600,,,,2026-12-20
+6646684,2027-01-07,pre,Alabama A&M,Jackson St.,alabama-am,jackson-st,,,1799301600,,,,2026-12-23
 6646734,2027-01-07,pre,Ole Miss,Arkansas,ole-miss,arkansas,,,1799368200,Bud Walton Arena,Fayetteville,AR,
 6646756,2027-01-07,pre,UC San Diego,Utah Valley,uc-san-diego,utah-valley,,,1799370000,UCCU Center,Orem,UT,
 6646818,2027-01-07,pre,Southern Ill.,Belmont,southern-ill,belmont,,,1799368200,Curb Event Center,Nashville,TN,
@@ -3130,7 +3130,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647696,2027-01-07,pre,Northwestern St.,UTRGV,northwestern-st,utrgv,,,1799368200,UTRGV Fieldhouse,Edinburg,TX,
 6647720,2027-01-07,pre,CSU Bakersfield,UC Riverside,bakersfield,uc-riverside,,,1799373600,SRC Arena,Riverside,CA,
 6647835,2027-01-07,pre,Miami (FL),Stanford,miami-fl,stanford,,,1799377200,Maples Pavilion,Stanford,CA,
-6647908,2027-01-07,pre,Idaho St.,Montana St.,idaho-st,montana-st,,,1799373600,,,,2026-12-20
+6647908,2027-01-07,pre,Idaho St.,Montana St.,idaho-st,montana-st,,,1799373600,,,,2026-12-23
 6647920,2027-01-07,pre,Arkansas St.,Georgia St.,arkansas-st,georgia-st,,,1799362800,GSU Convocation Center,Atlanta,GA,
 6647968,2027-01-07,pre,Alabama St.,Alcorn,alabama-st,alcorn,,,1799366400,Davey L. Whitney Health & Physical Education Complex,Lorman,MS,
 6648016,2027-01-07,pre,New Hampshire,NJIT,new-hampshire,njit,,,1799362800,NJIT's Wellness & Events Center,Newark,NJ,
@@ -3140,7 +3140,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648266,2027-01-07,pre,Omaha,North Dakota,neb-omaha,north-dakota,,,1799370000,Betty Engelstad Sioux Center,Grand Forks,ND,
 6648291,2027-01-07,pre,Xavier,St. John's (NY),xavier,st-johns-ny,,,1799366400,Carnesecca Arena,Queens,NY,
 6648332,2027-01-07,pre,Santa Clara,Saint Mary's (CA),santa-clara,st-marys-ca,,,1799377200,UCU Pavilion,Moraga,CA,
-6648352,2027-01-07,pre,Cleveland St.,Purdue Fort Wayne,cleveland-st,ipfw,,,1799366400,,,,2026-12-20
+6648352,2027-01-07,pre,Cleveland St.,Purdue Fort Wayne,cleveland-st,ipfw,,,1799366400,,,,2026-12-23
 6648373,2027-01-07,pre,Manhattan,Quinnipiac,manhattan,quinnipiac,,,1799364600,M&T Bank Arena,Hamden,CT,
 6648481,2027-01-07,pre,Georgia,Oklahoma,georgia,oklahoma,,,1799301600,Lloyd Noble Center,Norman,OK,
 6648571,2027-01-07,pre,ULM,App State,la-monroe,appalachian-st,,,1799298000,Holmes Convocation Center,Boone,NC,
@@ -3155,14 +3155,14 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6649206,2027-01-07,pre,Valparaiso,Murray St.,valparaiso,murray-st,,,1799301600,CFSB Center,Murray,KY,
 6649335,2027-01-07,pre,Maine,UMBC,maine,umbc,,,1799362800,Chesapeake Employers Insurance Arena,Baltimore,MD,
 6649377,2027-01-07,pre,Bethune-Cookman,Southern U.,bethune-cookman,southern-u,,,1799366400,F.G. Clark Activity Center,Baton Rouge,LA,
-6649409,2027-01-07,pre,Niagara,Iona,niagara,iona,,,1799362800,,,,2026-12-20
+6649409,2027-01-07,pre,Niagara,Iona,niagara,iona,,,1799362800,,,,2026-12-23
 6650159,2027-01-07,pre,Notre Dame,Virginia Tech,notre-dame,virginia-tech,,,1799362800,Cassell Coliseum,Blacksburg,VA,
 6650283,2027-01-07,pre,Howard,Delaware St.,howard,delaware-st,,,1799298000,Memorial Hall,Dover,DE,
 6650439,2027-01-07,pre,Pittsburgh,Syracuse,pittsburgh,syracuse,,,1799362800,JMA Wireless Dome,Syracuse,NY,
 6650472,2027-01-07,pre,Nicholls,LSU New Orleans,nicholls-st,new-orleans,,,1799368200,Kiefer Lakefront Arena,New Orleans,LA,
 6650640,2027-01-07,pre,Charlotte,UAB,charlotte,uab,,,1799301600,Bartow Arena,Birmingham,AL,
 6650786,2027-01-07,pre,Denver,Seattle U,denver,seattle,,,1799308800,Redhawk Center,Seattle,WA,
-6650830,2027-01-07,pre,Villanova,Creighton,villanova,creighton,,,1799301600,,,,2026-12-20
+6650830,2027-01-07,pre,Villanova,Creighton,villanova,creighton,,,1799301600,,,,2026-12-23
 6650932,2027-01-07,pre,Southern Utah,Northern Colo.,southern-utah,northern-colo,,,1799370000,Bank of Colorado Arena,Greeley,CO,
 6651216,2027-01-07,pre,IU Indy,Robert Morris,iu-indy,robert-morris,,,1799298000,UPMC Events Center,Carnot-Moon,PA,
 6651421,2027-01-07,pre,Green Bay,Wright St.,green-bay,wright-st,,,1799298000,Ervin J. Nutter Center,Fairborn,OH,
@@ -3181,7 +3181,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6665976,2027-01-07,pre,Merrimack,Marist,merrimack,marist,,,1799337600,McCann Arena,Poughkeepsie,NY,
 6666220,2027-01-07,pre,Western Ill.,Tennessee St.,western-ill,tennessee-st,,,1799362800,Gentry Center Complex,Nashville,TN,
 6666925,2027-01-07,pre,SFA,UIW,stephen-f-austin,uiw,,,1799366400,McDermott Center,San Antonio,TX,
-6679770,2027-01-07,pre,Temple,Memphis,temple,memphis,,,1799366400,,,,2026-12-20
+6679770,2027-01-07,pre,Temple,Memphis,temple,memphis,,,1799366400,,,,2026-12-23
 6645591,2027-01-08,pre,Middle Tenn.,Sam Houston,middle-tenn,sam-houston-st,,,1799454600,Johnson Coliseum,Huntsville,TX,
 6645691,2027-01-08,pre,FIU,Liberty,fiu,liberty,,,1799452800,Liberty Arena,Lynchburg,VA,
 6647072,2027-01-08,pre,Rutgers,Penn St.,rutgers,penn-st,,,1799449200,Bryce Jordan Center,State College,PA,
@@ -3191,11 +3191,11 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648074,2027-01-08,pre,Missouri St.,Delaware,missouri-st,delaware,,,1799452800,Bob Carpenter Center,Newark,DE,
 6648165,2027-01-08,pre,UNCW,Hofstra,unc-wilmington,hofstra,,,1799449200,David S. Mack Sports and Exhibition Complex,Hempstead,NY,
 6648620,2027-01-08,pre,Western Ky.,New Mexico St.,western-ky,new-mexico-st,,,1799456400,Pan American Center,Las Cruces,NM,
-6648686,2027-01-08,pre,Harvard,Columbia,harvard,columbia,,,1799452800,,,,2026-12-20
-6649164,2027-01-08,pre,Stony Brook,N.C. A&T,stony-brook,nc-at,,,1799384400,,,,2026-12-20
+6648686,2027-01-08,pre,Harvard,Columbia,harvard,columbia,,,1799452800,,,,2026-12-23
+6649164,2027-01-08,pre,Stony Brook,N.C. A&T,stony-brook,nc-at,,,1799384400,,,,2026-12-23
 6650554,2027-01-08,pre,UCLA,Indiana,ucla,indiana,,,1799449200,Simon Skjodt Assembly Hall,Bloomington,IN,
 6651164,2027-01-08,pre,Drexel,Campbell,drexel,campbell,,,1799449200,John W. Pope Jr. Convocation Center,Buies Creek,NC,
-6651961,2027-01-08,pre,Col. of Charleston,Hampton,col-of-charleston,hampton,,,1799384400,,,,2026-12-20
+6651961,2027-01-08,pre,Col. of Charleston,Hampton,col-of-charleston,hampton,,,1799384400,,,,2026-12-23
 6645427,2027-01-09,pre,Lindenwood,Morehead St.,lindenwood-mo,morehead-st,,,1799517600,Johnson Arena,Morehead,KY,
 6645455,2027-01-09,pre,CSU Bakersfield,California Baptist,bakersfield,california-baptist,,,1799528400,Dale E. and Sarah Ann Fowler Events Center,Riverside,CA,
 6645485,2027-01-09,pre,Central Ark.,Abilene Christian,central-ark,abilene-christian,,,1799521200,Moody Coliseum,Abilene,TX,
@@ -3203,7 +3203,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6645546,2027-01-09,pre,Coppin St.,N.C. Central,coppin-st,nc-central,,,1799521200,McDougald-McLendon Arena,Durham,NC,
 6645624,2027-01-09,pre,Milwaukee,Oakland,milwaukee,oakland,,,1799517600,OU Credit Union O'rena,Rochester,MI,
 6645656,2027-01-09,pre,Louisiana,Marshall,la-lafayette,marshall,,,1799470800,Cam Henderson Center,Huntington,WV,
-6645746,2027-01-09,pre,Wagner,Chicago St.,wagner,chicago-st,,,1799474400,,,,2026-12-20
+6645746,2027-01-09,pre,Wagner,Chicago St.,wagner,chicago-st,,,1799474400,,,,2026-12-23
 6645762,2027-01-09,pre,Southern Miss.,Coastal Carolina,southern-miss,coastal-caro,,,1799514000,The HTC Center,Conway,SC,
 6645789,2027-01-09,pre,Western Ill.,Southeast Mo. St.,western-ill,southeast-mo-st,,,1799474400,Show Me Center,Cape Girardeau,MO,
 6645810,2027-01-09,pre,Central Mich.,Kent St.,central-mich,kent-st,,,1799470800,Memorial Athletic and Convocation Center,Kent,OH,
@@ -3215,17 +3215,17 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646058,2027-01-09,pre,McNeese,Nicholls,mcneese,nicholls-st,,,1799521200,David Stopher Gymnasium,Thibodaux,LA,
 6646101,2027-01-09,pre,Idaho,Northern Ariz.,idaho,northern-ariz,,,1799521200,Findlay Toyota Court,Flagstaff,AZ,
 6646202,2027-01-09,pre,Kansas City,South Dakota,umkc,south-dakota,,,1799521200,Sanford Coyote Sports Center,Vermillion,SD,
-6646231,2027-01-09,pre,Mount St. Mary's,Siena,mt-st-marys,siena,,,1799521200,,,,2026-12-20
+6646231,2027-01-09,pre,Mount St. Mary's,Siena,mt-st-marys,siena,,,1799521200,,,,2026-12-23
 6646266,2027-01-09,pre,Western Mich.,Massachusetts,western-mich,massachusetts,,,1799514000,Mullins Center,Amherst,MA,
 6646338,2027-01-09,pre,Niagara,Saint Peter's,niagara,st-peters,,,1799521200,Yanitelli Center,Jersey City,NJ,
 6646375,2027-01-09,pre,Lamar University,UIW,lamar,uiw,,,1799521200,McDermott Center,San Antonio,TX,
 6646435,2027-01-09,pre,Southeastern La.,LSU New Orleans,southeastern-la,new-orleans,,,1799524800,Kiefer Lakefront Arena,New Orleans,LA,
-6646453,2027-01-09,pre,Wofford,Western Caro.,wofford,western-caro,,,1799521200,,,,2026-12-20
+6646453,2027-01-09,pre,Wofford,Western Caro.,wofford,western-caro,,,1799521200,,,,2026-12-23
 6646685,2027-01-09,pre,Alabama A&M,Alcorn,alabama-am,alcorn,,,1799521200,Davey L. Whitney Health & Physical Education Complex,Lorman,MS,
 6646757,2027-01-09,pre,UC Irvine,Utah Valley,uc-irvine,utah-valley,,,1799528400,UCCU Center,Orem,UT,
 6646795,2027-01-09,pre,Arizona,Kansas St.,arizona,kansas-st,,,1799535600,Bramlage Coliseum,Manhattan,KS,
 6646819,2027-01-09,pre,Indiana St.,Belmont,indiana-st,belmont,,,1799532000,Curb Event Center,Nashville,TN,
-6646846,2027-01-09,pre,Weber St.,Montana St.,weber-st,montana-st,,,1799478000,,,,2026-12-20
+6646846,2027-01-09,pre,Weber St.,Montana St.,weber-st,montana-st,,,1799478000,,,,2026-12-23
 6646990,2027-01-09,pre,SIUE,Tennessee St.,siu-edwardsville,tennessee-st,,,1799474400,Gentry Center Complex,Nashville,TN,
 6647045,2027-01-09,pre,Stetson,FGCU,stetson,fgcu,,,1799521200,Alico Arena,Fort Myers,FL,
 6647098,2027-01-09,pre,UC Santa Barbara,Long Beach St.,uc-santa-barbara,long-beach-st,,,1799532000,LBS Financial Credit Union Pyramid,Long Beach,CA,
@@ -3234,19 +3234,19 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647276,2027-01-09,pre,Southern Ind.,UT Martin,southern-ind,ut-martin,,,1799521200,Kathleen and Tom Elam Center,Martin,TN,
 6647350,2027-01-09,pre,Iowa,Minnesota,iowa,minnesota,,,1799474400,The Barn by Blue Cross and Blue Shield of Minnesota,Minneapolis,MN,
 6647381,2027-01-09,pre,Idaho St.,Montana,idaho-st,montana,,,1799528400,Dahlberg Arena,Missoula,MT,
-6647451,2027-01-09,pre,UNC Asheville,Presbyterian,unc-asheville,presbyterian,,,1799521200,,,,2026-12-20
+6647451,2027-01-09,pre,UNC Asheville,Presbyterian,unc-asheville,presbyterian,,,1799521200,,,,2026-12-23
 6647488,2027-01-09,pre,Delaware St.,Norfolk St.,delaware-st,norfolk-st,,,1799470800,Joseph G. Echols Memorial Hall,Norfolk,VA,
-6647533,2027-01-09,pre,Canisius,Iona,canisius,iona,,,1799517600,,,,2026-12-20
+6647533,2027-01-09,pre,Canisius,Iona,canisius,iona,,,1799517600,,,,2026-12-23
 6647600,2027-01-09,pre,Queens (NC),West Florida,queens-nc,west-florida,,,1799517600,UWF Field House,Pensacola,FL,
-6647601,2027-01-09,pre,Bradley,Evansville,bradley,evansville,,,1799521200,,,,2026-12-20
+6647601,2027-01-09,pre,Bradley,Evansville,bradley,evansville,,,1799521200,,,,2026-12-23
 6647638,2027-01-09,pre,Colgate,Army West Point,colgate,army,,,1799517600,Christl Arena,West Point,NY,
-6647682,2027-01-09,pre,Longwood,Charleston So.,longwood,charleston-so,,,1799470800,,,,2026-12-20
+6647682,2027-01-09,pre,Longwood,Charleston So.,longwood,charleston-so,,,1799470800,,,,2026-12-23
 6647697,2027-01-09,pre,East Texas A&M,UTRGV,tex-am-commerce,utrgv,,,1799524800,UTRGV Fieldhouse,Edinburg,TX,
 6647721,2027-01-09,pre,CSUN,UC Riverside,cal-st-northridge,uc-riverside,,,1799539200,SRC Arena,Riverside,CA,
 6647766,2027-01-09,pre,Baylor,Kansas,baylor,kansas,,,1799544600,Allen Fieldhouse,Lawrence,KS,
 6647792,2027-01-09,pre,UCF,Colorado,ucf,colorado,,,1799478000,CU Events Center,Boulder,CO,
 6647881,2027-01-09,pre,West Ga.,Little Rock,west-ga,ualr,,,1799521200,Jack Stephens Center,Little Rock,AR,
-6647969,2027-01-09,pre,Alabama St.,Jackson St.,alabama-st,jackson-st,,,1799474400,,,,2026-12-20
+6647969,2027-01-09,pre,Alabama St.,Jackson St.,alabama-st,jackson-st,,,1799474400,,,,2026-12-23
 6648010,2027-01-09,pre,Utah,Texas Tech,utah,texas-tech,,,1799524800,United Supermarkets Arena,Lubbock,TX,
 6648017,2027-01-09,pre,Maine,NJIT,maine,njit,,,1799521200,NJIT's Wellness & Events Center,Newark,NJ,
 6648081,2027-01-09,pre,Drake,UIC,drake,ill-chicago,,,1799474400,Credit Union 1 Arena,Chicago,IL,
@@ -3262,12 +3262,12 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648887,2027-01-09,pre,Utah Tech,Northern Colo.,utah-tech,northern-colo,,,1799478000,Bank of Colorado Arena,Greeley,CO,
 6648934,2027-01-09,pre,Nevada,New Mexico,nevada,new-mexico,,,1799478000,The Pit - Powered by Nusenda,Albuquerque,NM,
 6649004,2027-01-09,pre,San Jose St.,UTEP,san-jose-st,utep,,,1799528400,GECU Arena at the Don Haskins Center,El Paso,TX,
-6649032,2027-01-09,pre,Radford,High Point,radford,high-point,,,1799521200,,,,2026-12-20
+6649032,2027-01-09,pre,Radford,High Point,radford,high-point,,,1799521200,,,,2026-12-23
 6649080,2027-01-09,pre,Omaha,North Dakota St.,neb-omaha,north-dakota-st,,,1799474400,Scheels Center,Fargo,ND,
 6649208,2027-01-09,pre,Valparaiso,Southern Ill.,valparaiso,southern-ill,,,1799526600,Banterra Center,Carbondale,IL,
 6649379,2027-01-09,pre,Florida A&M,Southern U.,florida-am,southern-u,,,1799526600,F.G. Clark Activity Center,Baton Rouge,LA,
 6649549,2027-01-09,pre,Saint Louis,Dayton,saint-louis,dayton,,,1799470800,University of Dayton Arena,Dayton,OH,
-6649623,2027-01-09,pre,UNC Greensboro,Mercer,unc-greensboro,mercer,,,1799521200,,,,2026-12-20
+6649623,2027-01-09,pre,UNC Greensboro,Mercer,unc-greensboro,mercer,,,1799521200,,,,2026-12-23
 6649699,2027-01-09,pre,North Texas,Rice,north-texas,rice,,,1799524800,Tudor Fieldhouse,Houston,TX,
 6649717,2027-01-09,pre,Fordham,Duquesne,fordham,duquesne,,,1799521200,UPMC Cooper Fieldhouse,Pittsburgh,PA,
 6649821,2027-01-09,pre,Tulane,East Carolina,tulane,east-carolina,,,1799474400,Williams Arena at Minges,Greenville,NC,
@@ -3283,7 +3283,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650758,2027-01-09,pre,Tulsa,Fla. Atlantic,tulsa,fla-atlantic,,,1799521200,Abessinio Court at Eleanor R. Baldwin Arena,Boca Raton,FL,
 6650788,2027-01-09,pre,San Diego,Seattle U,san-diego,seattle,,,1799481600,Redhawk Center,Seattle,WA,
 6651012,2027-01-09,pre,Lipscomb,Bellarmine,lipscomb,bellarmine,,,1799517600,Knights Hall,Louisville,KY,
-6651114,2027-01-09,pre,Loyola Chicago,VCU,loyola-chicago,vcu,,,1799521200,,,,2026-12-20
+6651114,2027-01-09,pre,Loyola Chicago,VCU,loyola-chicago,vcu,,,1799521200,,,,2026-12-23
 6651182,2027-01-09,pre,North Ala.,Austin Peay,north-ala,austin-peay,,,1799524800,F&M Bank Arena,Clarksville,TN,
 6651441,2027-01-09,pre,Fairfield,Merrimack,fairfield,merrimack,,,1799521200,Lawler Arena,North Andover,MA,
 6651649,2027-01-09,pre,Oregon St.,Utah St.,oregon-st,utah-st,,,1799553600,Dee Glen Smith Spectrum,Logan,UT,
@@ -3329,7 +3329,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6646902,2027-01-10,pre,Syracuse,Florida St.,syracuse,florida-st,,,1799557200,Donald L. Tucker Civic Center,Tallahassee,FL,2026-12-20
 6646923,2027-01-10,pre,IU Indy,Youngstown St.,iu-indy,youngstown-st,,,1799607600,Beeghly Center,Youngstown,OH,2026-12-20
 6646968,2027-01-10,pre,Missouri,Texas A&M,missouri,texas-am,,,1799611200,Reed Arena,College Station,TX,2026-12-20
-6647172,2027-01-10,pre,UConn,Creighton,uconn,creighton,,,1799560800,,,,2026-12-20
+6647172,2027-01-10,pre,UConn,Creighton,uconn,creighton,,,1799560800,,,,2026-12-23
 6647237,2027-01-10,pre,Butler,Seton Hall,butler,seton-hall,,,1799557200,Prudential Center,Newark,NJ,2026-12-20
 6647290,2027-01-10,pre,Oregon,Michigan,oregon,michigan,,,1799600400,Crisler Center,Ann Arbor,MI,2026-12-20
 6647401,2027-01-10,pre,Col. of Charleston,William & Mary,col-of-charleston,william-mary,,,1799604000,Kaplan Arena,Williamsburg,VA,2026-12-20
@@ -3340,7 +3340,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648292,2027-01-10,pre,Xavier,Villanova,xavier,villanova,,,1799607600,Finneran Pavilion,Villanova,PA,2026-12-20
 6648315,2027-01-10,pre,Washington,Northwestern,washington,northwestern,,,1799607600,Welsh-Ryan Arena,Evanston,IL,2026-12-20
 6648351,2027-01-10,pre,Purdue Fort Wayne,NIU,ipfw,northern-ill,,,1799611200,Convocation Center,DeKalb,IL,2026-12-20
-6648439,2027-01-10,pre,St. John's (NY),Providence,st-johns-ny,providence,,,1799604000,,,,2026-12-20
+6648439,2027-01-10,pre,St. John's (NY),Providence,st-johns-ny,providence,,,1799604000,,,,2026-12-23
 6648451,2027-01-10,pre,Michigan St.,Nebraska,michigan-st,nebraska,,,1799616600,Pinnacle Bank Arena,Lincoln,NE,2026-12-20
 6648482,2027-01-10,pre,Oklahoma,Tennessee,oklahoma,tennessee,,,1799618400,Food City Center,Knoxville,TN,2026-12-20
 6648666,2027-01-10,pre,Ohio St.,Wisconsin,ohio-st,wisconsin,,,1799560800,Kohl Center,Madison,WI,2026-12-20
@@ -3352,17 +3352,17 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650644,2027-01-10,pre,Temple,UAB,temple,uab,,,1799560800,Bartow Arena,Birmingham,AL,2026-12-20
 6650678,2027-01-10,pre,Duke,Notre Dame,duke,notre-dame,,,1799600400,Purcell Pavilion at the Joyce Center,Notre Dame,IN,2026-12-20
 6650902,2027-01-10,pre,Middle Tenn.,New Mexico St.,middle-tenn,new-mexico-st,,,1799607600,Pan American Center,Las Cruces,NM,2026-12-20
-6651166,2027-01-10,pre,Drexel,N.C. A&T,drexel,nc-at,,,1799560800,,,,2026-12-20
+6651166,2027-01-10,pre,Drexel,N.C. A&T,drexel,nc-at,,,1799560800,,,,2026-12-23
 6651220,2027-01-10,pre,Robert Morris,Wright St.,robert-morris,wright-st,,,1799557200,Ervin J. Nutter Center,Fairborn,OH,2026-12-20
 6651531,2027-01-10,pre,Marquette,DePaul,marquette,depaul,,,1799611200,Wintrust Arena,Chicago,IL,2026-12-20
-6651577,2027-01-10,pre,Charlotte,Memphis,charlotte,memphis,,,1799607600,,,,2026-12-20
+6651577,2027-01-10,pre,Charlotte,Memphis,charlotte,memphis,,,1799607600,,,,2026-12-23
 6651645,2027-01-10,pre,Mississippi St.,Vanderbilt,mississippi-st,vanderbilt,,,1799622000,Memorial Gymnasium,Nashville,TN,2026-12-20
 6652175,2027-01-10,pre,TCU,West Virginia,tcu,west-virginia,,,1799611200,Hope Coliseum,Morgantown,WV,2026-12-20
 6652205,2027-01-10,pre,Wichita St.,UTSA,wichita-st,utsa,,,1799611200,Convocation Center,San Antonio,TX,2026-12-20
 6660687,2027-01-10,pre,Boise St.,San Diego St.,boise-st,san-diego-st,,,1799614800,Steve Fisher Court at Viejas Arena,San Diego,CA,2026-12-20
 6660720,2027-01-10,pre,Towson,Hofstra,towson,hofstra,,,1799611200,David S. Mack Sports and Exhibition Complex,Hempstead,NY,2026-12-20
 6660841,2027-01-10,pre,Saint Joseph's,Richmond,saint-josephs,richmond,,,1799607600,Robins Center,Richmond,VA,2026-12-20
-6665614,2027-01-10,pre,Northeastern,Hampton,northeastern,hampton,,,1799607600,,,,2026-12-20
+6665614,2027-01-10,pre,Northeastern,Hampton,northeastern,hampton,,,1799607600,,,,2026-12-23
 6665981,2027-01-10,pre,North Carolina,Louisville,north-carolina,louisville,,,1799611200,KFC Yum! Center,Louisville,KY,2026-12-20
 6646158,2027-01-11,pre,Alabama,Ole Miss,alabama,ole-miss,,,1799712000,The Sandy and John Black Pavilion at Ole Miss,Oxford,MS,2026-12-21
 6648465,2027-01-11,pre,Southern California,Rutgers,southern-california,rutgers,,,1799643600,Jersey Mike's Arena,Piscataway,NJ,2026-12-21
@@ -3379,68 +3379,68 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6650015,2027-01-12,pre,Cincinnati,UCF,cincinnati,ucf,,,1799796600,Addition Financial Arena,Orlando,FL,2026-12-22
 6650148,2027-01-12,pre,Minnesota,UCLA,minnesota,ucla,,,1799811000,Pauley Pavilion,Los Angeles,CA,2026-12-22
 6663965,2027-01-12,pre,Western Caro.,Samford,western-caro,samford,,,1799798400,Pete Hanna Center,Homewood,AL,2026-12-22
-6645486,2027-01-13,pre,Abilene Christian,Austin Peay,abilene-christian,austin-peay,,,1799884800,,,,
-6645625,2027-01-13,pre,Milwaukee,IU Indy,milwaukee,iu-indy,,,1799816400,,,,
-6645763,2027-01-13,pre,Troy,Southern Miss.,troy,southern-miss,,,1799881200,,,,
-6645811,2027-01-13,pre,Eastern Mich.,Central Mich.,eastern-mich,central-mich,,,1799883000,,,,
-6645914,2027-01-13,pre,Akron,Buffalo,akron,buffalo,,,1799881200,,,,
-6646232,2027-01-13,pre,Siena,Fairfield,siena,fairfield,,,1799816400,,,,
-6646267,2027-01-13,pre,Western Mich.,Bowling Green,western-mich,bowling-green,,,1799884800,,,,
-6646339,2027-01-13,pre,Saint Peter's,Merrimack,st-peters,merrimack,,,1799884800,,,,
-6646796,2027-01-13,pre,Kansas St.,West Virginia,kansas-st,west-virginia,,,1799877600,,,,
-6646924,2027-01-13,pre,Purdue Fort Wayne,Youngstown St.,ipfw,youngstown-st,,,1799883000,,,,
-6647013,2027-01-13,pre,Sacred Heart,Mount St. Mary's,sacred-heart,mt-st-marys,,,1799884800,,,,
-6647173,2027-01-13,pre,Marquette,UConn,marquette,uconn,,,1799816400,,,,
-6647238,2027-01-13,pre,Butler,Villanova,butler,villanova,,,1799884800,,,,
-6647272,2027-01-13,pre,Lehigh,Holy Cross,lehigh,holy-cross,,,1799816400,,,,
-6647278,2027-01-13,pre,Southern Ind.,Morehead St.,southern-ind,morehead-st,,,1799878500,,,,
-6647291,2027-01-13,pre,Michigan,Nebraska,michigan,nebraska,,,1799884800,,,,
-6647546,2027-01-13,pre,Illinois,Ohio St.,illinois,ohio-st,,,1799816400,,,,
-6647639,2027-01-13,pre,Navy,Colgate,navy,colgate,,,1799881200,,,,
-6647645,2027-01-13,pre,Massachusetts,Miami (OH),massachusetts,miami-oh,,,1799884800,,,,
-6647684,2027-01-13,pre,Radford,Longwood,radford,longwood,,,1799884800,,,,
-6647793,2027-01-13,pre,BYU,Colorado,byu,colorado,,,1799823600,,,,
-6647863,2027-01-13,pre,Kansas,Oklahoma St.,kansas,oklahoma-st,,,1799886600,,,,
-6648152,2027-01-13,pre,Oregon,Michigan St.,oregon,michigan-st,,,1799883000,,,,
-6648293,2027-01-13,pre,DePaul,Xavier,depaul,xavier,,,1799883000,,,,
-6648375,2027-01-13,pre,Marist,Manhattan,marist,manhattan,,,1799884800,,,,
-6648401,2027-01-13,pre,Wyoming,UC Davis,wyoming,uc-davis,,,1799827200,,,,
-6648546,2027-01-13,pre,Iona,Rider,iona,rider,,,1799881200,,,,
-6648588,2027-01-13,pre,Seton Hall,Georgetown,seton-hall,georgetown,,,1799884800,,,,
-6648651,2027-01-13,pre,Ball St.,Kent St.,ball-st,kent-st,,,1799816400,,,,
-6648717,2027-01-13,pre,Texas Tech,Arizona,texas-tech,arizona,,,1799888400,,,,
-6648818,2027-01-13,pre,Cleveland St.,Oakland,cleveland-st,oakland,,,1799883000,,,,
-6648936,2027-01-13,pre,San Jose St.,Nevada,san-jose-st,nevada,,,1799892000,,,,
-6649008,2027-01-13,pre,UTEP,Grand Canyon,utep,grand-canyon,,,1799888400,,,,
-6649010,2027-01-13,pre,Tarleton St.,West Ga.,tarleton-st,west-ga,,,1799884800,,,,
-6649036,2027-01-13,pre,High Point,Gardner-Webb,high-point,gardner-webb,,,1799816400,,,,
-6649453,2027-01-13,pre,James Madison,Coastal Carolina,james-madison,coastal-caro,,,1799881200,,,,
-6649477,2027-01-13,pre,East Carolina,Temple,east-carolina,temple,,,1799883000,,,,
-6649719,2027-01-13,pre,Saint Joseph's,Duquesne,saint-josephs,duquesne,,,1799881200,,,,
-6649772,2027-01-13,pre,Charleston So.,USC Upstate,charleston-so,usc-upstate,,,1799816400,,,,
-6649802,2027-01-13,pre,Fordham,George Washington,fordham,george-washington,,,1799881200,,,,
-6649825,2027-01-13,pre,UAB,Tulane,uab,tulane,,,1799886600,,,,
-6649880,2027-01-13,pre,New Mexico,Hawaii,new-mexico,hawaii,,,1799899200,,,,
-6650037,2027-01-13,pre,Army West Point,Bucknell,army,bucknell,,,1799816400,,,,
-6650058,2027-01-13,pre,Toledo,Ohio,toledo,ohio,,,1799816400,,,,
-6650198,2027-01-13,pre,Air Force,UNLV,air-force,unlv,,,1799827200,,,,
-6650409,2027-01-13,pre,Lafayette,Boston U.,lafayette,boston-u,,,1799816400,,,,
-6650732,2027-01-13,pre,South Alabama,Arkansas St.,south-ala,arkansas-st,,,1799888400,,,,
-6650760,2027-01-13,pre,UTSA,Tulsa,utsa,tulsa,,,1799886600,,,,
-6651044,2027-01-13,pre,Winthrop,Presbyterian,winthrop,presbyterian,,,1799881200,,,,
-6651184,2027-01-13,pre,North Ala.,Eastern Ky.,north-ala,eastern-ky,,,1799877600,,,,
-6651393,2027-01-13,pre,Fla. Atlantic,Memphis,fla-atlantic,memphis,,,1799884800,,,,
-6651423,2027-01-13,pre,Wright St.,NIU,wright-st,northern-ill,,,1799884800,,,,
-6651599,2027-01-13,pre,La Salle,Davidson,la-salle,davidson,,,1799884800,,,,
-6651653,2027-01-13,pre,San Diego St.,Oregon St.,san-diego-st,oregon-st,,,1799827200,,,,
-6652005,2027-01-13,pre,Detroit Mercy,Green Bay,detroit,green-bay,,,1799886600,,,,
-6652061,2027-01-13,pre,Colorado St.,Utah St.,colorado-st,utah-st,,,1799892000,,,,
-6652099,2027-01-13,pre,Wichita St.,North Texas,wichita-st,north-texas,,,1799886600,,,,
-6660675,2027-01-13,pre,Texas St.,Gonzaga,texas-st,gonzaga,,,1799892000,,,,
-6661302,2027-01-13,pre,George Mason,Richmond,george-mason,richmond,,,1799881200,,,,
-6662211,2027-01-13,pre,UT Arlington,Central Ark.,texas-arlington,central-ark,,,1799881200,,,,
-6665309,2027-01-13,pre,Rhode Island,St. Bonaventure,rhode-island,st-bonaventure,,,1799881200,,,,
-6666839,2027-01-13,pre,Loyola Maryland,American,loyola-maryland,american,,,1799881200,,,,
+6645486,2027-01-13,pre,Abilene Christian,Austin Peay,abilene-christian,austin-peay,,,1799884800,F&M Bank Arena,Clarksville,TN,2026-12-23
+6645625,2027-01-13,pre,Milwaukee,IU Indy,milwaukee,iu-indy,,,1799816400,The Jungle,Indianapolis,IN,2026-12-23
+6645763,2027-01-13,pre,Troy,Southern Miss.,troy,southern-miss,,,1799881200,Reed Green Coliseum,Hattiesburg,MS,2026-12-23
+6645811,2027-01-13,pre,Eastern Mich.,Central Mich.,eastern-mich,central-mich,,,1799883000,McGuirk Arena,Mount Pleasant,MI,2026-12-23
+6645914,2027-01-13,pre,Akron,Buffalo,akron,buffalo,,,1799881200,Broadview Arena,Buffalo,NY,2026-12-23
+6646232,2027-01-13,pre,Siena,Fairfield,siena,fairfield,,,1799816400,Leo D. Mahoney Arena,Fairfield,CT,2026-12-23
+6646267,2027-01-13,pre,Western Mich.,Bowling Green,western-mich,bowling-green,,,1799884800,Stroh Center,Bowling Green,OH,2026-12-23
+6646339,2027-01-13,pre,Saint Peter's,Merrimack,st-peters,merrimack,,,1799884800,Lawler Arena,North Andover,MA,2026-12-23
+6646796,2027-01-13,pre,Kansas St.,West Virginia,kansas-st,west-virginia,,,1799877600,Hope Coliseum,Morgantown,WV,2026-12-23
+6646924,2027-01-13,pre,Purdue Fort Wayne,Youngstown St.,ipfw,youngstown-st,,,1799883000,Beeghly Center,Youngstown,OH,2026-12-23
+6647013,2027-01-13,pre,Sacred Heart,Mount St. Mary's,sacred-heart,mt-st-marys,,,1799884800,Knott Arena,Emmitsburg,MD,2026-12-23
+6647173,2027-01-13,pre,Marquette,UConn,marquette,uconn,,,1799816400,PeoplesBank Arena,Hartford,CT,2026-12-23
+6647238,2027-01-13,pre,Butler,Villanova,butler,villanova,,,1799884800,Finneran Pavilion,Villanova,PA,2026-12-23
+6647272,2027-01-13,pre,Lehigh,Holy Cross,lehigh,holy-cross,,,1799816400,Hart Center Arena,Worcester,MA,2026-12-23
+6647278,2027-01-13,pre,Southern Ind.,Morehead St.,southern-ind,morehead-st,,,1799878500,Johnson Arena,Morehead,KY,2026-12-23
+6647291,2027-01-13,pre,Michigan,Nebraska,michigan,nebraska,,,1799884800,Pinnacle Bank Arena,Lincoln,NE,2026-12-23
+6647546,2027-01-13,pre,Illinois,Ohio St.,illinois,ohio-st,,,1799816400,Schottenstein Center,Columbus,OH,2026-12-23
+6647639,2027-01-13,pre,Navy,Colgate,navy,colgate,,,1799881200,Cotterell Court,Hamilton,NY,2026-12-23
+6647645,2027-01-13,pre,Massachusetts,Miami (OH),massachusetts,miami-oh,,,1799884800,Millett Hall,Oxford,OH,2026-12-23
+6647684,2027-01-13,pre,Radford,Longwood,radford,longwood,,,1799884800,Joan Perry Brock Center,Farmville,VA,2026-12-23
+6647793,2027-01-13,pre,BYU,Colorado,byu,colorado,,,1799823600,CU Events Center,Boulder,CO,2026-12-23
+6647863,2027-01-13,pre,Kansas,Oklahoma St.,kansas,oklahoma-st,,,1799886600,Gallagher-Iba Arena,Stillwater,OK,2026-12-23
+6648152,2027-01-13,pre,Oregon,Michigan St.,oregon,michigan-st,,,1799883000,Breslin Events Center,East Lansing,MI,2026-12-23
+6648293,2027-01-13,pre,DePaul,Xavier,depaul,xavier,,,1799883000,Cintas Center,Cincinnati,OH,2026-12-23
+6648375,2027-01-13,pre,Marist,Manhattan,marist,manhattan,,,1799884800,Draddy Gymnasium,Riverdale,NY,2026-12-23
+6648401,2027-01-13,pre,Wyoming,UC Davis,wyoming,uc-davis,,,1799827200,University Credit Union Center,Davis,CA,2026-12-23
+6648546,2027-01-13,pre,Iona,Rider,iona,rider,,,1799881200,Alumni Gymnasium,Lawrence Township,NJ,2026-12-23
+6648588,2027-01-13,pre,Seton Hall,Georgetown,seton-hall,georgetown,,,1799884800,McDonough Arena,Washington,DC,2026-12-23
+6648651,2027-01-13,pre,Ball St.,Kent St.,ball-st,kent-st,,,1799816400,Memorial Athletic and Convocation Center,Kent,OH,2026-12-23
+6648717,2027-01-13,pre,Texas Tech,Arizona,texas-tech,arizona,,,1799888400,McKale Center at ALKEME Arena,Tucson,AZ,2026-12-23
+6648818,2027-01-13,pre,Cleveland St.,Oakland,cleveland-st,oakland,,,1799883000,OU Credit Union O'rena,Rochester,MI,2026-12-23
+6648936,2027-01-13,pre,San Jose St.,Nevada,san-jose-st,nevada,,,1799892000,Lawlor Events Center,Reno,NV,2026-12-23
+6649008,2027-01-13,pre,UTEP,Grand Canyon,utep,grand-canyon,,,1799888400,Global Credit Union Arena,Phoenix,AZ,2026-12-23
+6649010,2027-01-13,pre,Tarleton St.,West Ga.,tarleton-st,west-ga,,,1799884800,The Coliseum,Carrollton,GA,2026-12-23
+6649036,2027-01-13,pre,High Point,Gardner-Webb,high-point,gardner-webb,,,1799816400,Paul Porter Arena,Boiling Springs,NC,2026-12-23
+6649453,2027-01-13,pre,James Madison,Coastal Carolina,james-madison,coastal-caro,,,1799881200,The HTC Center,Conway,SC,2026-12-23
+6649477,2027-01-13,pre,East Carolina,Temple,east-carolina,temple,,,1799883000,The Liacouras Center,Philadelphia,PA,2026-12-23
+6649719,2027-01-13,pre,Saint Joseph's,Duquesne,saint-josephs,duquesne,,,1799881200,UPMC Cooper Fieldhouse,Pittsburgh,PA,2026-12-23
+6649772,2027-01-13,pre,Charleston So.,USC Upstate,charleston-so,usc-upstate,,,1799816400,G.B. Hodge Center,Spartanburg,SC,2026-12-23
+6649802,2027-01-13,pre,Fordham,George Washington,fordham,george-washington,,,1799881200,Charles E. Smith Center,Washington,DC,2026-12-23
+6649825,2027-01-13,pre,UAB,Tulane,uab,tulane,,,1799886600,Avron B. Fogelman Arena in Devlin Fieldhouse,New Orleans,LA,2026-12-23
+6649880,2027-01-13,pre,New Mexico,Hawaii,new-mexico,hawaii,,,1799899200,Bankoh Arena at Stan Sheriff Center,Honolulu,HI,2026-12-23
+6650037,2027-01-13,pre,Army West Point,Bucknell,army,bucknell,,,1799816400,Sojka Pavilion,Lewisburg,PA,2026-12-23
+6650058,2027-01-13,pre,Toledo,Ohio,toledo,ohio,,,1799816400,Convocation Center,Athens,OH,2026-12-23
+6650198,2027-01-13,pre,Air Force,UNLV,air-force,unlv,,,1799827200,The Pavilion,Las Vegas,NV,2026-12-23
+6650409,2027-01-13,pre,Lafayette,Boston U.,lafayette,boston-u,,,1799816400,Case Gym,Boston,MA,2026-12-23
+6650732,2027-01-13,pre,South Alabama,Arkansas St.,south-ala,arkansas-st,,,1799888400,First National Bank Arena,Jonesboro,AR,2026-12-23
+6650760,2027-01-13,pre,UTSA,Tulsa,utsa,tulsa,,,1799886600,,,,2026-12-23
+6651044,2027-01-13,pre,Winthrop,Presbyterian,winthrop,presbyterian,,,1799881200,,,,2026-12-23
+6651184,2027-01-13,pre,North Ala.,Eastern Ky.,north-ala,eastern-ky,,,1799877600,Baptist Health Arena,Richmond,KY,2026-12-23
+6651393,2027-01-13,pre,Fla. Atlantic,Memphis,fla-atlantic,memphis,,,1799884800,,,,2026-12-23
+6651423,2027-01-13,pre,Wright St.,NIU,wright-st,northern-ill,,,1799884800,Convocation Center,DeKalb,IL,2026-12-23
+6651599,2027-01-13,pre,La Salle,Davidson,la-salle,davidson,,,1799884800,,,,2026-12-23
+6651653,2027-01-13,pre,San Diego St.,Oregon St.,san-diego-st,oregon-st,,,1799827200,Gill Coliseum,Corvallis,OR,2026-12-23
+6652005,2027-01-13,pre,Detroit Mercy,Green Bay,detroit,green-bay,,,1799886600,,,,2026-12-23
+6652061,2027-01-13,pre,Colorado St.,Utah St.,colorado-st,utah-st,,,1799892000,Dee Glen Smith Spectrum,Logan,UT,2026-12-23
+6652099,2027-01-13,pre,Wichita St.,North Texas,wichita-st,north-texas,,,1799886600,Super Pit,Denton,TX,2026-12-23
+6660675,2027-01-13,pre,Texas St.,Gonzaga,texas-st,gonzaga,,,1799892000,McCarthey Athletic Center,Spokane,WA,2026-12-23
+6661302,2027-01-13,pre,George Mason,Richmond,george-mason,richmond,,,1799881200,Robins Center,Richmond,VA,2026-12-23
+6662211,2027-01-13,pre,UT Arlington,Central Ark.,texas-arlington,central-ark,,,1799881200,Farris Center,Conway,AR,2026-12-23
+6665309,2027-01-13,pre,Rhode Island,St. Bonaventure,rhode-island,st-bonaventure,,,1799881200,Reilly Center,St. Bonaventure,NY,2026-12-23
+6666839,2027-01-13,pre,Loyola Maryland,American,loyola-maryland,american,,,1799881200,Bender Arena,Washington,DC,2026-12-23
 6645428,2027-01-14,pre,Southeast Mo. St.,Lindenwood,southeast-mo-st,lindenwood-mo,,,1799967600,,,,
 6645456,2027-01-14,pre,California Baptist,UC Irvine,california-baptist,uc-irvine,,,1799978400,,,,
 6645577,2027-01-14,pre,Central Conn. St.,New Haven,central-conn-st,new-haven,,,1799967600,,,,
