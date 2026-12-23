@@ -2620,12 +2620,12 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6661300,2026-12-22,final,Campbell,Richmond,campbell,richmond,64,72,1797955200,Robins Center,Richmond,VA,
 6663362,2026-12-22,final,UMass Lowell,Northeastern,umass-lowell,northeastern,62,71,1797955200,,,,2026-12-20
 6679891,2026-12-22,final,CarolinaU,App State,piedmont-intl,appalachian-st,50,94,1797962400,,,,
-6646295,2026-12-23,live,Norfolk St.,High Point,norfolk-st,high-point,33,28,1798045200,,,,2026-12-23
-6646518,2026-12-23,pre,UIW,SMU,uiw,smu,,,1798048800,Moody Coliseum,Dallas,TX,
-6647167,2026-12-23,pre,UConn,Villanova,uconn,villanova,,,1798048800,Finneran Pavilion,Villanova,PA,
-6648289,2026-12-23,live,Xavier,Seton Hall,xavier,seton-hall,38,30,1798045200,Walsh Gymnasium,South Orange,NJ,
-6651108,2026-12-23,pre,Colorado St.,Loyola Chicago,colorado-st,loyola-chicago,,,1798048800,Joseph J. Gentile Arena,Chicago,IL,
-6651854,2026-12-23,live,Providence,Georgetown,providence,georgetown,27,38,1798045200,McDonough Arena,Washington,DC,
+6646295,2026-12-23,final,Norfolk St.,High Point,norfolk-st,high-point,57,55,1798045200,,,,2026-12-23
+6646518,2026-12-23,final,UIW,SMU,uiw,smu,69,79,1798048800,Moody Coliseum,Dallas,TX,
+6647167,2026-12-23,final,UConn,Villanova,uconn,villanova,99,79,1798048800,Finneran Pavilion,Villanova,PA,
+6648289,2026-12-23,final,Xavier,Seton Hall,xavier,seton-hall,75,71,1798045200,Walsh Gymnasium,South Orange,NJ,
+6651108,2026-12-23,final,Colorado St.,Loyola Chicago,colorado-st,loyola-chicago,56,61,1798048800,Joseph J. Gentile Arena,Chicago,IL,
+6651854,2026-12-23,final,Providence,Georgetown,providence,georgetown,58,70,1798045200,McDonough Arena,Washington,DC,
 6645934,2026-12-27,pre,Alcorn,LSU,alcorn,lsu,,,1798401600,Maravich Assembly Center,Baton Rouge,LA,
 6646731,2026-12-27,pre,Mississippi Val.,Ole Miss,mississippi-val,ole-miss,,,1798401600,The Sandy and John Black Pavilion at Ole Miss,Oxford,MS,
 6645512,2026-12-28,pre,Stonehill,New Hampshire,stonehill,new-hampshire,,,1798491600,Lundholm Gymnasium,Durham,NH,
