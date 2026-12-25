@@ -3666,13 +3666,13 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6656266,2027-01-14,pre,Youngstown St.,Green Bay,youngstown-st,green-bay,,,1799973000,Kress Center,Green Bay,WI,2026-12-24
 6656348,2027-01-14,pre,Mercyhurst,Wagner,mercyhurst,wagner,,,1799902800,Spiro Sports Center,Staten Island,NY,2026-12-24
 6660620,2027-01-14,pre,Oregon St.,Texas St.,oregon-st,texas-st,,,1799971200,Strahan Arena,San Marcos,TX,2026-12-24
-6649704,2027-01-15,pre,Yale,Columbia,yale,columbia,,,1800057600,,,,
-6650368,2027-01-15,pre,Akron,Toledo,akron,toledo,,,1800061200,,,,
-6652356,2027-01-15,pre,Villanova,Butler,villanova,butler,,,1800054000,,,,
-6652600,2027-01-15,pre,Brown,Cornell,brown,cornell,,,1800054000,,,,
-6654302,2027-01-15,pre,Louisiana,Coastal Carolina,la-lafayette,coastal-caro,,,1800057600,,,,
-6655124,2027-01-15,pre,Georgetown,Seton Hall,georgetown,seton-hall,,,1800061200,,,,
-6656012,2027-01-15,pre,UTEP,UNLV,utep,unlv,,,1800068400,,,,
+6649704,2027-01-15,pre,Yale,Columbia,yale,columbia,,,1800057600,Levien Gym,New York,NY,2026-12-25
+6650368,2027-01-15,pre,Akron,Toledo,akron,toledo,,,1800061200,John F. Savage Arena,Toledo,OH,2026-12-25
+6652356,2027-01-15,pre,Villanova,Butler,villanova,butler,,,1800054000,Hinkle Fieldhouse,Indianapolis,IN,2026-12-25
+6652600,2027-01-15,pre,Brown,Cornell,brown,cornell,,,1800054000,Newman Arena,Ithaca,NY,2026-12-25
+6654302,2027-01-15,pre,Louisiana,Coastal Carolina,la-lafayette,coastal-caro,,,1800057600,The HTC Center,Conway,SC,2026-12-25
+6655124,2027-01-15,pre,Georgetown,Seton Hall,georgetown,seton-hall,,,1800061200,Prudential Center,Newark,NJ,2026-12-25
+6656012,2027-01-15,pre,UTEP,UNLV,utep,unlv,,,1800068400,Thomas & Mack Center,Las Vegas,NV,2026-12-25
 6648917,2027-01-16,pre,Lindenwood,Eastern Ill.,lindenwood-mo,eastern-ill,,,1800135000,,,,
 6648959,2027-01-16,pre,UC San Diego,California Baptist,uc-san-diego,california-baptist,,,1800147600,,,,
 6648993,2027-01-16,pre,UT Arlington,Abilene Christian,texas-arlington,abilene-christian,,,1800144000,,,,

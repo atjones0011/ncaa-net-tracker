@@ -3369,7 +3369,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6649637,2027-01-11,pre,Evansville,Murray St.,evansville,murray-st,,,1799647200,CFSB Center,Murray,KY,2026-12-21
 6660831,2027-01-11,pre,Queens (NC),South Carolina St.,queens-nc,south-carolina-st,,,1799708400,Smith-Hammond-Middleton,Orangeburg,SC,2026-12-21
 6645547,2027-01-12,pre,Lincoln (PA),Coppin St.,lincoln-pa,coppin-st,,,1799794800,,,,
-6645884,2027-01-12,pre,Tennessee Tech,Mercer,tennessee-tech,mercer,,,1799798400,,,,2026-12-22
+6645884,2027-01-12,pre,Tennessee Tech,Mercer,tennessee-tech,mercer,,,1799798400,,,,2026-12-25
 6646454,2027-01-12,pre,Wofford,ETSU,wofford,east-tenn-st,,,1799730000,Freedom Hall,Johnson City,TN,2026-12-22
 6646591,2027-01-12,pre,Furman,Chattanooga,furman,chattanooga,,,1799794800,McKenzie Arena,Chattanooga,TN,2026-12-22
 6647073,2027-01-12,pre,Indiana,Penn St.,indiana,penn-st,,,1799794800,Rec Hall,State College,PA,2026-12-22
@@ -3518,15 +3518,15 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6666920,2027-01-14,pre,Portland St.,Weber St.,portland-st,weber-st,,,1799974800,Dee Events Center,Ogden,UT,2026-12-24
 6666926,2027-01-14,pre,UC Riverside,UC San Diego,uc-riverside,uc-san-diego,,,1799978400,LionTree Arena,La Jolla,CA,2026-12-24
 6666929,2027-01-14,pre,Virginia,Miami (FL),virginia,miami-fl,,,1799971200,Watsco Center,Coral Gables,FL,2026-12-24
-6647074,2027-01-15,pre,Penn St.,UCLA,penn-st,ucla,,,1800068400,,,,
-6647402,2027-01-15,pre,Hampton,William & Mary,hampton,william-mary,,,1800057600,,,,
-6647820,2027-01-15,pre,Monmouth,Hofstra,monmouth,hofstra,,,1799989200,,,,
-6648166,2027-01-15,pre,Northeastern,UNCW,northeastern,unc-wilmington,,,1799989200,,,,
-6648572,2027-01-15,pre,Illinois St.,Indiana St.,illinois-st,indiana-st,,,1800057600,,,,
-6648806,2027-01-15,pre,Minnesota,Southern California,minnesota,southern-california,,,1800000000,,,,
-6649166,2027-01-15,pre,Stony Brook,Drexel,stony-brook,drexel,,,1799989200,,,,
-6651259,2027-01-15,pre,N.C. A&T,Col. of Charleston,nc-at,col-of-charleston,,,1799989200,,,,
-6660768,2027-01-15,pre,Campbell,Towson,campbell,towson,,,1800055800,,,,
+6647074,2027-01-15,pre,Penn St.,UCLA,penn-st,ucla,,,1800068400,Pauley Pavilion,Los Angeles,CA,2026-12-25
+6647402,2027-01-15,pre,Hampton,William & Mary,hampton,william-mary,,,1800057600,Kaplan Arena,Williamsburg,VA,2026-12-25
+6647820,2027-01-15,pre,Monmouth,Hofstra,monmouth,hofstra,,,1799989200,David S. Mack Sports and Exhibition Complex,Hempstead,NY,2026-12-25
+6648166,2027-01-15,pre,Northeastern,UNCW,northeastern,unc-wilmington,,,1799989200,Trask Coliseum,Wilmington,NC,2026-12-25
+6648572,2027-01-15,pre,Illinois St.,Indiana St.,illinois-st,indiana-st,,,1800057600,Hulman Center,Terre Haute,IN,2026-12-25
+6648806,2027-01-15,pre,Minnesota,Southern California,minnesota,southern-california,,,1800000000,Galen Center,Los Angeles,CA,2026-12-25
+6649166,2027-01-15,pre,Stony Brook,Drexel,stony-brook,drexel,,,1799989200,,,,2026-12-25
+6651259,2027-01-15,pre,N.C. A&T,Col. of Charleston,nc-at,col-of-charleston,,,1799989200,TD Arena,Charleston,SC,2026-12-25
+6660768,2027-01-15,pre,Campbell,Towson,campbell,towson,,,1800055800,SECU Arena,Towson,MD,2026-12-25
 6645429,2027-01-16,pre,Lindenwood,Eastern Ill.,lindenwood-mo,eastern-ill,,,1800126000,,,,
 6645457,2027-01-16,pre,UC San Diego,California Baptist,uc-san-diego,california-baptist,,,1800138600,,,,
 6645487,2027-01-16,pre,Abilene Christian,Eastern Ky.,abilene-christian,eastern-ky,,,1800122400,,,,
