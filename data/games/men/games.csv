@@ -3817,24 +3817,24 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6660615,2027-01-16,pre,Utah St.,Oregon St.,utah-st,oregon-st,,,1800086400,Gill Coliseum,Corvallis,OR,2026-12-26
 6660633,2027-01-16,pre,Mississippi Val.,Bethune-Cookman,mississippi-val,bethune-cookman,,,1800075600,Moore Gymnasium,Daytona Beach,FL,2026-12-26
 6661272,2027-01-16,pre,Niagara,Quinnipiac,niagara,quinnipiac,,,1800126000,M&T Bank Arena,Hamden,CT,2026-12-26
-6649442,2027-01-17,pre,Detroit Mercy,Oakland,detroit,oakland,,,1800216000,,,,
-6650302,2027-01-17,pre,Dartmouth,Penn,dartmouth,penn,,,1800212400,,,,
-6651686,2027-01-17,pre,Purdue,Minnesota,purdue,minnesota,,,1800212400,,,,
-6651802,2027-01-17,pre,Youngstown St.,Milwaukee,youngstown-st,milwaukee,,,1800216000,,,,
-6653358,2027-01-17,pre,Penn St.,Ohio St.,penn-st,ohio-st,,,1800205200,,,,
-6654237,2027-01-17,pre,Lafayette,Army West Point,lafayette,army,,,1800212400,,,,
-6654497,2027-01-17,pre,Wright St.,Northern Ky.,wright-st,northern-ky,,,1800212400,,,,
-6654571,2027-01-17,pre,Tulsa,South Fla.,tulsa,south-fla,,,1800162000,,,,
-6654603,2027-01-17,pre,East Carolina,Wichita St.,east-carolina,wichita-st,,,1800223200,,,,
-6654649,2027-01-17,pre,San Diego St.,Washington St.,san-diego-st,washington-st,,,1800172800,,,,
-6654930,2027-01-17,pre,Wyoming,Hawaii,wyoming,hawaii,,,1800162000,,,,
-6655350,2027-01-17,pre,Memphis,UAB,memphis,uab,,,1800165600,,,,
-6655485,2027-01-17,pre,Green Bay,NIU,green-bay,northern-ill,,,1800216000,,,,
-6655651,2027-01-17,pre,Rice,Temple,rice,temple,,,1800212400,,,,
-6655776,2027-01-17,pre,Robert Morris,Cleveland St.,robert-morris,cleveland-st,,,1800162000,,,,
-6655930,2027-01-17,pre,Charlotte,North Texas,charlotte,north-texas,,,1800219600,,,,
-6656080,2027-01-17,pre,Tulane,UTSA,tulane,utsa,,,1800205200,,,,
-6656215,2027-01-17,pre,Fresno St.,Colorado St.,fresno-st,colorado-st,,,1800169200,,,,
+6649442,2027-01-17,pre,Detroit Mercy,Oakland,detroit,oakland,,,1800216000,OU Credit Union O'rena,Rochester,MI,2026-12-27
+6650302,2027-01-17,pre,Dartmouth,Penn,dartmouth,penn,,,1800212400,The Palestra,Philadelphia,PA,2026-12-27
+6651686,2027-01-17,pre,Purdue,Minnesota,purdue,minnesota,,,1800212400,The Barn by Blue Cross and Blue Shield of Minnesota,Minneapolis,MN,2026-12-27
+6651802,2027-01-17,pre,Youngstown St.,Milwaukee,youngstown-st,milwaukee,,,1800216000,UWM Panther Arena,Milwaukee,WI,2026-12-27
+6653358,2027-01-17,pre,Penn St.,Ohio St.,penn-st,ohio-st,,,1800205200,Schottenstein Center,Columbus,OH,2026-12-27
+6654237,2027-01-17,pre,Lafayette,Army West Point,lafayette,army,,,1800212400,Christl Arena,West Point,NY,2026-12-27
+6654497,2027-01-17,pre,Wright St.,Northern Ky.,wright-st,northern-ky,,,1800212400,Truist Arena,Highland Heights,KY,2026-12-27
+6654571,2027-01-17,pre,Tulsa,South Fla.,tulsa,south-fla,,,1800162000,Yuengling Center,Tampa,FL,2026-12-27
+6654603,2027-01-17,pre,East Carolina,Wichita St.,east-carolina,wichita-st,,,1800223200,Charles Koch Arena,Wichita,KS,2026-12-27
+6654649,2027-01-17,pre,San Diego St.,Washington St.,san-diego-st,washington-st,,,1800172800,Beasley Coliseum,Pullman,WA,2026-12-27
+6654930,2027-01-17,pre,Wyoming,Hawaii,wyoming,hawaii,,,1800162000,Bankoh Arena at Stan Sheriff Center,Honolulu,HI,2026-12-27
+6655350,2027-01-17,pre,Memphis,UAB,memphis,uab,,,1800165600,Bartow Arena,Birmingham,AL,2026-12-27
+6655485,2027-01-17,pre,Green Bay,NIU,green-bay,northern-ill,,,1800216000,Convocation Center,DeKalb,IL,2026-12-27
+6655651,2027-01-17,pre,Rice,Temple,rice,temple,,,1800212400,The Liacouras Center,Philadelphia,PA,2026-12-27
+6655776,2027-01-17,pre,Robert Morris,Cleveland St.,robert-morris,cleveland-st,,,1800162000,Henry J. Goodman Arena,Cleveland,OH,2026-12-27
+6655930,2027-01-17,pre,Charlotte,North Texas,charlotte,north-texas,,,1800219600,Super Pit,Denton,TX,2026-12-27
+6656080,2027-01-17,pre,Tulane,UTSA,tulane,utsa,,,1800205200,Convocation Center,San Antonio,TX,2026-12-27
+6656215,2027-01-17,pre,Fresno St.,Colorado St.,fresno-st,colorado-st,,,1800169200,Moby Arena,Fort Collins,CO,2026-12-27
 6649302,2027-01-18,pre,Monmouth,Northeastern,monmouth,northeastern,,,1800298800,,,,
 6649570,2027-01-18,pre,Mercer,Western Caro.,mercer,western-caro,,,1800313200,,,,
 6649706,2027-01-18,pre,Yale,Cornell,yale,cornell,,,1800315000,,,,
