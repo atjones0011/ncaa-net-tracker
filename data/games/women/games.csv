@@ -2626,8 +2626,8 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648289,2026-12-23,final,Xavier,Seton Hall,xavier,seton-hall,75,71,1798045200,Walsh Gymnasium,South Orange,NJ,
 6651108,2026-12-23,final,Colorado St.,Loyola Chicago,colorado-st,loyola-chicago,56,61,1798048800,Joseph J. Gentile Arena,Chicago,IL,
 6651854,2026-12-23,final,Providence,Georgetown,providence,georgetown,58,70,1798045200,McDonough Arena,Washington,DC,
-6645934,2026-12-27,pre,Alcorn,LSU,alcorn,lsu,,,1798401600,Maravich Assembly Center,Baton Rouge,LA,
-6646731,2026-12-27,pre,Mississippi Val.,Ole Miss,mississippi-val,ole-miss,,,1798401600,The Sandy and John Black Pavilion at Ole Miss,Oxford,MS,
+6645934,2026-12-27,live,Alcorn,LSU,alcorn,lsu,2,8,1798401600,Maravich Assembly Center,Baton Rouge,LA,
+6646731,2026-12-27,live,Mississippi Val.,Ole Miss,mississippi-val,ole-miss,7,7,1798401600,The Sandy and John Black Pavilion at Ole Miss,Oxford,MS,
 6645512,2026-12-28,pre,Stonehill,New Hampshire,stonehill,new-hampshire,,,1798491600,Lundholm Gymnasium,Durham,NH,
 6645990,2026-12-28,pre,Ga. Southern,Georgia,ga-southern,georgia,,,1798488000,Stegeman Coliseum,Athens,GA,
 6646014,2026-12-28,pre,Kennesaw St.,Clemson,kennesaw-st,clemson,,,1798502400,Littlejohn Coliseum,Clemson,SC,
@@ -2687,7 +2687,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6648618,2026-12-29,pre,Arkansas Tech,Western Ky.,arkansas-tech,western-ky,,,1798590600,,,,
 6648665,2026-12-29,pre,Southern California,Wisconsin,southern-california,wisconsin,,,1798574400,Kohl Center,Madison,WI,
 6648724,2026-12-29,pre,Evansville,UIC,evansville,ill-chicago,,,1798592400,Credit Union 1 Arena,Chicago,IL,
-6649120,2026-12-29,pre,Tarleton St.,North Florida,tarleton-st,north-florida,,,1798570800,UNF Arena,Jacksonville,FL,
+6649120,2026-12-29,pre,Tarleton St.,North Florida,tarleton-st,north-florida,,,1798588800,UNF Arena,Jacksonville,FL,
 6649407,2026-12-29,pre,Merrimack,Iona,merrimack,iona,,,1798585200,,,,2026-12-26
 6649615,2026-12-29,pre,Mercer,Western Caro.,mercer,western-caro,,,1798585200,,,,2026-12-26
 6650052,2026-12-29,pre,Saginaw Valley,Toledo,saginaw-valley,toledo,,,1798588800,,,,
@@ -2797,7 +2797,7 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6647918,2026-12-31,pre,Georgia St.,South Alabama,georgia-st,south-ala,,,1798763400,Mitchell Center,Mobile,AL,
 6648214,2026-12-31,pre,Portland,Pacific,portland,pacific,,,1798754400,Alex G. Spanos Center,Stockton,CA,
 6648328,2026-12-31,pre,Saint Mary's (CA),San Diego,st-marys-ca,san-diego,,,1798750800,Jenny Craig Pavilion,San Diego,CA,
-6648547,2026-12-31,pre,Old Dominion,ULM,old-dominion,la-monroe,,,1798763400,B1Bank Fant Coliseum,Monroe,LA,
+6648547,2026-12-31,pre,Old Dominion,ULM,old-dominion,la-monroe,,,1798754400,B1Bank Fant Coliseum,Monroe,LA,
 6648570,2026-12-31,pre,UNI,Indiana St.,uni,indiana-st,,,1798743600,Hulman Center,Terre Haute,IN,
 6648598,2026-12-31,pre,Northwestern St.,Nicholls,northwestern-st,nicholls-st,,,1798743600,David Stopher Gymnasium,Thibodaux,LA,
 6648734,2026-12-31,pre,Cal St. Fullerton,UC San Diego,cal-st-fullerton,uc-san-diego,,,1798754400,LionTree Arena,La Jolla,CA,
