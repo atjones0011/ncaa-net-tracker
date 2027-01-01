@@ -2833,24 +2833,24 @@ game_id,date,state,away,home,away_seo,home_seo,away_score,home_score,start_epoch
 6661041,2026-12-31,final,San Francisco,Pepperdine,san-francisco,pepperdine,76,71,1798750800,The Mountain at Mullin Park,Malibu,CA,
 6662942,2026-12-31,final,Illinois St.,Murray St.,illinois-st,murray-st,73,76,1798761600,CFSB Center,Murray,KY,
 6662949,2026-12-31,final,UAlbany,UMass Lowell,albany-ny,umass-lowell,60,63,1798743600,Kennedy Family Athletic Complex,Lowell,MA,
-6646029,2027-01-01,live,Oregon St.,Princeton,oregon-st,princeton,24,39,1798826400,Jadwin Gymnasium,Princeton,NJ,
-6646229,2027-01-01,live,Siena,Iona,siena,iona,29,37,1798826400,,,,2027-01-01
+6646029,2027-01-01,final,Oregon St.,Princeton,oregon-st,princeton,49,67,1798826400,Jadwin Gymnasium,Princeton,NJ,
+6646229,2027-01-01,final,Siena,Iona,siena,iona,58,73,1798826400,,,,2027-01-01
 6646335,2027-01-01,pre,Quinnipiac,Saint Peter's,quinnipiac,st-peters,,,1798844400,Yanitelli Center,Jersey City,NJ,
-6646658,2027-01-01,live,Michigan,Purdue,michigan,purdue,81,50,1798822800,Mackey Arena,West Lafayette,IN,
-6646817,2027-01-01,pre,UIC,Belmont,ill-chicago,belmont,,,1798830000,Curb Event Center,Nashville,TN,
-6647070,2027-01-01,pre,Oregon,Penn St.,oregon,penn-st,,,1798837200,Rec Hall,State College,PA,
-6647345,2027-01-01,pre,Iowa,Michigan St.,iowa,michigan-st,,,1798830000,Breslin Events Center,East Lansing,MI,
-6647380,2027-01-01,live,Campbell,William & Mary,campbell,william-mary,24,27,1798826400,Kaplan Arena,Williamsburg,VA,
-6647530,2027-01-01,live,Marist,Canisius,marist,canisius,25,26,1798826400,Koessler Athletic Center,Buffalo,NY,
+6646658,2027-01-01,final,Michigan,Purdue,michigan,purdue,81,53,1798822800,Mackey Arena,West Lafayette,IN,
+6646817,2027-01-01,final,UIC,Belmont,ill-chicago,belmont,55,44,1798830000,Curb Event Center,Nashville,TN,
+6647070,2027-01-01,live,Oregon,Penn St.,oregon,penn-st,38,22,1798837200,Rec Hall,State College,PA,
+6647345,2027-01-01,final,Iowa,Michigan St.,iowa,michigan-st,75,67,1798830000,Breslin Events Center,East Lansing,MI,
+6647380,2027-01-01,final,Campbell,William & Mary,campbell,william-mary,44,61,1798826400,Kaplan Arena,Williamsburg,VA,
+6647530,2027-01-01,final,Marist,Canisius,marist,canisius,54,56,1798826400,Koessler Athletic Center,Buffalo,NY,
 6647596,2027-01-01,pre,Valparaiso,Bradley,valparaiso,bradley,,,1798848000,Renaissance Coliseum,Peoria,IL,
 6647817,2027-01-01,pre,Monmouth,UNCW,monmouth,unc-wilmington,,,1798844400,Trask Coliseum,Wilmington,NC,
-6648053,2027-01-01,live,Elon,Drexel,elon,drexel,30,29,1798826400,,,,2027-01-01
-6648372,2027-01-01,live,Manhattan,Merrimack,manhattan,merrimack,33,30,1798826400,Lawler Arena,North Andover,MA,
-6648545,2027-01-01,pre,Rider,Fairfield,rider,fairfield,,,1798830000,Leo D. Mahoney Arena,Fairfield,CT,
-6648762,2027-01-01,pre,Towson,Stony Brook,towson,stony-brook,,,1798830000,Stony Brook Arena,Stony Brook,NY,
-6649601,2027-01-01,live,Sacred Heart,Niagara,sacred-heart,niagara,25,17,1798826400,Gallagher Center,Niagara University,NY,
-6651257,2027-01-01,pre,Hampton,N.C. A&T,hampton,nc-at,,,1798830000,,,,2027-01-01
-6660730,2027-01-01,live,Hofstra,Northeastern,hofstra,northeastern,29,18,1798826400,,,,2027-01-01
+6648053,2027-01-01,final,Elon,Drexel,elon,drexel,51,63,1798826400,,,,2027-01-01
+6648372,2027-01-01,final,Manhattan,Merrimack,manhattan,merrimack,70,57,1798826400,Lawler Arena,North Andover,MA,
+6648545,2027-01-01,final,Rider,Fairfield,rider,fairfield,41,84,1798830000,Leo D. Mahoney Arena,Fairfield,CT,
+6648762,2027-01-01,final,Towson,Stony Brook,towson,stony-brook,58,50,1798830000,Stony Brook Arena,Stony Brook,NY,
+6649601,2027-01-01,final,Sacred Heart,Niagara,sacred-heart,niagara,57,41,1798826400,Gallagher Center,Niagara University,NY,
+6651257,2027-01-01,final,Hampton,N.C. A&T,hampton,nc-at,39,51,1798830000,,,,2027-01-01
+6660730,2027-01-01,final,Hofstra,Northeastern,hofstra,northeastern,55,49,1798826400,,,,2027-01-01
 6645425,2027-01-02,pre,UT Martin,Lindenwood,ut-martin,lindenwood-mo,,,1798916400,Robert F. Hyland Arena,Saint Charles,MO,
 6645453,2027-01-02,pre,California Baptist,Cal Poly,california-baptist,cal-poly,,,1798923600,Mott Athletics Center,San Luis Obispo,CA,
 6645513,2027-01-02,pre,Stonehill,Wagner,stonehill,wagner,,,1798916400,Spiro Sports Center,Staten Island,NY,
